@@ -2,11 +2,12 @@ import { useCallback, useState, useEffect, useContext, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu, X, User, LogIn, PlusCircle, Loader2, CheckCircle2,
-  Sun, Moon, Globe, Search, ChevronDown, ChevronRight, BookOpen, LogOut, Bookmark, MessageSquare
+  Globe, Search, ChevronDown, ChevronRight, BookOpen, LogOut, Bookmark, MessageSquare
 } from 'lucide-react';
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 import { useGoogleOneTapLogin } from '@react-oauth/google';
 import NotificationDropdown from './community/NotificationDropdown';
+import ThemeControl from './ThemeControl';
 import { apiFetch, readApiJson, toClientUser } from '../utils/apiClient';
 import { syncFirebaseUserWithBackend } from '../services/authService';
 import { beginGoogleTabSignIn } from '../services/googleTabService';
@@ -112,7 +113,7 @@ export default function Navbar() {
   const [showUserDropdown, setShowUserDropdown] = useState(false);
 
   const { language, setLanguage: changeLanguage } = useContext(LanguageContext);
-  const { theme, toggleTheme } = useContext(ThemeContext);
+  const { theme, themePreference, setThemePreference } = useContext(ThemeContext);
   const t = translations[language];
 
   // Login / Signup / Phone OTP / Forgot Password Modal States
@@ -1285,14 +1286,7 @@ export default function Navbar() {
                 <Search size={18} />
               </button>
 
-              <button
-                type="button"
-                className="control-btn theme-toggle-btn"
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-              >
-                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-              </button>
+              <ThemeControl theme={theme} preference={themePreference} onChange={setThemePreference} language={language} />
 
               <div className="lang-selector-container">
                 <button
@@ -1427,7 +1421,7 @@ export default function Navbar() {
                           <div className="dropdown-item-icon-circle green">
                             <MessageSquare size={16} />
                           </div>
-                          <span>Hồ sơ diễn đàn AoPS</span>
+                          <span>Hồ sơ cộng đồng</span>
                         </div>
                         <ChevronRight size={14} color="#94a3b8" />
                       </Link>
@@ -1520,19 +1514,16 @@ export default function Navbar() {
                 <button
                   type="button"
                   className="mobile-control-btn"
-                  onClick={() => setShowSearch(true)}
+                  onClick={() => {
+                    mobileToggleRef.current?.focus({ preventScroll: true });
+                    setIsOpen(false);
+                    setShowSearch(true);
+                  }}
                 >
                   <Search size={18} />
                   <span>Tìm kiếm</span>
                 </button>
-                <button
-                  type="button"
-                  className="mobile-control-btn"
-                  onClick={toggleTheme}
-                >
-                  {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-                  <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-                </button>
+                <ThemeControl theme={theme} preference={themePreference} onChange={setThemePreference} language={language} mobile />
                 <div className="mobile-lang-options">
                   <button type="button" className={`mobile-lang-btn ${language === 'vi' ? 'active' : ''}`} onClick={() => { changeLanguage('vi'); setIsOpen(false); }}>VI</button>
                   <button type="button" className={`mobile-lang-btn ${language === 'en' ? 'active' : ''}`} onClick={() => { changeLanguage('en'); setIsOpen(false); }}>EN</button>

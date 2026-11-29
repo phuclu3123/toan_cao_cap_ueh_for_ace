@@ -12,6 +12,8 @@
   --ui-paper: #fffefded;
   --ui-soft: #ffffff80;
   --ui-line: #19191826;
+  --field-paper: var(--ui-paper);
+  --field-ink: var(--ui-ink);
   background-color: var(--paper-base);
   background-image: var(--ui-grain),url('/textures/paper-fibers.webp'),
     radial-gradient(ellipse at 15% 8%,#ffffff26 0,transparent 65%),

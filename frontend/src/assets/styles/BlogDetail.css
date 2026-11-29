@@ -21,20 +21,21 @@
 }
 
 :root:not(.light-theme) .forum-blog-page {
-  --article-ink: #eef5f0;
-  --article-muted: #9eaaa3;
-  --article-line: rgba(255, 255, 255, 0.1);
-  --article-paper: #101713;
-  --article-canvas: #080d0a;
-  --article-soft: #151f19;
-  --article-accent: #69d39f;
-  --article-accent-dark: #8de3b7;
-  --article-accent-pale: rgba(74, 180, 123, 0.12);
+  --article-ink: var(--ui-ink);
+  --article-muted: var(--ui-muted);
+  --article-line: var(--ui-line);
+  --article-paper: var(--ui-paper);
+  --article-canvas: transparent;
+  --article-soft: var(--ui-soft);
+  --article-accent: #edbca4;
+  --article-accent-dark: #f8d6c4;
+  --article-accent-pale: #f1c7b012;
   --article-warm: #f0bc6e;
   --article-warm-pale: rgba(208, 144, 54, 0.13);
   --article-danger: #f09a95;
   --article-danger-pale: rgba(207, 73, 73, 0.14);
   --article-shadow: 0 30px 90px rgba(0, 0, 0, 0.34);
+  background: transparent;
 }
 
 .forum-blog-page .forum-blog-hero {
@@ -147,7 +148,7 @@
 
 .toc-item-index {
   padding-top: 1px;
-  color: color-mix(in srgb, var(--article-muted) 70%, transparent);
+  color: var(--article-muted);
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;

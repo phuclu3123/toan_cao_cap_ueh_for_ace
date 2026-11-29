@@ -1,0 +1,30 @@
+/* Graphite desk, bright paper, unchanged mathematical ink. */
+:root[data-theme='dark'] .app-container.study-route { background:var(--ui-canvas,#101114); }
+:root[data-theme='dark'] .app-container.study-route .study-workspace,
+:root[data-theme='dark'] .study-editor {
+  --s-ground:#101114; --s-paper:#1a1b21; --s-soft:#24252f;
+  --s-text:#f1f0f5; --s-muted:#b6b7c7; --s-border:#393b48;
+  --s-control:#777b92; --s-accent:#c9c2f6; --s-active:#302e43;
+  --s-warn:#f0b3ba; --s-positive:#b4dfd2; --s-on-accent:#242332;
+  color:var(--s-text);
+}
+:root[data-theme='dark'] .app-container.study-route .math-explorer:is(.course-scene,.matrix-arithmetic,.matrix-flow-movie,.triangle-gallery,.reviewed-scene) { background:var(--s-soft); }
+:root[data-theme='dark'] .app-container.study-route .header-wrapper .navbar,
+:root[data-theme='dark'] .app-container.study-route .header-wrapper.scrolled .navbar { background:#1c1d26f5; border-color:#3d3d4c; box-shadow:0 8px 28px #0002; }
+:root[data-theme='dark'] .app-container.study-route .nav-link-item:hover { background:#303044!important; }
+:root[data-theme='dark'] .app-container.study-route .nav-link-item.active:hover { background:#edeaff!important; }
+:root[data-theme='dark'] .app-container.study-route .study-sheet { background:var(--s-paper); border-color:var(--s-border); }
+:root[data-theme='dark'] .app-container.study-route .math-explorer {
+  --s-paper:#fff; --s-soft:#f1f3fa; --s-text:#293448; --s-muted:#536078;
+  --s-border:#d5dbe7; --s-control:#8c98af; --s-accent:#504481; --s-active:#e9e3f7;
+  --s-warn:#a63850; --s-positive:#286849;
+  --math-a:#a44017; --math-a-bg:#ffe0bf; --math-b:#2557a6; --math-b-bg:#dce9ff;
+  --math-c:#765300; --math-c-bg:#ffe887; --math-negative:#b63859; --math-negative-bg:#ffe1e9;
+  color:var(--s-text);
+}
+:root[data-theme='dark'] .app-container.study-route .study-practice--focused .study-card-face { background:#c4cef0; border-color:#dfe5ff; box-shadow:0 5px 0 -1px #7a85a7,0 10px 0 -2px #42495f; }
+:root[data-theme='dark'] .app-container.study-route .study-practice--focused .study-card-back { background:#f1cbb5; border-color:#ffe2d2; box-shadow:0 5px 0 -1px #9d7e6c,0 10px 0 -2px #5a493e; }
+:root[data-theme='dark'] .app-container.study-route .study-tactile-card[data-card-type=concept] .study-card-front { background:#d6c9ef; }
+:root[data-theme='dark'] .app-container.study-route .study-tactile-card[data-card-type=trap] .study-card-front { background:#efc2d2; }
+:root[data-theme='dark'] .app-container.study-route .study-tactile-card[data-card-type=quick-calc] .study-card-front { background:#f8e6a4; }
+:root[data-theme='dark'] .app-container.study-route :is(.copyright,.credits,.footer-cookie-settings) { color:var(--ui-muted); }

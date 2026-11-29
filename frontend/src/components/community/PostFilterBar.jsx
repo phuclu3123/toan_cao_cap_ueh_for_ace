@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import { Search, X, Plus, SlidersHorizontal, Tag, BookOpen, CheckCircle2, Clock, Bookmark } from 'lucide-react';
 import { SUBJECT_CATEGORIES, DIFFICULTY_LEVELS } from '../../services/communityService';
+import CommunityBooks from './CommunityBooks';
 
 // The same topic keeps its color after sorting, filtering or a refresh.
 function topicTone(tag) {
@@ -35,6 +36,7 @@ export default function PostFilterBar({ activeSubject = 'all', activeDifficulty 
   const filtered = activeTag || searchQuery || activeSubject !== 'all' || activeDifficulty !== 'all';
   return <header className="qa-feed-header-section">
     <div className="qa-explore-row paper-surface" data-paper="sky">
+      <CommunityBooks />
       <div className="qa-explore-intro"><div className="qa-explore-title-group"><h1 className="qa-explore-heading">Hỏi đáp toán học</h1><span className="qa-explore-count-pill">{totalResults} bài toán</span></div><p>Một câu hỏi rõ. Mở thêm nhiều cách giải.</p></div>
       <button type="button" className="qa-ask-question-btn" onClick={onOpenCreate}><Plus size={18} /><span>Đặt câu hỏi</span></button>
     </div>

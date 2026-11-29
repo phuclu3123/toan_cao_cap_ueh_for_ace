@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3000" fill="none">
+ <defs>
+  <radialGradient id="blue"><stop stop-color="#84dfff" stop-opacity=".28"/><stop offset="1" stop-color="#84dfff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pink"><stop stop-color="#f5abc9" stop-opacity=".24"/><stop offset="1" stop-color="#f5abc9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gold"><stop stop-color="#ffe4a6" stop-opacity=".2"/><stop offset="1" stop-color="#ffe4a6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="170" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#b9deeb" stop-opacity=".16"/><stop offset=".48" stop-color="#bec9ed" stop-opacity=".035"/><stop offset="1" stop-color="#b9deeb" stop-opacity=".1"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="160" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#b9deeb" stop-opacity=".06"/><stop offset=".42" stop-color="#b9deeb" stop-opacity=".65"/><stop offset=".7" stop-color="#bec9ed" stop-opacity=".12"/><stop offset="1" stop-color="#bec9ed" stop-opacity=".45"/></linearGradient>
+  <pattern id="peg" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0f0" opacity=".08"/></pattern>
+ </defs>
+ <!-- Cropped, bevelled acrylic reliefs. The central reading lane stays empty. -->
+ <ellipse cx="15" cy="360" rx="270" ry="330" fill="url(#blue)"/>
+ <g transform="translate(-90 90) rotate(-8 100 230)">
+  <path d="M0 0h165l90 90v340l-90 90H0Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M12 15h144l83 83v324l-82 82H12Z" fill="url(#peg)"/>
+  <path d="m165 0 90 90h-22l-82-75H0V0Z" fill="#b9deeb" opacity=".1"/>
+  <path d="M255 90v340l-90 90v-18l72-80V90Z" fill="#bec9ed" opacity=".07"/>
+  <path d="m180 40 40 40m18 8v50" stroke="#c4f0ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+ </g>
+ <ellipse cx="1590" cy="620" rx="230" ry="340" fill="url(#pink)"/>
+ <g transform="translate(1460 180)">
+  <path d="M32 0h170v520H0V84Z" fill="#f5abc9" fill-opacity=".045" stroke="#f5abc9" stroke-opacity=".2"/>
+  <path d="M32 0v84H0m15 18h135v335H15Z" stroke="#f5abc9" stroke-opacity=".15"/>
+  <path d="M32 0h170v520H0V84Z" fill="url(#peg)"/>
+  <path d="M15 230h160v18H15Z" fill="#f5abc9" fill-opacity=".13"/>
+  <path d="M15 230h86" stroke="#ffd2e5" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M82 465h120v18H82Z" fill="#b9deeb" fill-opacity=".12"/>
+  <path d="M82 465h80" stroke="#b9deeb" stroke-opacity=".6" stroke-width="2"/>
+ </g>
+ <ellipse cx="0" cy="1320" rx="230" ry="300" fill="url(#gold)"/>
+ <g transform="translate(-70 1010) rotate(7 90 240)">
+  <path d="M0 0h205v112H85v300H0Z" fill="#ffe4a6" fill-opacity=".07" stroke="#ffe4a6" stroke-opacity=".25"/>
+  <path d="M0 17h188v78H68v317" stroke="#ffe4a6" stroke-opacity=".13"/>
+  <path d="M145 0h60v62" stroke="#fff0c8" stroke-width="3" stroke-opacity=".7"/>
+  <path d="M92 155h102v151H92Z" fill="url(#peg)"/>
+ </g>
+ <ellipse cx="1600" cy="1660" rx="250" ry="310" fill="url(#blue)"/>
+ <g transform="translate(1460 1370) rotate(-6 90 210)">
+  <path d="M80 0h125v420H0V96Z" fill="url(#glass)" stroke="#b9deeb" stroke-opacity=".23"/>
+  <path d="M0 96h80V0m0 96h125" stroke="#b9deeb" stroke-opacity=".3"/>
+  <path d="M17 115h170v286H17Z" fill="url(#peg)"/>
+  <path d="M0 320h205v15H0Z" fill="#b9deeb" fill-opacity=".11"/>
+  <path d="M0 320h73" stroke="#c7f1ff" stroke-width="2" stroke-opacity=".6"/>
+ </g>
+ <ellipse cx="0" cy="2400" rx="250" ry="320" fill="url(#pink)"/>
+ <g transform="translate(-110 2170)">
+  <path d="M0 0h170l80 80v330H0Z" fill="#bec9ed" fill-opacity=".055" stroke="#bec9ed" stroke-opacity=".25"/>
+  <path d="M170 0v80h80M16 96h217v297H16Z" stroke="#bec9ed" stroke-opacity=".14"/>
+  <path d="M0 0h170l80 80v330H0Z" fill="url(#peg)"/>
+  <path d="m192 22 58 58v54" stroke="#d4cbff" stroke-width="3" stroke-opacity=".6"/>
+ </g>
+ <ellipse cx="1600" cy="2690" rx="230" ry="290" fill="url(#gold)"/>
+ <g transform="translate(1490 2450)">
+  <path d="M0 0h190v390H0V285h105V105H0Z" fill="#ffe4a6" fill-opacity=".045" stroke="#ffe4a6" stroke-opacity=".24"/>
+  <path d="M0 17h173v356H0m17-70h105V88H0" stroke="#ffe4a6" stroke-opacity=".13"/>
+  <path d="M0 0h68m37 285h60" stroke="#fff0bd" stroke-width="2.5" stroke-opacity=".6"/>
+ </g>
+</svg>

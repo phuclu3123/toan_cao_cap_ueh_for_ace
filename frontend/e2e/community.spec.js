@@ -251,7 +251,26 @@ test('new answer, attachment and comment use API; accepted answer updates the th
   await answer.locator('.qa-comment-composer button[type="submit"]').click();
   await expect(answer).toContainText('Mình đã hiểu cách biến đổi, cảm ơn bạn.');
   const discussion = answer.locator('.qa-discussion');
-  await expect(discussion.locator('.qa-comment-bubble')).toHaveCSS('background-color', 'rgb(243, 249, 252)');
+  const bubble = discussion.locator('.qa-comment-bubble');
+  if (await page.locator('html').getAttribute('data-theme') === 'light') {
+    await expect(bubble).toHaveCSS('background-color', 'rgb(243, 249, 252)');
+  } else {
+    const contrast = await bubble.evaluate(node => {
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d');
+      const luminance = color => {
+        ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = color; ctx.fillRect(0, 0, 1, 1);
+        const channels = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map(value => {
+          const c = value / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+        });
+        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+      };
+      const foreground = luminance(getComputedStyle(node.querySelector('.qa-comment-content') || node).color);
+      const background = luminance(getComputedStyle(node).backgroundColor);
+      return (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
+  }
   await discussion.scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath('bright-comments-1440.png') });
   await page.setViewportSize({ width: 390, height: 1000 });

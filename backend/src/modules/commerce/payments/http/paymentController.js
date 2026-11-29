@@ -48,6 +48,8 @@ export const createOrder = async (req, res) => {
       });
     }
 
+    course = await getSellableOffering(course.id);
+    if (course.isFree) throw httpError(409, 'CHECKOUT_PRICE_CHANGED', 'Khóa học hiện miễn phí. Vui lòng tải lại và chọn kích hoạt học miễn phí.');
     getPayOSConfig();
     const idempotencyKey = cleanSingleLine(req.get('Idempotency-Key'), 128);
     if (!IDEMPOTENCY_KEY_PATTERN.test(idempotencyKey)) {

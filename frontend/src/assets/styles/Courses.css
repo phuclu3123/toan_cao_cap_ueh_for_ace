@@ -1839,7 +1839,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #48554f;
+  color: var(--cd-muted);
   font-size: 0.86rem;
   font-weight: 680;
 }
@@ -2043,7 +2043,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 
 .cd-section-heading h2 {
   margin: 6px 0 0;
-  color: #16201b;
+  color: var(--cd-ink);
   font-size: clamp(1.8rem, 3vw, 2.55rem);
   letter-spacing: -0.035em;
 }
@@ -2125,7 +2125,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 
 .cd-chapter__title strong {
   overflow: hidden;
-  color: #253029;
+  color: var(--cd-ink);
   font-size: 0.98rem;
   line-height: 1.45;
   text-overflow: ellipsis;
@@ -2149,6 +2149,8 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 }
 
 .cd-lesson {
+  --cd-ink: #29332e; --cd-muted: #59645e; --cd-accent: #303748;
+  --cd-accent-deep: #303748; --cd-accent-ink: #303748; --cd-accent-soft: #e5e9f4;
   display: grid;
   grid-template-columns: 34px 38px minmax(0, 1fr) auto;
   gap: 12px;
@@ -2178,7 +2180,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 }
 
 .cd-lesson__index {
-  color: #909891;
+  color: var(--cd-muted);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   font-weight: 780;
@@ -2207,7 +2209,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 }
 
 .cd-lesson__copy small {
-  color: #79827d;
+  color: var(--cd-muted);
   font-size: 0.76rem;
 }
 
@@ -2296,13 +2298,13 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 }
 
 .cd-price span {
-  color: #8e8a82;
+  color: var(--cd-muted);
   font-size: 0.88rem;
   text-decoration: line-through;
 }
 
 .cd-price strong {
-  color: #18231e;
+  color: var(--cd-ink);
   font-size: 1.7rem;
   letter-spacing: -0.04em;
 }
@@ -2321,7 +2323,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr);
   gap: 9px;
-  color: #58635d;
+  color: var(--cd-muted);
   font-size: 0.79rem;
   line-height: 1.45;
 }
@@ -2332,8 +2334,8 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
 
 .cd-enrollment__trust {
   margin: 12px 0 0;
-  color: #7b837e;
-  font-size: 0.7rem;
+  color: var(--cd-muted);
+  font-size: 0.75rem;
   line-height: 1.5;
   text-align: center;
 }

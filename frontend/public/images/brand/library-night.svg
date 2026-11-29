@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3600" fill="none">
+ <defs><radialGradient id="warm"><stop stop-color="#f8e6a4" stop-opacity=".18"/><stop offset="1" stop-color="#f8e6a4" stop-opacity="0"/></radialGradient><radialGradient id="blue"><stop stop-color="#b9deeb" stop-opacity=".18"/><stop offset="1" stop-color="#b9deeb" stop-opacity="0"/></radialGradient></defs>
+ <!-- A library after hours: illuminated book spines and shelf brackets. -->
+ <ellipse cx="82" cy="420" rx="180" ry="280" fill="url(#warm)"/>
+ <g transform="translate(36 215)" stroke-linejoin="round">
+  <path d="M0 210h111" stroke="#f8e6a4" stroke-width="4"/><path d="M10 212v20h77" stroke="#f8e6a4" opacity=".3" stroke-width="3"/>
+  <path d="M8 36h22v170H8z" fill="#242734" stroke="#bec9ed" stroke-width="2"/><path d="M14 52h10m-10 130h10M19 66v88" stroke="#bec9ed" stroke-width="2"/>
+  <path d="M36 15h29v191H36z" fill="#302b27" stroke="#f1c7b0" stroke-width="2"/><path d="M42 31h17m-17 154h17M50 50v101" stroke="#f1c7b0" stroke-width="2"/>
+  <path d="m73 49 21-5 31 156-22 5z" fill="#252e31" stroke="#b9deeb" stroke-width="2"/><path d="m78 65 16-3m8 125 15-3" stroke="#b9deeb" stroke-width="2"/>
+ </g>
+ <ellipse cx="1515" cy="1060" rx="190" ry="260" fill="url(#blue)"/>
+ <g transform="translate(1470 880)">
+  <path d="M0 0h73v150H0z" fill="#1c232b" stroke="#b9deeb" stroke-width="2"/><path d="M10 14h53M10 25h35M10 125h53" stroke="#b9deeb" opacity=".5"/>
+  <path d="M14 43h45v60H14z" fill="#b9deeb" opacity=".13"/><path d="M-15 156h100" stroke="#b9deeb" stroke-width="4"/><path d="M-8 160v14h81" stroke="#b9deeb" opacity=".25" stroke-width="3"/>
+ </g>
+ <ellipse cx="65" cy="2230" rx="160" ry="300" fill="url(#warm)"/>
+ <g transform="translate(22 2080)">
+  <path d="M0 178h126M10 181v24h100" stroke="#f8e6a4" stroke-width="2"/>
+  <path d="M13 14h24v159H13zM45 38h28v135H45z" fill="#262732" stroke="#bec9ed" stroke-width="2"/><path d="M80 0h27v173H80z" fill="#302b27" stroke="#f8e6a4" stroke-width="2"/>
+  <path d="M18 31h14m-14 125h14m18-100h18m-18 100h18m18-135h17m-17 135h17" stroke="#ddd8c5" opacity=".5"/>
+ </g>
+</svg>

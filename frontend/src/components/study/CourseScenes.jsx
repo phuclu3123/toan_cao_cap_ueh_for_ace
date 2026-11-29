@@ -84,7 +84,7 @@ function Plot({
 export function DimensionsScene() {
   const [rows, setRows] = useState(3),
     [cols, setCols] = useState(4);
-  return <Scene id="dimensions" title="m dòng, n cột: địa chỉ của một phần tử" description="\u0110\u1EBFm c\u1EA5u tr\xFAc tr\u01B0\u1EDBc khi th\u1EF1c hi\u1EC7n ph\xE9p to\xE1n. Cam x\xE1c \u0111\u1ECBnh d\xF2ng i; xanh d\u01B0\u01A1ng x\xE1c \u0111\u1ECBnh c\u1ED9t j; giao \u0111i\u1EC3m l\xE0 $a_{ij}$." steps={rows * cols}>
+  return <Scene id="dimensions" title="m dòng, n cột: địa chỉ của một phần tử" description={"Đếm cấu trúc trước khi thực hiện phép toán. Cam xác định dòng i; xanh dương xác định cột j; giao điểm là $a_{ij}$."} steps={rows * cols}>
   {step => {
       const i = Math.floor(step / cols) % rows,
         j = step % cols;
@@ -107,7 +107,7 @@ export function DimensionsScene() {
 export function ScalarScene() {
   const [k, setK] = useState(-2);
   const a = [[1, -2, 0], [3, 4, -1]];
-  return <Scene id="scalar" title="Một hệ số tác động lên toàn bộ ma trận" description="Giữ địa chỉ mỗi phần tử. Chỉ điền kết quả sau khi cặp hệ số và phần tử đã xuất hiện trong phép tính." steps={19} interval={900}>{step => {
+  return <Scene id="scalar" title="Một hệ số tác động lên toàn bộ ma trận" description="Giữ địa chỉ mỗi phần tử. Chỉ điền kết quả sau khi cặp hệ số và phần tử đã xuất hiện trong phép tính." steps={18} interval={900}>{step => {
       const cell = Math.min(5, Math.floor(step / 3)),
         phase = step % 3,
         i = Math.floor(cell / 3),
@@ -128,7 +128,7 @@ export function SystemMatrixScene({
     b = homogeneous ? [0, 0] : [10, 5, 6];
   return <Scene id={homogeneous ? 'homogeneous' : 'system-matrix'} title={homogeneous ? "$B = 0$: t\u1EADp nghi\u1EC7m \u0111i qua g\u1ED1c" : 'Tách hệ phương trình thành A, X và B'} description="Hệ số màu cam, ẩn màu xanh dương và vế phải màu tím giữ nguyên vai trò khi đổi cách viết." steps={5}>{step => <>
   <div className="system-equations"><MathText>{homogeneous ? R`$$\begin{cases}x+y+z=0\\2x+2y+2z=0\end{cases}$$` : `$$\\begin{cases}x+y-z=${b[0]}\\\\2x+y=${b[1]}\\\\x-z=${b[2]}\\end{cases}$$`}</MathText><span className="course-equivalence"><MathText inline>{"$\\Longleftrightarrow$"}</MathText></span><div className="system-blocks"><div className={`system-block tone-orange ${step >= 1 ? 'revealed' : ''}`}><h4><MathText inline>{"$A \\cdot$ h\u1EC7 s\u1ED1"}</MathText></h4><MatrixGrid matrix={a} /></div><div className={`system-block tone-blue ${step >= 2 ? 'revealed' : ''}`}><h4><MathText inline>{"$X \\cdot$ \u1EA9n"}</MathText></h4><MatrixGrid matrix={[['x'], ['y'], ['z']]} /></div><span>=</span><div className={`system-block tone-violet ${step >= 3 ? 'revealed' : ''}`}><h4><MathText inline>{"$B \\cdot$ v\u1EBF ph\u1EA3i"}</MathText></h4><MatrixGrid matrix={b.map(v => [v])} /></div></div></div>
-  <Formula>{homogeneous ? R`$r(A)=1$, có 3−1=2 ẩn tự do. $X=(-s-t,s,t)^T$. Với s=t=0 thu được nghiệm tầm thường; mọi s,t khác tạo các nghiệm trên mặt phẳng qua gốc.` : R`$A_{3\times3}X_{3\times1}=B_{3\times1}$. Hệ số của z ở phương trình 2 và y ở phương trình 3 là 0, phải giữ đúng ô.`}</Formula>
+  <Formula>{homogeneous ? R`$r(A)=1$, có 3−1=2 ẩn tự do. $X=(-s-t,s,t)^T$. Với s=t=0 thu được nghiệm tầm thường; các cặp $(s,t)\ne(0,0)$ tạo nghiệm không tầm thường trên mặt phẳng qua gốc.` : R`$A_{3\times3}X_{3\times1}=B_{3\times1}$. Hệ số của z ở phương trình 2 và y ở phương trình 3 là 0, phải giữ đúng ô.`}</Formula>
   {step === 4 && <div className="course-reveal"><h4>Ghép thêm cột B</h4><MatrixGrid matrix={a.map((row, i) => [...row, b[i]])} divider={3} /><p>[A | B] có {a.length} dòng, 4 cột. Khi khử dòng phải biến đổi cả cột B.</p></div>}
  </>}</Scene>;
 }
@@ -170,7 +170,7 @@ function IOTechnologyScene() {
     {step === 0 && <div className="course-readings"><Reading label="$X$ trước cải tiến" value="$(210,180,200)^T$" tone="blue" /><Reading label="$D$ giữ cố định" value="$(113,61,44)^T$" tone="violet" /></div>}
     {step === 1 && <Formula>{'“Ngành $1$ tiết kiệm đầu vào từ ngành $2$” chỉ đến ô $a_{21}$: hàng là ngành cung cấp, cột là ngành nhận.'}</Formula>}
     {step === 2 && <><div className="io-tech-layout">{matrixCard('$A$: trước cải tiến', ioTechA)}<div className="io-tech-arrow">⟶</div>{matrixCard("$A'$: sau cải tiến", ioTechAprime, (i, j) => i === 1 && j === 0 ? 'io-tech-changed' : '')}</div><Formula>{'$a^{\\prime}_{21}=\\left(1-\\frac{1}{3}\\right)0{,}3=0{,}2$. Chỉ hệ số này thay đổi; $D$ và các ô còn lại được giữ nguyên theo giả thiết.'}</Formula></>}
-    {(step === 3 || step === 4) && <><div className="io-tech-layout">{matrixCard("$I-A'$", ioTechImA)}<div className="io-tech-arrow">×</div><div className="io-tech-vector"><Reading label="$X'$" value={step === 3 ? '$(199{,}5262,149{,}1022,183{,}7656)^T$' : 'sản lượng cần tìm'} tone="violet" /><span>=</span><Reading label="$D$" value="$(113,61,44)^T$" tone="orange" /></div></div>
+    {(step === 3 || step === 4) && <><div className="io-tech-layout">{matrixCard("$I-A'$", ioTechImA)}<div className="io-tech-arrow">×</div><div className="io-tech-vector"><Reading label="$X'$" value="$(199{,}5262,149{,}1022,183{,}7656)^T$" tone="violet" /><span>=</span><Reading label="$D$" value="$(113,61,44)^T$" tone="orange" /></div></div>
       {step === 3 ? <Formula>{"Giải hệ mới $(I-A')X'=D$ để tìm đồng thời cả ba thành phần của $X'$. Không thể suy ra $X'_2=\\frac{2}{3}X_2$."}</Formula> : <div className="io-tech-checks"><p><MathText inline>{"Ngành $1$: $0{,}1X^{\\prime}_1+0{,}2X^{\\prime}_2+0{,}2X^{\\prime}_3+113\\approx X^{\\prime}_1$"}</MathText></p><p><MathText inline>{"Ngành $2$: $0{,}2X^{\\prime}_1+0{,}2X^{\\prime}_2+0{,}1X^{\\prime}_3+61\\approx X^{\\prime}_2$"}</MathText></p><p><MathText inline>{"Ngành $3$: $0{,}2X^{\\prime}_1+0{,}3X^{\\prime}_2+0{,}3X^{\\prime}_3+44\\approx X^{\\prime}_3$"}</MathText></p></div>}</>}
     {step === 5 && <><div className="course-readings"><Reading label="Sản lượng ban đầu $X$" value="$(210,180,200)^T$" tone="blue" /><Reading label="Sản lượng mới $X'$" value="$(199{,}53,149{,}10,183{,}77)^T$" tone="violet" /><Reading label="Mức giảm $X-X'$" value="$(10{,}47,30{,}90,16{,}23)^T$" tone="orange" /></div><Formula>{'Nhu cầu cuối vẫn là $D=(113,61,44)^T$. Kết luận về sản lượng được rút ra sau khi giải và kiểm tra hệ số mới, không suy trực tiếp từ tỷ lệ tiết kiệm $\\frac{1}{3}$.'}</Formula></>}
   </>}</Scene>;
@@ -192,13 +192,13 @@ export function IOScene({
       const a = ioA.map(row => [...row]);
       if (changed) a[1][0] = .2;
       const d = kind === 'demand' && step >= 1 ? [123, 56, 49] : ioD;
-      const output = changed || kind === 'demand' ? solveLeontief(a, d).output : ioX;
+      const output = changed || (kind === 'demand' && step >= 1) ? solveLeontief(a, d).output : ioX;
       const i = kind === 'table' ? Math.floor(step / 3) : kind === 'balance' ? Math.min(step, 2) : 1,
         j = kind === 'table' ? step % 3 : kind === 'flows' ? step % 3 : 0;
       const transactions = a.map(row => row.map((v, c) => v * output[c]));
       return <>
   <div className="io-table-wrap"><table className={`course-io-table ${kind === 'table' ? 'io-technical' : 'io-transactions'}`}><caption><MathText inline>{kind === 'table' ? "H\u1EC7 s\u1ED1 k\u1EF9 thu\u1EADt $a_{ij}$ tr\xEAn m\u1ED9t \u0111\u01A1n v\u1ECB ng\xE0nh nh\u1EADn" : "Giao d\u1ECBch th\u1EF1c $x_{ij} = a_{ij}X_{j}$"}</MathText></caption><thead><tr><th scope="col">Cung ↓ / Nhận →</th>{[1, 2, 3].map(n => <th scope="col" key={n} className={j === n - 1 ? 'io-receiver' : ''}>Ngành {n}</th>)}{kind !== 'table' && <><th scope="col"><MathText inline>{"$D_{i}$"}</MathText></th><th scope="col"><MathText inline>{"$X_{i}$"}</MathText></th></>}</tr></thead><tbody>{a.map((row, r) => <tr key={r}><th scope="row" className={r === i ? 'io-supplier' : ''}>Ngành {r + 1}</th>{row.map((v, c) => <td key={c} className={`${r === i ? 'io-row' : ''} ${c === j ? 'io-col' : ''} ${r === i && c === j ? 'io-picked' : ''} ${changed && r === 1 && c === 0 ? 'io-changed' : ''}`}>{fmt(kind === 'table' ? v : transactions[r][c])}</td>)}{kind !== 'table' && <><td>{d[r]}</td><td className="io-total">{fmt(output[r])}</td></>}</tr>)}</tbody></table></div>
-{kind === 'table' ? <><div className="course-readings"><Reading label={"Ngành $" + (i + 1) + "$ cung cấp"} value={"$a_{" + (i + 1) + (j + 1) + "}=" + fmt(a[i][j]) + "$"} tone="orange" /><Reading label={"Sản lượng ngành nhận $" + (j + 1) + "$"} value={"$X_{" + (j + 1) + "}=" + output[j] + "$"} /><Reading label="Giao dịch thực" value={fmt(transactions[i][j])} tone="violet" /></div><Formula>{`$x_{${i + 1}${j + 1}}=${a[i][j]}\\cdot${output[j]}=${transactions[i][j]}$. Hệ số không phải lượng giao dịch thực.`}</Formula></> : kind === 'flows' ? <Formula>{step < 3 ? `Ngành 2 cung cho ngành ${j + 1}: $x_{2${j + 1}}=${a[1][j]}\\cdot${output[j]}=${transactions[1][j]}$.` : step === 3 ? R`Ngành 2 cung cả ba: $.3(210)+.2(180)+.1(200)=119$.` : step === 4 ? R`Cả ba cung ngành 3: $(.2+.1+.3)200=120$.` : R`Biết $x_{13}=40$: $X_3=40/.2=200$, rồi $x_{23}=.1(200)=20$.`}</Formula> : kind === 'balance' ? <Formula>{step < 3 ? `Ngành ${i + 1}: $${transactions[i].map(v => v.toFixed(0)).join('+')}+${ioD[i]}=${ioX[i]}$.` : R`Gộp ba dòng: $X=AX+D\iff(I-A)X=D$. Mọi ngành đều thỏa cân đối, không phải chỉ một dòng.`}</Formula> : kind === 'demand' ? <><Formula>{R`$\Delta D=(10,-5,5)^T$, $\Delta X=(I-A)^{-1}\Delta D$. A giữ nguyên.`}</Formula><div className="course-readings">{output.map((v, c) => <Reading key={c} label={`$\\Delta X_{${c + 1}}$`} value={`${v - ioX[c] >= 0 ? '+' : ''}${fmt(v - ioX[c])}`} tone={['orange', 'blue', 'violet'][c]} />)}</div><p>Biến động đầu ra phản ánh cả nhu cầu trực tiếp lẫn liên kết trung gian.</p></> : <><Formula>{step === 0 ? R`Ban đầu: $a_{21}=.3$, $X=(210,180,200)^T$.` : R`Ngành 1 tiết kiệm 1/3 đầu vào từ 2: $a'_{21}=.2$. Giữ $D=(113,61,44)^T$, giải $(I-A')X'=D$.`}</Formula><p>Ô đổi có viền tím. Các sản lượng được giải lại đồng thời; nhu cầu cuối vẫn là 113, 61, 44.</p></>}
+{kind === 'table' ? <><div className="course-readings"><Reading label={"Ngành $" + (i + 1) + "$ cung cấp"} value={"$a_{" + (i + 1) + (j + 1) + "}=" + fmt(a[i][j]) + "$"} tone="orange" /><Reading label={"Sản lượng ngành nhận $" + (j + 1) + "$"} value={"$X_{" + (j + 1) + "}=" + output[j] + "$"} /><Reading label="Giao dịch thực" value={fmt(transactions[i][j])} tone="violet" /></div><Formula>{`$x_{${i + 1}${j + 1}}=${a[i][j]}\\cdot${output[j]}=${transactions[i][j]}$. Hệ số không phải lượng giao dịch thực.`}</Formula></> : kind === 'flows' ? <Formula>{step < 3 ? `Ngành 2 cung cho ngành ${j + 1}: $x_{2${j + 1}}=${a[1][j]}\\cdot${output[j]}=${transactions[1][j]}$.` : step === 3 ? R`Ngành 2 cung cả ba: $.3(210)+.2(180)+.1(200)=119$.` : step === 4 ? R`Cả ba cung ngành 3: $(.2+.1+.3)200=120$.` : R`Biết $x_{13}=40$: $X_3=40/.2=200$, rồi $x_{23}=.1(200)=20$.`}</Formula> : kind === 'balance' ? <Formula>{step < 3 ? `Ngành ${i + 1}: $${transactions[i].map(v => v.toFixed(0)).join('+')}+${ioD[i]}=${ioX[i]}$.` : R`Gộp ba dòng: $X=AX+D\iff(I-A)X=D$. Mọi ngành đều thỏa cân đối, không phải chỉ một dòng.`}</Formula> : kind === 'demand' ? <><Formula>{step === 0 ? R`Trạng thái ban đầu: $D=(113,61,44)^T$, $X=(210,180,200)^T$. Chưa đổi nhu cầu: $\Delta D=\Delta X=0$.` : R`Nhu cầu mới $D^{\prime}=(123,56,49)^T$, nên $\Delta D=(10,-5,5)^T$ và $\Delta X=(I-A)^{-1}\Delta D$. A giữ nguyên.`}</Formula><div className="course-readings">{output.map((v, c) => <Reading key={c} label={`$\\Delta X_{${c + 1}}$`} value={`${v - ioX[c] >= 0 ? '+' : ''}${fmt(v - ioX[c])}`} tone={['orange', 'blue', 'violet'][c]} />)}</div><p>Biến động đầu ra phản ánh cả nhu cầu trực tiếp lẫn liên kết trung gian.</p></> : <><Formula>{step === 0 ? R`Ban đầu: $a_{21}=.3$, $X=(210,180,200)^T$.` : R`Ngành 1 tiết kiệm 1/3 đầu vào từ 2: $a'_{21}=.2$. Giữ $D=(113,61,44)^T$, giải $(I-A')X'=D$.`}</Formula><p>Ô đổi có viền tím. Các sản lượng được giải lại đồng thời; nhu cầu cuối vẫn là 113, 61, 44.</p></>}
  </>;
     }}</Scene>;
 }
@@ -227,7 +227,7 @@ export function RateScene({
       const ymax = marginal ? 320 : elastic ? 5 : 30,
         xmax = marginal ? 9 : elastic ? 60 : 5;
       return <><Plot fn={f} xmax={xmax} ymax={ymax} point={[x, y]} tangent={slope} secant={average ? [0, 0] : [x + h, f(x + h)]} delta={!average} label={`${title}, x=${fmt(x)}, bước h=${fmt(h)}`} />
-  <div className="course-readings">{average ? <><Reading label="Bi\xEAn $f'(x)$" value={fmt(slope)} tone="orange" /><Reading label="B\xECnh qu\xE2n $\\frac{f(x)}{x}$" value={fmt(y / x)} tone="violet" /></> : elastic ? <><Reading label="$\\frac{\\Delta x}{x}$" value={`${fmt(100 * h / x)}%`} tone="orange" /><Reading label="$\\frac{\\Delta y}{y}$ th\u1EF1c t\u1EBF" value={`${fmt(100 * actual / y)}%`} /><Reading label="$\\varepsilon \\cdot \\frac{\\Delta x}{x}$ x\u1EA5p x\u1EC9" value={`${fmt(100 * x * slope / y * h / x)}%`} tone="violet" /></> : <><Reading label="$\\Delta x$" value={fmt(h)} tone="orange" /><Reading label="$\\Delta y$ th\u1EF1c" value={fmt(actual)} /><Reading label={kind === 'secant' ? "$\\frac{\\Delta y}{\\Delta x}$" : "$dy = f'\\cdot \\Delta x$"} value={fmt(kind === 'secant' ? actual / h : dy)} tone="violet" /></>}</div>
+  <div className="course-readings">{average ? <><Reading label={"Biên $f'(x)$"} value={fmt(slope)} tone="orange" /><Reading label={"Bình quân $\\frac{f(x)}{x}$"} value={fmt(y / x)} tone="violet" /></> : elastic ? <><Reading label={"$\\frac{\\Delta x}{x}$"} value={`${fmt(100 * h / x)}%`} tone="orange" /><Reading label={"$\\frac{\\Delta y}{y}$ thực tế"} value={`${fmt(100 * actual / y)}%`} /><Reading label={"$\\varepsilon \\cdot \\frac{\\Delta x}{x}$ xấp xỉ"} value={`${fmt(100 * x * slope / y * h / x)}%`} tone="violet" /></> : <><Reading label={"$\\Delta x$"} value={fmt(h)} tone="orange" /><Reading label={"$\\Delta y$ thực"} value={fmt(actual)} /><Reading label={kind === 'secant' ? "$\\frac{\\Delta y}{\\Delta x}$" : "$dy = f'\\cdot \\Delta x$"} value={fmt(kind === 'secant' ? actual / h : dy)} tone="violet" /></>}</div>
   <Formula>{average ? `Tại $x=${x}$: biên bằng ${fmt(slope)}, bình quân bằng ${fmt(y / x)}. ${x === 2 ? 'Hai độ dốc cùng bằng 4; bình quân đạt cực tiểu.' : x < 2 ? 'Biên thấp hơn bình quân: bình quân đang giảm.' : 'Biên cao hơn bình quân: bình quân đang tăng.'}` : elastic ? R`$\varepsilon_{y,x}(30)=\frac{30+60}{2(30+30)}=\frac34$. Khi $x$ tăng $1\%$, $y$ tăng xấp xỉ $0{,}75\%$. Sai khác giữa thay đổi thực và xấp xỉ giảm khi bước nhỏ lại.` : marginal ? R`$f(5)=123$, $f'(5)=44$. $\Delta y=44h+4h^2$, $dy=44h$. Sai lệch $4h^2$ thu hẹp khi h giảm.` : kind === 'secant' ? `$\\frac{(2+h)^2-4}{h}=4+h=${4 + h}\\longrightarrow4=f'(2)$.` : R`$\Delta y=4h+h^2$, $dy=4h$. Cùng bước h nhưng hai độ cao khác nhau; sai lệch là $h^2$.`}</Formula>
  </>;
     }}</Scene>;
@@ -272,21 +272,21 @@ export function ImplicitScene() {
     return y;
   };
   const stages = [
-    R`Xét $F(x,y)=4x^2+xy^3-5x+3y+4ye^x-7=0$. Bài toán yêu cầu tìm $y(0)$ rồi mới tính đạo hàm tại điểm tương ứng.`,
+    R`Xét $g(x,y)=4x^2+xy^3-5x+3y+4ye^x-7=0$. Bài toán yêu cầu tìm $y(0)$ rồi mới tính đạo hàm tại điểm tương ứng.`,
     R`Thay $x=0$ vào phương trình gốc: $3y+4y-7=0$.`,
     R`Giải phương trình theo $y$: $7y-7=0$, nên $y(0)=1$ và điểm cần xét là $(0,1)$.`,
-    R`Lấy đạo hàm hai vế theo $x$, xem $y=y(x)$: $8x+y^3+3xy^2y'-5+3y'+4ye^x+4ye^xy'=0$.`,
+    R`Lấy đạo hàm hai vế theo $x$, xem $y=y(x)$: $8x+y^3+3xy^2y'-5+3y'+4ye^x+4e^xy'=0$.`,
     R`Thu các hạng chứa $y'$: $(3xy^2+3+4e^x)y'=-(8x+y^3-5+4ye^x)$.`,
-    R`Tại $(0,1)$, $F_x=1-5+4=0$ và $F_y=3+4=7$. Điều kiện $F_y\ne0$ được thỏa.`,
-    R`Do đó $y'(0)=-\frac{F_x(0,1)}{F_y(0,1)}=-\frac{0}{7}=0$.`,
+    R`Tại $(0,1)$, $g_x=1-5+4=0$ và $g_y=3+4=7$. Điều kiện $g_y\ne0$ được thỏa.`,
+    R`Do đó $y'(0)=-\frac{g_x(0,1)}{g_y(0,1)}=-\frac{0}{7}=0$.`,
     R`Tiếp tuyến tại $(0,1)$ là $y-1=0$. Ta đã xác định độ dốc cục bộ mà không cần giải tường minh $y$ theo $x$.`
   ];
-  return <Scene id="implicit" title="Tìm điểm trên đường ẩn rồi tính độ dốc" description="Xác định $y(0)$ từ phương trình, sau đó tính đạo hàm tại điểm nghiệm tương ứng." steps={8} interval={2600}>{step => <><Plot fn={branch} xmin={-0.6} xmax={0.6} ymin={0} ymax={1.8} point={step >= 2 ? [0, 1] : undefined} tangent={step >= 7 ? 0 : undefined} label="Nhánh cục bộ F(x,y)=0 qua điểm (0,1)" /><div className="course-readings"><Reading label="$x_0$" value="0" tone="orange" />{step >= 2 && <Reading label="$y_0$" value="1" tone="blue" />}{step >= 5 && <><Reading label="$F_x(0,1)$" value="0" tone="violet" /><Reading label="$F_y(0,1)$" value="7" tone="blue" /></>}{step >= 6 && <Reading label="$y'(0)$" value="0" tone="orange" />}</div><Formula>{stages[step]}</Formula></>}</Scene>;
+  return <Scene id="implicit" title="Tìm điểm trên đường ẩn rồi tính độ dốc" description="Xác định $y(0)$ từ phương trình, sau đó tính đạo hàm tại điểm nghiệm tương ứng." steps={8} interval={2600}>{step => <><Plot fn={branch} xmin={-0.6} xmax={0.6} ymin={0} ymax={1.8} point={step >= 2 ? [0, 1] : undefined} tangent={step >= 7 ? 0 : undefined} label="Nhánh cục bộ g(x,y)=0 qua điểm (0,1)" /><div className="course-readings"><Reading label="$x_0$" value="0" tone="orange" />{step >= 2 && <Reading label="$y_0$" value="1" tone="blue" />}{step >= 5 && <><Reading label="$g_x(0,1)$" value="0" tone="violet" /><Reading label="$g_y(0,1)$" value="7" tone="blue" /></>}{step >= 6 && <Reading label="$y'(0)$" value="0" tone="orange" />}</div><Formula>{stages[step]}</Formula></>}</Scene>;
 }
 export function PartialScene({ kind = 'partial' }) {
   const [variable, setVariable] = useState('x');
 
-  if (kind === 'total-differential') return <Scene id={kind} title="Vi phân toàn phần: cộng các tác động nhỏ" description="Giữ đạo hàm tại điểm ban đầu, tính riêng từng đóng góp rồi cộng lại." steps={4}>{step => <>
+  if (kind === 'total-differential') return <Scene id={kind} title="Vi phân toàn phần: cộng các tác động nhỏ" description={R`Giả sử $f(10,5)=1000$, $f_x(10,5)=2$, $f_y(10,5)=-3$. Dùng $\Delta x=0{,}1$, $\Delta y=-0{,}2$ để ước lượng tại điểm mới.`} steps={4}>{step => <>
     <div className="differential-contributions">
       <div className={'contribution-bar tone-orange ' + (step >= 1 ? 'shown' : '')}><span>Δx = +0,1</span><strong>fₓΔx = +0,2</strong></div>
       <div className={'contribution-bar tone-blue ' + (step >= 2 ? 'shown' : '')}><span>Δy = −0,2</span><strong>fᵧΔy = +0,6</strong></div>
@@ -321,7 +321,7 @@ export function PartialScene({ kind = 'partial' }) {
   }}</Scene>;
 }
 export function SignChartScene() {
-  return <Scene id="sign-chart" title="Đường đi của hàm và bảng dấu đạo hàm" description="$f=x^{3}-3x$. M\xE0u cam \u0111\xE1nh d\u1EA5u v\xF9ng gi\u1EA3m; xanh d\u01B0\u01A1ng \u0111\xE1nh d\u1EA5u v\xF9ng t\u0103ng. C\xE1c \u0111i\u1EC3m d\u1EEBng c\u1EA7n ki\u1EC3m tra \u0111\u1ED5i d\u1EA5u." steps={9}>{step => {
+  return <Scene id="sign-chart" title="Đường đi của hàm và bảng dấu đạo hàm" description={"$f=x^{3}-3x$. Màu cam đánh dấu vùng giảm; xanh dương đánh dấu vùng tăng. Các điểm dừng cần kiểm tra đổi dấu."} steps={9}>{step => {
       const x = -2 + step * .5;
       return <><Plot fn={v => v ** 3 - 3 * v} xmin={-2} xmax={2} ymin={-3} ymax={3} point={[x, x ** 3 - 3 * x]} tangent={3 * x * x - 3} label={`Hàm bậc ba, x=${x}, đạo hàm=${3 * x * x - 3}`} /><table className="course-sign-table"><tbody><tr><th>x</th><td><MathText inline>{"\u2212$\\infty$"}</MathText></td><td>−1</td><td></td><td>1</td><td><MathText inline>{"+$\\infty$"}</MathText></td></tr><tr><th><MathText inline>{"$f'$"}</MathText></th><td className="sign-positive">+</td><td>0</td><td className="sign-negative">−</td><td>0</td><td className="sign-positive">+</td></tr><tr><th>f</th><td>↗</td><td>Cực đại 2</td><td>↘</td><td>Cực tiểu −2</td><td>↗</td></tr></tbody></table><Formula>{`Tại $x=${x}$, $f'(x)=${3 * x * x - 3}$. ${Math.abs(x) === 1 ? 'Đạo hàm bằng 0 tại điểm dừng; dấu hai phía quyết định loại cực trị.' : Math.abs(x) > 1 ? 'Đạo hàm dương: hàm đang tăng.' : 'Đạo hàm âm: hàm đang giảm.'}`}</Formula></>;
     }}</Scene>;
@@ -333,7 +333,7 @@ export function K51ExtremaScene() {
     { x: -1, y: 2, determinant: -8, fxx: -2, kind: 'saddle', label: 'Điểm yên ngựa' },
     { x: -1, y: -2, determinant: 8, fxx: -2, kind: 'maximum', label: 'Cực đại địa phương' },
   ];
-  return <Scene id="k51-extrema" title="Bài K51: phân loại đủ bốn điểm dừng" description="Giải hệ điều kiện dừng, rồi dùng dấu của định thức Hessian và đạo hàm bậc hai để phân loại từng điểm." steps={4}>{step => {
+  return <Scene id="k51-extrema" title="Phân loại bốn điểm dừng bằng Hessian" description={R`Minh họa với $f(x,y)=x^3/3-x+y^3/3-4y$. Giải hệ điểm dừng, rồi xét độ cong tại từng điểm.`} steps={4}>{step => {
     const shown = points.slice(0, step + 1);
     const active = points[Math.min(step, points.length - 1)];
     const cx = x => 260 + 76 * x;
@@ -388,11 +388,11 @@ export function ExtremaScene({
     max: [-1, -1],
     saddle: [1, -1]
   };
-  if (kind === 'global-optimum') return <Scene id={kind} title="Từ độ cong đến tối ưu toàn cục" description="$\\pi =20q_{1}+16q_{2}-q_{1}^{2}-q_{2}^{2}-q_{1}q_{2}$. T\xE2m (8,4) l\xE0 \u0111i\u1EC3m d\u1EEBng; x\xE9t sai l\u1EC7ch $u=q_{1}-8, v=q_{2}-4$." steps={7}>{step => {
-      const u = step - 3,
-        v = step % 3 - 1,
+  if (kind === 'global-optimum') return <Scene id={kind} title="Từ độ cong đến tối ưu toàn cục" description={"$\\pi =20q_{1}+16q_{2}-q_{1}^{2}-q_{2}^{2}-q_{1}q_{2}$. Tâm (8,4) là điểm dừng; xét sai lệch $u=q_{1}-8, v=q_{2}-4$."} steps={7}>{step => {
+      const u = [-3, -2, -1, -.5, 1, .5, 0][step],
+        v = [-1, 0, 1, .5, -1, .5, 0][step],
         loss = u * u + u * v + v * v;
-      return <><div className="course-readings"><Reading label="$q_{1}$" value={8 + u} tone="orange" /><Reading label="$q_{2}$" value={4 + v} /><Reading label="$\\pi (q_{1},q_{2})$" value={112 - loss} tone="violet" /></div><Formula>{R`$\pi=112-(u^2+uv+v^2)$, với $u^2+uv+v^2=(u+v/2)^2+3v^2/4\ge0$.`}</Formula><div className="global-loss"><span style={{
+      return <><div className="course-readings"><Reading label="$q_{1}$" value={8 + u} tone="orange" /><Reading label="$q_{2}$" value={4 + v} /><Reading label={"$\\pi (q_{1},q_{2})$"} value={112 - loss} tone="violet" /></div><Formula>{R`$\pi=112-(u^2+uv+v^2)$, với $u^2+uv+v^2=(u+v/2)^2+3v^2/4\ge0$.`}</Formula><div className="global-loss"><span style={{
             width: `${Math.max(3, 100 - loss * 5)}%`
           }}><MathText inline>{"$\\pi$ = "}</MathText>{112 - loss}</span></div><p><MathText inline>{"Ch\u1EC9 $u=v=0$ cho gi\xE1 tr\u1ECB 112. B\u1EA5t \u0111\u1EB3ng th\u1EE9c \u0111\xFAng tr\xEAn to\xE0n mi\u1EC1n, n\xEAn x\xE1c nh\u1EADn t\u1ED1i \u0111a to\xE0n c\u1EE5c, kh\xF4ng ch\u1EC9 \u0111\u1ECBa ph\u01B0\u01A1ng."}</MathText></p></>;
     }}</Scene>;
@@ -403,7 +403,7 @@ export function ExtremaScene({
             min: 'Cực tiểu',
             max: 'Cực đại',
             saddle: 'Yên ngựa'
-          }).map(([key, v]) => <button aria-pressed={shape === key} onClick={() => setShape(key)} key={key}>{v}</button>)}</div><Surface a={a} b={b} phase={step} /><Formula><MathText inline>{`$\\nabla f(0,0)=0$, $H=\\begin{pmatrix}${2 * a}&0\\\\0&${2 * b}\\end{pmatrix}$, $D=${d}$. ${d < 0 ? "$D<0$: m\u1ED9t h\u01B0\u1EDBng t\u0103ng, m\u1ED9t h\u01B0\u1EDBng gi\u1EA3m \u2014 y\xEAn ng\u1EF1a." : a > 0 ? "$D>0$ v\xE0 $f_{xx}>0$: c\u1EF1c ti\u1EC3u ch\u1EB7t." : "$D>0$ v\xE0 $f_{xx}<0$: c\u1EF1c \u0111\u1EA1i ch\u1EB7t."}`}</MathText></Formula><p><MathText inline>{"C\xF9ng m\u1ED9t \u0111i\u1EC3m d\u1EEBng, ba c\u1EA5u tr\xFAc kh\xE1c nhau. N\u1EBFu $D=0$ th\xEC ti\xEAu chu\u1EA9n kh\xF4ng k\u1EBFt lu\u1EADn; c\u1EA7n x\xE9t tr\u1EF1c ti\u1EBFp."}</MathText></p></>;
+          }).map(([key, v]) => <button aria-pressed={shape === key} onClick={() => setShape(key)} key={key}>{v}</button>)}</div><Surface a={a} b={b} phase={step} /><Formula>{`$\\nabla f(0,0)=0$, $H=\\begin{pmatrix}${2 * a}&0\\\\0&${2 * b}\\end{pmatrix}$, $D=${d}$. ${d < 0 ? "$D<0$: m\u1ED9t h\u01B0\u1EDBng t\u0103ng, m\u1ED9t h\u01B0\u1EDBng gi\u1EA3m \u2014 y\xEAn ng\u1EF1a." : a > 0 ? "$D>0$ v\xE0 $f_{xx}>0$: c\u1EF1c ti\u1EC3u ch\u1EB7t." : "$D>0$ v\xE0 $f_{xx}<0$: c\u1EF1c \u0111\u1EA1i ch\u1EB7t."}`}</Formula><p><MathText inline>{"C\xF9ng m\u1ED9t \u0111i\u1EC3m d\u1EEBng, ba c\u1EA5u tr\xFAc kh\xE1c nhau. N\u1EBFu $D=0$ th\xEC ti\xEAu chu\u1EA9n kh\xF4ng k\u1EBFt lu\u1EADn; c\u1EA7n x\xE9t tr\u1EF1c ti\u1EBFp."}</MathText></p></>;
     }}</Scene>;
 }
 export function LagrangeScene({
@@ -424,7 +424,7 @@ export function LagrangeScene({
   return <Scene id={kind} title={bordered ? 'Một Hessian biên kiểm tra độ cong tiếp xúc' : 'Chỉ di chuyển trên đường ràng buộc'} description={'$f=xy, c-g=10-x-y=0, x,y\\geq 0$. Đường khả thi biến bài toán thành $f=x(10-x)$.'} steps={7}>{step => {
       const x = 2 + step,
         y = 10 - x;
-      return <><Plot fn={t => t * (10 - t)} xmax={10} ymax={30} point={[x, x * y]} tangent={10 - 2 * x} label={`Giá trị trên ràng buộc: x=${x},y=${y},f=${x * y}`} />{bordered ? <><div className="course-matrices"><div><h4><MathText inline>{"Hessian bi\xEAn $H_2$"}</MathText></h4><MatrixGrid matrix={[[0, 1, -1], [1, 0, -1], [-1, -1, 0]]} highlight={(i, j) => i === Math.floor(step / 3) || j === Math.floor(step / 3) ? 'geometry-retained' : ''} /></div><div><Reading label="$\\det  H_2$" value="$2 > 0$" tone="violet" /><Reading label="$Q$" value="$-2 < 0$" tone="orange" /></div></div><Formula>{R`$t=(1,-1)^{\mathsf T}$ là một vectơ tiếp tuyến. $Q=g_y^2L_{xx}-2g_xg_yL_{xy}+g_x^2L_{yy}=-2$, do đó $\det H_2=-Q=2$. Độ cong trên đường âm, cho cực đại địa phương; $25-(x-5)^2\le25$ xác nhận toàn cục.`}</Formula></> : <><div className="course-readings"><Reading label="x" value={x} tone="orange" /><Reading label="$y=10-x$" value={y} /><Reading label="$f=xy$" value={x * y} tone="violet" /></div><Formula>{R`$L=xy+\lambda(10-x-y)$. Hệ dừng: $y-\lambda=0, x-\lambda=0, 10-x-y=0\implies x=y=\lambda=5$. Không bỏ phương trình ràng buộc.`}</Formula></>}</>;
+      return <><Plot fn={t => t * (10 - t)} xmax={10} ymax={30} point={[x, x * y]} tangent={10 - 2 * x} label={`Giá trị trên ràng buộc: x=${x},y=${y},f=${x * y}`} />{bordered ? <><div className="course-matrices"><div><h4><MathText inline>{"Hessian bi\xEAn $H_2$"}</MathText></h4><MatrixGrid matrix={[[0, 1, 1], [1, 0, 1], [1, 1, 0]]} highlight={(i, j) => i === Math.floor(step / 3) || j === Math.floor(step / 3) ? 'geometry-retained' : ''} /></div><div><Reading label={"$\\det  H_2$"} value="$2 > 0$" tone="violet" /><Reading label="$Q$" value="$-2 < 0$" tone="orange" /></div></div><Formula>{R`Với $g=x+y$, tại điểm dừng $(5,5)$ có $t=(1,-1)^{\mathsf T}$ là một vectơ tiếp tuyến. $Q=g_y^2L_{xx}-2g_xg_yL_{xy}+g_x^2L_{yy}=-2$, do đó $\det H_2=-Q=2$. Độ cong trên đường âm, cho cực đại địa phương; $25-(x-5)^2\le25$ xác nhận toàn cục.`}</Formula></> : <><div className="course-readings"><Reading label="x" value={x} tone="orange" /><Reading label="$y=10-x$" value={y} /><Reading label="$f=xy$" value={x * y} tone="violet" /></div><Formula>{R`$L=xy+\lambda(10-x-y)$. Hệ dừng: $y-\lambda=0, x-\lambda=0, 10-x-y=0\implies x=y=\lambda=5$. Không bỏ phương trình ràng buộc.`}</Formula></>}</>;
     }}</Scene>;
 }
 const odeStories = {
@@ -446,7 +446,7 @@ const odeStories = {
   'integration-parts': {
     title: 'Từng phần: chuyển một đạo hàm sang thừa số đơn giản hơn',
     description: String.raw`Tính $\int 2xe^{2x}\,dx$ trong phương trình tuyến tính. Giữ dấu trừ và hệ số $1/2$.`,
-    frames: [R`$u=\color{#c26421}{x},\quad dv=\color{#315fd2}{2e^{2x}dx}$.`, R`$du=\color{#c26421}{dx},\quad v=\color{#315fd2}{e^{2x}}$.`, R`$\int2xe^{2x}dx=xe^{2x}-\int e^{2x}dx$.`, R`$=e^{2x}(x-1/2)+C$.`, R`Kiểm tra: $\big[e^{2x}(x-1/2)\big]'=2xe^{2x}$.`]
+    frames: [R`$u=\color{#a94c14}{x},\quad dv=\color{#315fd2}{2e^{2x}dx}$.`, R`$du=\color{#a94c14}{dx},\quad v=\color{#315fd2}{e^{2x}}$.`, R`$\int2xe^{2x}dx=xe^{2x}-\int e^{2x}dx$.`, R`$=e^{2x}(x-1/2)+C$.`, R`Kiểm tra: $\big[e^{2x}(x-1/2)\big]'=2xe^{2x}$.`]
   }
 };
 export function ODEProcessScene({
@@ -473,14 +473,14 @@ export function DynamicsScene({
   const config = {
     growth: ['Tăng trưởng mũ: tỉ lệ với chính quy mô', "$N'=kN, N_{0}=500$, g\u1EA5p \u0111\xF4i sau 10 th\xE1ng.", t => 500 * 2 ** (t / 10), 3000, 24],
     'bounded-growth': ['Tăng trưởng giới hạn: tỉ lệ với phần còn thiếu', "$N'=k(4-N), N_{0}=1, N(10)=2$; quy m\xF4 \u0111o theo $N_{0}$.", t => 4 - 3 * Math.exp(-Math.log(1.5) * t / 10), 4.5, 40],
-    exchange: ['Tỷ giá điều chỉnh theo tỷ giá cân bằng', "$s^{e}(t)=10+0{,}2t$, $\\gamma=0{,}5$, $s(0)=12$.", t => 10 + .2 * t + 2.4 * Math.exp(-.5 * t) - .4, 16, 20],
-    solow: ['Vốn bình quân tiến về trạng thái dừng', "$k'=s\\sqrt k-(n+\\delta )k; s=0,4$ v\xE0 $n+\\delta =0,1$. \u0110\u1EB7t $v=\\sqrt k$ th\xEC $v'=0,2-0,05v$.", t => (4 - 3 * Math.exp(-.05 * t)) ** 2, 18, 80]
+    exchange: ['Logarit tỷ giá điều chỉnh theo đường cân bằng', "$s^{e}(t)=10+0{,}2t$, $\\gamma=0{,}5$, $s(0)=12$. $s,s^e$ là logarit tỷ giá; tỷ giá mức tương ứng là $S=e^s$.", t => 10 + .2 * t + 2.4 * Math.exp(-.5 * t) - .4, 16, 20],
+    solow: ['Vốn bình quân tiến về trạng thái dừng', "$k'=s\\sqrt k-(n+\\delta )k; s=0,4$, $n+\\delta=0,1$ và $k(0)=1$. Đặt $v=\\sqrt k$ thì $v'=0,2-0,05v$.", t => (4 - 3 * Math.exp(-.05 * t)) ** 2, 18, 80]
   }[kind];
   const [title, description, fn, ymax, xmax] = config;
   return <Scene id={kind} title={title} description={description} steps={9} interval={1700}>{step => {
       const t = step * xmax / 8,
         value = fn(t);
-      return <><Plot fn={fn} xlabel="t" ylabel={kind === 'solow' ? 'k' : kind === 'exchange' ? 's' : 'N'} xmax={xmax} ymax={ymax} point={[t, value]} label={`${title}, t=${fmt(t)}, giá trị ${fmt(value)}`} /><div className="course-readings"><Reading label="Thời gian t" value={fmt(t)} tone="orange" /><Reading label={kind === 'solow' ? 'Vốn bình quân k(t)' : kind === 'exchange' ? 'Tỷ giá s(t)' : 'Quy mô N(t)'} value={fmt(value)} tone="violet" />{kind === 'exchange' && <Reading label="Sai lệch $s-s_e$" value={fmt(2.4 * Math.exp(-.5 * t) - .4, 4)} />}</div><Formula>{kind === 'growth' ? R`$N(t)=500\\cdot2^{t/10}$. Tại t=24: $N\approx2639$. Giả thiết tốc độ tỉ lệ không đổi trong toàn khoảng dự báo.` : kind === 'bounded-growth' ? R`$N=4-3e^{-kt}$, $k=\ln(3/2)/10$. N tăng chậm dần tới 4; không đạt 4 trong thời gian hữu hạn.` : kind === 'exchange' ? R`$E(t)=2{,}4e^{-0{,}5t}-0{,}4\\to-0{,}4$. Tỷ giá $s(t)=s^{e}(t)+E(t)$; chênh lệch dài hạn phản ánh xu hướng của tỷ giá cân bằng.` : R`$k(t)=[4-3e^{-.05t}]^2	o16$. Với $k>0$, $k<16$ cho $k'>0$, $k>16$ cho $k'<0$; $k=0$ cũng là nghiệm cân bằng.`}</Formula></>;
+      return <><Plot fn={fn} xlabel="t" ylabel={kind === 'solow' ? 'k' : kind === 'exchange' ? 's' : 'N'} xmax={xmax} ymax={ymax} point={[t, value]} label={`${title}, t=${fmt(t)}, giá trị ${fmt(value)}`} /><div className="course-readings"><Reading label="Thời gian t" value={fmt(t)} tone="orange" /><Reading label={kind === 'solow' ? 'Vốn bình quân k(t)' : kind === 'exchange' ? 'Logarit tỷ giá s(t)' : 'Quy mô N(t)'} value={fmt(value)} tone="violet" />{kind === 'exchange' && <Reading label="Sai lệch log $s-s^e$" value={fmt(2.4 * Math.exp(-.5 * t) - .4, 4)} />}</div><Formula>{kind === 'growth' ? R`$N(t)=500\cdot2^{t/10}$. Tại t=24: $N\approx2639$. Giả thiết tốc độ tỉ lệ không đổi trong toàn khoảng dự báo.` : kind === 'bounded-growth' ? R`$N=4-3e^{-kt}$, $k=\ln(3/2)/10$. N tăng chậm dần tới 4; không đạt 4 trong thời gian hữu hạn.` : kind === 'exchange' ? R`$E(t)=2{,}4e^{-0{,}5t}-0{,}4\to-0{,}4$. Logarit tỷ giá $s(t)=s^{e}(t)+E(t)$; sai lệch log dài hạn khác $0$. Tỷ số mức $S/S^e=e^E$ tiến về $e^{-0{,}4}$, không phải chênh lệch tiền tệ cố định.` : R`$k(t)=[4-3e^{-.05t}]^2	o16$. Với $k>0$, $k<16$ cho $k'>0$, $k>16$ cho $k'<0$; $k=0$ cũng là nghiệm cân bằng.`}</Formula></>;
     }}</Scene>;
 }
 export function LectureParameterMovie() {
@@ -507,7 +507,7 @@ export function LectureParameterMovie() {
     ? '$m=1$: dòng cuối là $0=0$; $r(A)=r(\\bar A)=2$. Đặt $z=t$. Khi đó $y=-2-\\frac{3}{2}t$ và từ phương trình đầu suy ra $x=5+\\frac{5}{2}t$, với $t\\in\\mathbb R$.'
     : m === 6
       ? '$m=6$: dòng cuối thành $0=20$, nên $r(A)=2<r(\\bar A)=3$ và hệ vô nghiệm.'
-      : '$m=' + m + '$: ba trụ đều khác $0$, nên hệ có nghiệm duy nhất; $y=z=\\frac{4}{' + (m - 6) + '}$ và $x=-\\frac{' + (m + 14) + '}{' + (m - 6) + '}.';
+      : R`$m=${m}$: ba trụ đều khác $0$, nên hệ có nghiệm duy nhất; $y=z=\frac{4}{${m - 6}}$ và $x=-\frac{${m + 14}}{${m - 6}}$.`;
   return <div>
     <label className="course-inline-control">Tham số <MathText inline>{'$m$'}</MathText>
       <select value={m} onChange={event => setM(Number(event.target.value))}>
@@ -519,7 +519,7 @@ export function LectureParameterMovie() {
       frames={frames}
       divider={3}
       title="Biện luận hạng của hệ có tham số"
-      description="Khử trên ma trận mở rộng kích thước $3\\times4$. Không chia cho biểu thức phụ thuộc vào $m$ trước khi xét các giá trị làm trụ cuối bằng $0$."
+      description={"Khử trên ma trận mở rộng kích thước $3\\times4$. Không chia cho biểu thức phụ thuộc vào $m$ trước khi xét các giá trị làm trụ cuối bằng $0$."}
       conclusion={result}
       label="biện luận hệ có tham số"
     />

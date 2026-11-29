@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3600" fill="none">
+ <defs><radialGradient id="ink"><stop stop-color="#f1c7b0" stop-opacity=".16"/><stop offset="1" stop-color="#f1c7b0" stop-opacity="0"/></radialGradient><radialGradient id="lilac"><stop stop-color="#bec9ed" stop-opacity=".15"/><stop offset="1" stop-color="#bec9ed" stop-opacity="0"/></radialGradient></defs>
+ <!-- An editor's margin: a copper pen nib, a folded page, a bookmark. -->
+ <ellipse cx="1510" cy="350" rx="180" ry="250" fill="url(#ink)"/>
+ <g transform="translate(1460 210) rotate(19 50 95)" stroke="#f1c7b0" stroke-width="2">
+  <path d="M26 10h48v44H26z" fill="#30272b"/><path d="m26 54-18 69 42 66 42-66-18-69z" fill="#27232a"/><path d="M50 189v-71m-14-64h28M29 125l21 64 21-64"/><circle cx="50" cy="110" r="8"/><path d="M34 25h32m-32 11h32" opacity=".5"/>
+ </g>
+ <ellipse cx="70" cy="1140" rx="180" ry="280" fill="url(#lilac)"/>
+ <g transform="translate(26 990) rotate(-5 55 90)">
+  <path d="M0 0h93l21 23v166H0z" fill="#24242f" stroke="#bec9ed" stroke-width="2"/><path d="M93 0v23h21M17 43h70m-70 12h49m-49 24h78m-78 12h78m-78 12h70m-70 24h78m-78 12h60m-60 12h73" stroke="#bec9ed" opacity=".45"/>
+  <path d="M75 0v55l10-8 10 8V0" fill="#f1c7b0" stroke="#f1c7b0"/>
+ </g>
+ <ellipse cx="1510" cy="2260" rx="180" ry="200" fill="url(#ink)"/>
+ <g transform="translate(1460 2170)"><path d="M5 6h96v112H5z" fill="#2c272d" stroke="#f1c7b0" stroke-width="2"/><path d="M18 24h71M18 35h50m-50 24h71m-71 11h65m-65 11h71m-71 11h43" stroke="#f1c7b0" opacity=".5"/><path d="M74 6v48l10-8 10 8V6" fill="#bec9ed"/></g>
+</svg>

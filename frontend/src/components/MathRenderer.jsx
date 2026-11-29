@@ -3,6 +3,8 @@ import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { replaceEmoticons } from '../utils/emoticonMapper';
 import { sanitizeHtml, sanitizeUrl } from '../utils/htmlSanitizer';
+import { splitMarkdownTableRow } from '../utils/markdownTable';
+import { hasRichTextMarkup } from '../utils/richTextMarkup';
 
 const FLAG_MAP = {
   '🇻🇳': 'vn', '🇺🇸': 'us', '🇬🇧': 'gb', '🇫🇷': 'fr', '🇩🇪': 'de',
@@ -86,7 +88,7 @@ export default function MathRenderer({ text, className = '', inline = false, emo
     normalized = replaceFlagEmojisWithImages(normalized);
 
     // Check if input contains rich HTML tags from WYSIWYG editor
-    const hasHtmlTags = /<\/?(?:a|abbr|article|b|blockquote|br|code|dd|del|div|dl|dt|em|figcaption|figure|h[1-6]|hr|i|img|li|main|ol|p|pre|s|section|small|span|strong|sub|sup|table|tbody|td|th|thead|tr|u|ul)\b[^>]*>/i.test(normalized);
+    const hasHtmlTags = hasRichTextMarkup(normalized);
     if (hasHtmlTags) {
       const processedHtml = renderHtmlWithMath(normalized);
       const hasBlockTags = /<(div|p|blockquote|table|ul|ol|h[1-6])\b/i.test(normalized);
@@ -220,7 +222,7 @@ function renderMarkdownParagraphs(content) {
           <tbody>
             {rows.map((rowStr, rIdx) => {
               if (isHeaderSeparator(rowStr)) return null;
-              const cells = rowStr.split('|').filter((_, idx, arr) => idx !== 0 && idx !== arr.length - 1);
+              const cells = splitMarkdownTableRow(rowStr);
               const isFirstRow = rIdx === 0;
               return (
                 <tr key={rIdx} className={isFirstRow ? 'table-header-row' : 'table-body-row'}>

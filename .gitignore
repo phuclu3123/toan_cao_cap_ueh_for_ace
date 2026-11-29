@@ -31,3 +31,6 @@ frontend/.env.*
 Portfolio/
 portfolio/
 portfo/
+
+# Local recovery snapshots; may contain private development configuration.
+.local-backups/

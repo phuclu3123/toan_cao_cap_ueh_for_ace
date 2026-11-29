@@ -1,0 +1,14 @@
+import { useId } from 'react';
+import '../../assets/styles/LearningAtmosphere.css';
+
+export default function LearningAtmosphere({ kind }) {
+  const id = useId().replace(/:/g, '');
+  return <div className={`learning-atmosphere atmosphere-${kind}`} aria-hidden="true"><svg viewBox="0 0 600 600" fill="none">
+    <defs><radialGradient id={`${id}-halo`}><stop stopColor={kind === 'exam' ? '#f8c8a4' : '#bec9ed'} stopOpacity=".45"/><stop offset="1" stopColor="#bec9ed" stopOpacity="0"/></radialGradient><radialGradient id={`${id}-moon`} cx="30%" cy="25%"><stop stopColor="#fff5d9"/><stop offset="1" stopColor="#e2c4a6"/></radialGradient><linearGradient id={`${id}-cloud`} x2="1" y2="1"><stop stopColor="#bec9ed"/><stop offset="1" stopColor="#656383"/></linearGradient></defs>
+    <circle cx="300" cy="300" r="295" fill={`url(#${id}-halo)`}/>
+    {kind === 'library' && <><circle cx="325" cy="234" r="105" fill={`url(#${id}-moon)`}/><g fill="#a58a80" opacity=".16"><circle cx="283" cy="196" r="23"/><circle cx="360" cy="252" r="32"/><circle cx="297" cy="286" r="13"/><circle cx="365" cy="182" r="11"/></g><path d="M95 355c-3-33 23-55 50-48 6-48 66-66 96-29 31-14 67 5 68 37 28-5 46 12 43 40H95Z" fill={`url(#${id}-cloud)`}/><path d="M367 312c-1-22 15-35 34-32 9-33 46-39 66-14 23-4 46 16 42 46H367Z" fill="#ddd5ef"/><path d="M175 396h250" stroke="#fff2d2" strokeWidth="2" opacity=".35"/></>}
+    {kind === 'exam' && <><g stroke="#f8d8a4" strokeWidth="3" strokeLinecap="round">{Array.from({length:11},(_,i)=><path key={i} d="M300 116v-26" transform={`rotate(${i*18-90} 300 300)`}/>)}</g><path d="M170 310a130 130 0 0 1 260 0" fill={`url(#${id}-moon)`}/><path d="M125 321h350M155 339h290M198 357h204" stroke="#f8cba8" strokeWidth="4" strokeLinecap="round"/><g fill="#a3b6da"><path d="M78 286c0-20 16-33 34-29 9-31 49-35 63-6 21-3 36 13 32 35H78Z"/><path d="M410 241c0-17 15-28 29-25 6-23 36-25 48-5 15-3 30 11 28 30H410Z"/></g></>}
+    {kind === 'journal' && <><g transform="rotate(-25 300 285)"><circle cx="300" cy="285" r="102" fill="#c3b5ed"/><ellipse cx="300" cy="285" rx="195" ry="40" stroke="#f1c7b0" strokeWidth="17"/><path d="M202 279a102 102 0 0 1 199 0" fill="#c3b5ed"/></g><path d="M195 421h214M236 438h132" stroke="#f1c7b0" strokeWidth="2" opacity=".3"/><circle cx="458" cy="143" r="15" fill="#f8e6a4"/></>}
+    {kind === 'community' && <><circle cx="300" cy="280" r="105" fill="#202538" stroke="#b9deeb" strokeWidth="3"/><path d="M256 264c0-57 91-57 91-5 0 29-47 27-47 62m0 23v8" stroke="#f8e6a4" strokeWidth="12" strokeLinecap="round"/><circle cx="300" cy="280" r="155" stroke="#b9deeb" strokeOpacity=".35" strokeDasharray="4 14"/><circle cx="448" cy="235" r="19" fill="#bec9ed"/><circle cx="198" cy="397" r="14" fill="#f1c7b0"/><path d="M121 248h43m-21-21v43" stroke="#b9deeb" strokeWidth="3"/></>}
+  </svg></div>;
+}

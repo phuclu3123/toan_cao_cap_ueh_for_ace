@@ -238,7 +238,8 @@
 
 .blog-comment-form input::placeholder,
 .blog-comment-form textarea::placeholder {
-  color: color-mix(in srgb, var(--article-muted) 68%, transparent);
+  color: var(--article-muted);
+  opacity: 1;
 }
 
 .blog-comment-label-row {

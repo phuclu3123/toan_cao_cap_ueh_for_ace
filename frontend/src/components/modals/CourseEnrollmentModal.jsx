@@ -158,8 +158,8 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
       if (requestId !== quoteRequestRef.current) return;
       setTerms(policy.data);
       const selectedOrder = saved?.data?.order ? stampPayment(saved.data.order) : null;
-      if (resume) setPendingOrder(selectedOrder && !saved.data.resumeAutomatically ? selectedOrder : null);
-      if (selectedOrder && saved.data.resumeAutomatically) {
+      if (resume) setPendingOrder(selectedOrder && (course.isFree ? ['CREATING', 'PENDING'].includes(selectedOrder.status) : !saved.data.resumeAutomatically) ? selectedOrder : null);
+      if (selectedOrder && saved.data.resumeAutomatically && !course.isFree) {
         setOrder(selectedOrder); setStatus(selectedOrder.status); setStep('payment');
         setQuote(selectedOrder.pricingSnapshot || null); trackOrder(selectedOrder); return;
       }
@@ -171,7 +171,7 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
     } catch (failure) {
       if (requestId === quoteRequestRef.current) { setQuote(null); setError(failure.message || 'Chưa xác nhận được học phí. Vui lòng thử lại.'); }
     } finally { if (requestId === quoteRequestRef.current) setQuoteLoading(false); }
-  }, [course.id, trackOrder]);
+  }, [course.id, course.isFree, trackOrder]);
   useEffect(() => {
     const timer = window.setTimeout(() => loadQuote('', true), 0);
     return () => { window.clearTimeout(timer); quoteRequestRef.current += 1; };
@@ -417,6 +417,19 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
     event.preventDefault();
     if (submittingRef.current) return;
     setError('');
+    if (isFree) {
+      if (pendingOrder) { setError('Hãy kiểm tra và hủy đơn cũ trước khi kích hoạt miễn phí.'); return; }
+      submittingRef.current = true;
+      setSubmitting(true);
+      try {
+        const response = await apiFetch('/api/course-commerce/free-enrollment', { method: 'POST', signal: AbortSignal.timeout(25000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ courseId: course.id, version: course.commerceVersion }) });
+        const payload = await readApiJson(response);
+        if (!payload.data?.entitlement?.allowed) throw new Error('Chưa thể kích hoạt quyền học. Vui lòng thử lại.');
+        completeEnrollment(payload.data.entitlement);
+      } catch (failure) { setError(failure.message || 'Chưa kích hoạt được khóa học. Vui lòng tải lại trang và thử lại.'); }
+      finally { submittingRef.current = false; setSubmitting(false); }
+      return;
+    }
     if (pendingOrder && !checkoutAttemptRef.current) { setError('Bạn có một đơn đang chờ. Hãy chọn tiếp tục đơn đó hoặc hủy để dùng giá/mã mới.'); return; }
     if (hasUnappliedCode && !frozen) { setPromotionError('Bấm Áp dụng để kiểm tra mã hoặc xóa mã trước khi tiếp tục.'); return; }
 
@@ -616,6 +629,7 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
         <div className="enrollment-modal__body">
           {step === 'details' && isFree && (
             <form className="free-enrollment" onSubmit={createOrder}>
+              {pendingOrder && <section className="checkout-pending"><h3>Bạn còn một đơn thanh toán cũ</h3><p>Đơn #{pendingOrder.orderCode} có số tiền {formatPrice(pendingOrder.amount)}. Khóa học hiện được mở miễn phí; kiểm tra và hủy đơn cũ trước khi kích hoạt.</p><button type="button" className="checkout-pending__replace" disabled={replacing} onClick={() => handleReplacePending()}>{replacing ? 'Đang xác minh đơn cũ…' : 'Kiểm tra và hủy đơn cũ'}</button></section>}
               <span className="free-enrollment__icon">
                 <BookOpen size={29} />
               </span>
@@ -645,7 +659,7 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
 
               {error && <p className="enrollment-error" role="alert">{error}</p>}
 
-              <button type="submit" className="enrollment-primary-action" disabled={submitting}>
+              <button type="submit" className="enrollment-primary-action" disabled={submitting || replacing || quoteLoading || Boolean(pendingOrder)}>
                 {submitting
                   ? <><Loader2 size={18} className="spinner" /> Đang kích hoạt…</>
                   : <><BookOpen size={18} /> Kích hoạt học miễn phí</>}

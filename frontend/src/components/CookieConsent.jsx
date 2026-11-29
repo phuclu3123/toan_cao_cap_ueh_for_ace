@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ShieldCheck, X, ChevronRight } from 'lucide-react';
 import { CONSENT_SETTINGS_EVENT, readConsent, saveConsent } from '../utils/cookieConsent';
 import '../assets/styles/CookieConsent.css';
@@ -29,7 +30,7 @@ export default function CookieConsent() {
     setSettings(false);
     setMessage(result.persisted ? 'Đã lưu lựa chọn về cookie và dữ liệu trên thiết bị.' : 'Đã áp dụng cho phiên này. Trình duyệt hiện không cho phép lưu lựa chọn.');
   };
-  return <>
+  return createPortal(<>
     {!consent && !settings && <section className="cookie-banner privacy-ui" aria-label="Lựa chọn cookie">
       <div className="cookie-copy"><ShieldCheck size={22} aria-hidden="true" /><div>
         <p className="cookie-eyebrow">Cookie & quyền riêng tư</p>
@@ -48,5 +49,5 @@ export default function CookieConsent() {
       <div className="cookie-dialog-actions"><button onClick={() => handleSave(false)}>Chỉ dùng cần thiết</button><button className="privacy-primary" onClick={() => handleSave(preferences)}>Lưu lựa chọn</button></div>
     </dialog>}
     <div className="privacy-sr" role="status">{message}</div>
-  </>;
+  </>, document.body);
 }

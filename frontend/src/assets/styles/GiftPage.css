@@ -28,7 +28,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #d62828;
+  color: #ba2424;
   font-weight: 700;
   font-size: 0.9rem;
   background: rgba(255, 255, 255, 0.4);
@@ -62,6 +62,10 @@
 }
 
 .rose-svg-wrapper {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
   width: 100%;
   max-width: 450px;
   aspect-ratio: 1;
@@ -303,6 +307,8 @@
 
 /* Card popping out of envelope */
 .letter-inner-card {
+  font: inherit;
+  cursor: pointer;
   position: absolute;
   background-color: #eae2b7;
   width: 288px;
@@ -412,6 +418,14 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   display: flex;
@@ -433,9 +447,22 @@
   border-radius: var(--radius-lg);
   padding: 24px;
   position: relative;
+  max-height: calc(100dvh - 40px);
+  overflow: hidden;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.2);
   animation: letterPopup 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.letter-modal-overlay:not([open]) { display: none; }
+.letter-modal-overlay::backdrop { background: transparent; }
+.letter-modal-box > .letter-modal-dashed-border { min-height: 0; height: auto; max-height: calc(100dvh - 90px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.letter-modal-box .stamp-tl { left: 8px; right: auto; }
+.gift-page-wrapper :is(button,a):focus-visible { outline: 3px solid #8d1d28; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .gift-page-wrapper *, .letter-modal-overlay, .letter-modal-overlay * { animation: none !important; transition: none !important; }
+  .gift-page-wrapper .animate-path { stroke-dashoffset: 0; }
+  .gift-page-wrapper .floating-hearts { display: none; }
 }
 
 @keyframes letterPopup {
@@ -552,76 +579,76 @@
     padding: 6px 14px;
     font-size: 0.8rem;
   }
-  
+
   .rose-svg-wrapper {
     max-width: 320px;
   }
-  
+
   .click-prompt-text {
     font-size: 1.1rem;
   }
-  
+
   .typing-svg-container {
     top: 5%;
     width: 90%;
     height: 30vh;
   }
-  
+
   .valentines-card {
     width: 280px;
     height: 190px;
   }
-  
+
   .envelope-flap {
     border-left-width: 140px;
     border-right-width: 140px;
     border-top-width: 100px;
   }
-  
+
   .envelope-front {
     border-left-width: 140px;
     border-right-width: 140px;
     border-bottom-width: 95px;
   }
-  
+
   .letter-inner-card {
     width: 250px;
     height: 155px;
     left: 15px;
     top: 15px;
   }
-  
+
   .card-message {
     font-size: 1.5rem;
   }
-  
+
   .envelope-shadow {
     width: 300px;
     top: 200px;
   }
-  
+
   .letter-title {
     font-size: 1.7rem;
   }
-  
+
   .letter-body-text {
     font-size: 1.15rem;
   }
-  
+
   .cat-gif-container {
     width: 50px;
   }
-  
+
   .heart-gif-container {
     width: 90px;
   }
-  
+
   .letter-modal-box {
     padding: 16px;
   }
-  
+
   .letter-modal-dashed-border {
     padding: 12px;
-    min-height: 350px;
+    min-height: 0;
   }
 }

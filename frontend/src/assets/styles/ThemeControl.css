@@ -1,0 +1,35 @@
+.theme-control { position: relative; display: inline-flex; flex: 0 0 auto; }
+.theme-control-trigger { cursor: pointer; }
+.theme-control-trigger:focus-visible { outline: 2px solid var(--ui-ink,currentColor); outline-offset: 3px; }
+.theme-control.is-mobile { display: block; min-width: 0; }
+.theme-control.is-mobile .theme-control-trigger { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.theme-menu {
+  position: fixed;
+  z-index: 15000;
+  width: 218px;
+  padding: 6px;
+  border: 1px solid #e5e3e0;
+  border-radius: 16px;
+  background: #fffefa;
+  color: #262529;
+  box-shadow: 0 12px 32px #15151a14, 0 2px 6px #15151a08;
+  font: 500 14px/1.4 var(--font-body, sans-serif);
+}
+.theme-menu-heading { padding: 8px 10px 7px; color: #727078; font-size: 12px; font-weight: 500; }
+.theme-menu-option {
+  display: flex; align-items: center; gap: 11px; width: 100%; min-height: 44px;
+  padding: 10px; border: 0; border-radius: 10px; background: transparent;
+  color: inherit; text-align: left; font: inherit; cursor: pointer;
+}
+.theme-menu-option > svg { flex: 0 0 auto; }
+.theme-menu-option > span { flex: 1; }
+.theme-menu-option[aria-checked='true'] { background: #eeebfa; color: #443b69; }
+.theme-menu-option:hover { background: #f1efec; }
+.theme-menu-option:focus-visible { outline: 2px solid #8b80ab; outline-offset: -2px; }
+.theme-menu-option[aria-checked='true']:hover { background: #e5e0f4; }
+.theme-menu.is-mobile { position: absolute; right: 0; bottom: calc(100% + 8px); max-width: calc(100vw - 48px); }
+:root[data-theme='dark'] .theme-menu { background: #202125; border-color: #393a41; color: #f0eef5; box-shadow: 0 12px 32px #0004; }
+:root[data-theme='dark'] .theme-menu-heading { color: #aaa7b2; }
+:root[data-theme='dark'] .theme-menu-option[aria-checked='true'] { background: #39344b; color: #e5ddff; }
+:root[data-theme='dark'] .theme-menu-option:hover { background: #2b2c32; }
+:root[data-theme='dark'] .theme-menu-option[aria-checked='true']:hover { background: #433d58; }

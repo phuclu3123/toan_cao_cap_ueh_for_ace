@@ -19,7 +19,7 @@ const TIER_ICONS = {
 };
 
 /**
- * UserRankBadge component displays AoPS style tier badges and instructor badges with clean Lucide SVG icons.
+ * UserRankBadge component displays contribution tiers and instructor badges with clean Lucide SVG icons.
  */
 export default function UserRankBadge({ points = 0, isAdmin = false, isInstructor = false, size = 'normal', showPoints = false }) {
   const tier = isAdmin ? MEMBER_TIERS.find(item => item.id === 'owner') : getTierByPoints(points);
@@ -37,8 +37,8 @@ export default function UserRankBadge({ points = 0, isAdmin = false, isInstructo
       <span
         className="user-rank-badge"
         style={{
-          color: tier.color,
-          backgroundColor: tier.bgColor,
+          color: `var(--rank-surface-ink, ${tier.color})`,
+          backgroundColor: `var(--rank-surface-bg, ${tier.bgColor})`,
           borderColor: tier.borderColor
         }}
       >

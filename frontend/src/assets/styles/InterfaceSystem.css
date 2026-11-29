@@ -72,7 +72,8 @@ body, :root[data-theme='dark'] body { background: var(--ui-canvas); }
 .designed-courses .courses-hero-badge, .designed-courses .section-subtitle { color: var(--ui-accent); }
 .designed-courses .course-hero-links .btn-primary, .designed-courses .btn-course-detail { background: var(--ui-accent); border-color: var(--ui-accent); color: var(--ui-on-accent); }
 .exam-catalog-page .catalog-primary-link { background: var(--ui-accent); color: var(--ui-on-accent); }
-.exam-catalog-page .catalog-eyebrow, .exam-catalog-page .exam-ticket-top > span:first-child, .exam-catalog-page .exam-ticket-bottom, .exam-catalog-page .exam-note-link { color: var(--ui-accent); }
+.exam-catalog-page .catalog-eyebrow, .exam-catalog-page .exam-ticket-bottom, .exam-catalog-page .exam-note-link { color: var(--ui-accent); }
+.exam-catalog-page .exam-ticket-top > span:first-child { color: #20222a; }
 .designed-courses .courses-hero h1 { font-size: clamp(2.5rem,4vw,4rem); line-height: 1.25; }
 .course-shelf-note { border-radius: 5px; }
 .enterprise-home .enterprise-cta .consult-form-container { background: var(--ui-paper); border-color: var(--ui-line); color: var(--ui-ink); box-shadow: none; }

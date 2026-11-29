@@ -62,6 +62,15 @@ const findEnrollment = async ({ userId, courseId, mongoSession = null }) => {
   return query.lean();
 };
 
+export const grantFreeEnrollment = async ({ user, courseId, mongoSession }) => {
+  const existing = await findEnrollment({ userId: user.id, courseId, mongoSession });
+  if (existing?.status === 'REVOKED') throw Object.assign(new Error('Quyền học đã bị thu hồi. Vui lòng liên hệ để được hỗ trợ.'), { statusCode: 403, code: 'ACCESS_REVOKED' });
+  if (existing) return normalizeEnrollment(existing);
+  // Insert only: never overwrite a paid enrollment or restore a revoked one.
+  const [enrollment] = await Enrollment.create([{ userId: user.id, username: user.username, courseId, source: 'FREE', status: 'ACTIVE', grantedAt: new Date() }], { session: mongoSession });
+  return normalizeEnrollment(enrollment);
+};
+
 export const grantEnrollment = async ({
   userId,
   username,

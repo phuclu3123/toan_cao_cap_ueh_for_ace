@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 5200" fill="none">
+ <defs>
+  <radialGradient id="warm"><stop stop-color="#ffd39b" stop-opacity=".32"/><stop offset="1" stop-color="#ffd39b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cool"><stop stop-color="#b9deeb" stop-opacity=".18"/><stop offset="1" stop-color="#b9deeb" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shade" x1="0" x2="1" y2="1"><stop stop-color="#f7d7bc"/><stop offset="1" stop-color="#bf8e75"/></linearGradient>
+  <linearGradient id="arm"><stop stop-color="#9ca3b8"/><stop offset=".5" stop-color="#d0c0bc"/><stop offset="1" stop-color="#6c6e80"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  <pattern id="draft" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#b9deeb" stroke-opacity=".18" stroke-width=".8"/></pattern>
+  <linearGradient id="paper"><stop stop-color="#bec9ed" stop-opacity=".16"/><stop offset="1" stop-color="#b9deeb" stop-opacity=".035"/></linearGradient>
+ </defs>
+ <!-- Tracing sheets and a translucent set square make one study desk,
+      rather than unrelated stickers. All material stays in the outer gutter. -->
+ <ellipse cx="0" cy="540" rx="240" ry="360" fill="url(#cool)"/>
+ <g transform="translate(-110 160) rotate(-11 80 190)">
+  <path d="M0 0h240v610H0Z" fill="url(#paper)" stroke="#bec9ed" stroke-opacity=".16"/>
+  <path d="M12 17h214v578H12Z" fill="url(#draft)"/>
+  <path d="M0 0h240v16H0Z" fill="#bec9ed" fill-opacity=".14"/>
+  <path d="M217 94v200" stroke="#c4edfa" stroke-opacity=".45" stroke-width="2"/>
+ </g>
+ <g transform="translate(1480 1110) rotate(15 40 120)">
+  <path d="M0 0v260h190ZM35 81l96 144H35Z" fill="#acd6af" fill-opacity=".13" fill-rule="evenodd" stroke="#c5e4c8" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M8 30h12M8 58h8M8 86h12M8 114h8M8 142h12M8 170h8M8 198h12M8 226h8" stroke="#d8edd9" stroke-opacity=".65"/>
+ </g>
+ <ellipse cx="1595" cy="2210" rx="200" ry="280" fill="url(#cool)"/>
+ <g transform="translate(1470 1900) rotate(6 60 100)">
+  <path d="M-7-40h160v330H-7Z" fill="#b9deeb" fill-opacity=".065" stroke="#b9deeb" stroke-opacity=".2"/>
+  <path d="M132-40v330" stroke="#b9deeb" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M5-20h122v283H5Z" fill="url(#draft)"/>
+ </g>
+ <ellipse cx="0" cy="2950" rx="200" ry="300" fill="url(#cool)"/>
+ <g transform="translate(-65 2690) rotate(-7 70 120)">
+  <path d="M0 0h180v330H0Z" fill="#bec9ed" fill-opacity=".07" stroke="#bec9ed" stroke-opacity=".25"/>
+  <path d="M14 15h152v300H14Z" fill="url(#draft)"/>
+  <path d="M163 70v140" stroke="#ded5ff" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M5 15h15v15H5m0 24h15v15H5m0 24h15v15H5m0 24h15v15H5" stroke="#ded5ff" stroke-opacity=".6" stroke-width="2"/>
+ </g>
+ <ellipse cx="1600" cy="4410" rx="210" ry="350" fill="url(#warm)"/>
+ <g transform="translate(1490 4120) rotate(8 60 160)">
+  <path d="M0 0h160v400H0Z" fill="#f1c7b0" fill-opacity=".06" stroke="#f1c7b0" stroke-opacity=".2"/>
+  <path d="M0 23h160M20 50h120v325H20Z" stroke="#f1c7b0" stroke-opacity=".2"/>
+  <path d="M0 23h83" stroke="#ffe1bf" stroke-opacity=".65" stroke-width="2"/>
+ </g>
+ <!-- A single adjustable lamp, painted as a real desk object. -->
+ <ellipse cx="1494" cy="245" rx="170" ry="245" fill="url(#warm)"/>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="m1510 214 67 103-62 153" stroke="#15161c" stroke-width="13"/>
+  <path d="m1510 214 67 103-62 153" stroke="url(#arm)" stroke-width="7"/>
+  <circle cx="1577" cy="317" r="10" fill="#ccb4a8" stroke="#eee0d3" stroke-width="1.5"/>
+  <path d="M1470 470h95q12 0 15 15h-125q3-15 15-15Z" fill="#b79b90" stroke="#e6cec2"/>
+  <path d="m1488 176-35 71 85 34 21-77Z" fill="url(#shade)" stroke="#ffe4cf" stroke-width="1.5"/>
+  <path d="m1453 247 85 34" stroke="#ffe7b1" stroke-width="13" opacity=".6" filter="url(#glow)"/>
+  <path d="m1453 247 85 34" stroke="#fff4d7" stroke-width="4"/>
+  <path d="m1471 207 12-23" stroke="#fff4e6" stroke-width="2" opacity=".6"/>
+ </g>
+ <!-- A bookend composition beside the catalog; no loose symbols or rulers. -->
+ <ellipse cx="83" cy="1330" rx="140" ry="250" fill="url(#cool)"/>
+ <g transform="translate(29 1190) rotate(-4 60 90)" stroke-linejoin="round">
+  <path d="M14 0h27v188H14Z" fill="#bec9ed" stroke="#e5e4ff"/><path d="M41 11h29v177H41Z" fill="#b9deeb" stroke="#e6f6fb"/>
+  <path d="m74 1 27-6 41 181-27 6Z" fill="#f1c7b0" stroke="#ffe5d5"/>
+  <path d="M21 20h13m-13 10h13m-13 126h13m-13 9h13M48 35h15m-15 9h15m-15 109h15M83 25l11-3m-7 18 11-3m17 110 10-3" stroke="#48465b" stroke-width="1.5" opacity=".65"/>
+  <path d="M7 188h143v8H7Z" fill="#b0a3b7"/>
+ </g>
+ <!-- A clipped practice note, positioned in the opposite gutter. -->
+ <g transform="translate(1446 2040) rotate(6 60 85)">
+  <rect x="9" y="10" width="112" height="149" rx="5" fill="#b9deeb" opacity=".2"/>
+  <rect width="112" height="149" rx="5" fill="#f4e7cf" stroke="#fff1d8"/>
+  <path d="M40 4v-17q0-14 13-14t13 14V4m-23 0h20v19H43Z" stroke="#9392ac" stroke-width="3"/>
+  <path d="M19 46h72M19 59h51m-51 29 7 7 14-18m12 10h39M19 123h61" stroke="#5b5360" stroke-width="1.5"/>
+  <path d="M84 149v-25l12 5 7-5v25Z" fill="#b49fd4"/>
+ </g>
+ <!-- A small plant catches the warm desk light beside the lower reading scene. -->
+ <ellipse cx="89" cy="3350" rx="145" ry="235" fill="url(#warm)"/>
+ <g transform="translate(28 3180)" stroke="#d8e6d5" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M60 136V14m0 86L18 54m42 18 43-42" stroke="#acd6af" stroke-width="3"/>
+  <path d="M59 60Q23 57 16 16 54 13 59 60Z" fill="#9abfa3"/><path d="M61 92q5-46 49-47-3 42-49 47Z" fill="#c0d9b6"/>
+  <path d="M60 119Q14 111 8 75q44-5 52 44Z" fill="#acd6af"/>
+  <path d="M59 35Q41 11 58-17q26 23 1 52Z" fill="#b9debd"/>
+  <path d="M21 136h83l-13 74H34Z" fill="#e0b39e" stroke="#ffe0ca"/><path d="M17 132h91v16H17Z" fill="#f1c7b0" stroke="#ffe0ca"/>
+  <path d="M42 159v34" stroke="#fff0e1" opacity=".5"/>
+ </g>
+ <g fill="#ffe1a3"><circle cx="122" cy="772" r="2"/><circle cx="1464" cy="1550" r="1.5"/><circle cx="59" cy="3690" r="2"/></g>
+</svg>

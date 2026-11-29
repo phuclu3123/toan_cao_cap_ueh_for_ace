@@ -70,7 +70,7 @@ export default function CoursesPage() {
       {/* Hero Section */}
       <section className="courses-hero">
         <div className="container">
-          <div>
+          <div className="courses-hero-copy">
           <span className="courses-hero-badge">
             <Video size={15} /> {t.coursesPage.kicker || 'KHÓA HỌC E-LEARNING'}
           </span>

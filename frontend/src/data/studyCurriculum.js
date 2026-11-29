@@ -13,6 +13,9 @@ import { reviewedDifferentialEquations } from './reviewedDifferentialEquations.j
 import { reviewCalculus } from './reviewedCalculus.js';
 import { completeCurriculum } from './curriculumCompletion.js';
 import { normalizeStudyMath } from '../../../shared/studyMath.mjs';
+import { applyTheoryReview2026 } from './theoryReview2026.js';
+import { applyTheoryDepth2026 } from './theoryDepth2026.js';
+import { applyExamCheatsheets2026 } from './examCheatsheets2026.js';
 
 const titles = { 6: 'Đại lượng biên & Co giãn', 7: 'Hàm nhiều biến & Vi phân', 8: 'Cực trị một và hai biến' };
 const rewritten = { 'chuyen-de-2': reviewedAlgebra, 'chuyen-de-3': reviewedSystems, 'chuyen-de-4': reviewedInputOutput, 'chuyen-de-10': reviewedDifferentialEquations };
@@ -21,7 +24,7 @@ export const studyTopics = flashcardTopics.map(topic => {
   const chapter = Number(topic.id.split('-').at(-1));
   const authored = rewritten[topic.id] || reviewCalculus(chapter, buildTextbook(topic.id, completeAlgebraFoundation(topic.id, base)));
   const foundation = { ...authored, sections: authored.sections.map(section => ({ ...section, references: section.references || authored.references })) };
-  const completed = normalizeStudyMath(completeCurriculum({
+  const completed = normalizeStudyMath(applyExamCheatsheets2026(applyTheoryDepth2026(applyTheoryReview2026(completeCurriculum({
     ...topic,
     title: titles[chapter] || topic.shortTitle,
     shortTitle: titles[chapter] || topic.shortTitle,
@@ -30,7 +33,7 @@ export const studyTopics = flashcardTopics.map(topic => {
     lesson: { ...foundation, traps: foundation.sections.map(section => section.trap), workedExample: foundation.sections[0].workedExample },
     flashcards: textbookCards(topic.id, foundation.sections),
     quiz: studyQuestions[chapter].map((question, index) => ({ ...question, id: `${topic.id}-check-${index + 1}` })),
-  }));
+  })))));
   return { ...completed, flashcards: textbookCards(topic.id, completed.lesson.sections), lesson: { ...completed.lesson, traps: completed.lesson.sections.map(s => s.trap), workedExample: completed.lesson.sections[0].workedExample } };
 });
 export const studyTopicIds = studyTopics.map(topic => topic.id);

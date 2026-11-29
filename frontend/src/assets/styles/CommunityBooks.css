@@ -1,0 +1,75 @@
+/* A shared study notebook. The list keeps its existing dimensions and controls;
+   only the ground, paper header and illustration belong to this treatment. */
+:root .app-container.community-route {
+  --qa-ground: #f7f6f2;
+  --qa-paper-rule: #595d7810;
+  --qa-book-header: #fffefa;
+  --qa-book-border: #deddd6;
+  --book-ink: #565364;
+  --book-pencil: #88819f;
+  --book-paper: #fffefa;
+  --book-cover: #dce0f4;
+  --book-ribbon: #edc8a2;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--qa-ground);
+  background-image: repeating-linear-gradient(0deg,transparent 0 63px,var(--qa-paper-rule) 63px 64px);
+  background-size: auto;
+}
+:root[data-theme='dark'] .app-container.community-route {
+  --qa-ground: #111214;
+  --qa-paper-rule: #d8d2ee08;
+  --qa-book-header: #1b1c20;
+  --qa-book-border: #36363e;
+  --book-ink: #dad3ee;
+  --book-pencil: #a8adca;
+  --book-paper: #27282e;
+  --book-cover: #666888;
+  --book-ribbon: #ddbc93;
+  background-color: var(--qa-ground);
+  background-image: repeating-linear-gradient(0deg,transparent 0 63px,var(--qa-paper-rule) 63px 64px);
+}
+/* Remove the previous full-page stage SVG, including its vertical light cones. */
+:root[data-theme] .app-container.community-route > .route-night-atmosphere { display: none !important; }
+:root[data-theme] .community-route .qa-math-site-wrapper { background: transparent; }
+:root[data-theme] .community-route .qa-focused-feed.qa-community-workspace .qa-explore-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 8px 24px;
+  padding: 18px 32px 28px;
+  border: 1px solid var(--qa-book-border);
+  border-radius: 18px;
+  background: var(--qa-book-header);
+  box-shadow: none;
+  overflow: hidden;
+  align-items: end;
+}
+.qa-focused-feed .qa-bookplate {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: 130px;
+  margin-bottom: 6px;
+  pointer-events: none;
+}
+.qa-bookplate-open { display: block; width: 290px; height: 130px; flex: 0 1 290px; }
+.qa-bookplate-stack { display: block; width: 185px; height: 114px; margin-right: 12px; }
+:root[data-theme] .community-route .qa-focused-feed .qa-explore-row :is(h1,p,.qa-explore-count-pill) { color: var(--ui-ink); }
+:root[data-theme] .community-route .qa-focused-feed .qa-explore-row p { color: var(--ui-muted); margin-bottom: 0; }
+:root[data-theme] .community-route .qa-focused-feed .qa-explore-count-pill { color: var(--ui-muted); background: transparent; }
+:root[data-theme] .community-route .qa-focused-feed.qa-community-workspace .qa-ask-question-btn {
+  box-shadow: none;
+  background: var(--ui-pastel-sun);
+  color: #30291c;
+  border: 1px solid transparent;
+  align-self: end;
+}
+:root[data-theme] .community-route .qa-focused-feed.qa-community-workspace .qa-ask-question-btn:hover { border-color: #a88a48; }
+@media (max-width:600px) {
+  :root[data-theme] .community-route .qa-focused-feed.qa-community-workspace .qa-explore-row { grid-template-columns: 1fr; padding: 12px 20px 22px; gap: 16px; }
+  .qa-focused-feed .qa-bookplate { height: 100px; margin: 0 0 -4px -7px; }
+  .qa-bookplate-open { width: 235px; height: 104px; flex-basis: 235px; }
+  .qa-bookplate-stack { display: none; }
+  :root[data-theme] .community-route .qa-focused-feed.qa-community-workspace .qa-ask-question-btn { justify-self: start; }
+}

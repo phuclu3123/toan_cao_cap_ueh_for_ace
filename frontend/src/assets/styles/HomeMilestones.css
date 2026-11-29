@@ -1,3 +1,17 @@
+/* A dated annotation joins the original moving collection of photographs. */
+.hp-award-2026 { display: flex; align-items: center; gap: 28px; padding-block: 10px 0; margin-top: 35px; scroll-margin-top: 110px; }
+.hp-award-year { color: var(--ui-accent); font: 400 3.5rem/1 'Lora',Georgia,serif; letter-spacing: -.06em; }
+.campus-home .hp-award-2026 h3 { color: var(--ui-ink); font: 400 clamp(1.3rem,2vw,1.8rem)/1.4 'Lora',Georgia,serif; margin-bottom: 7px; }
+.hp-award-2026 p { color: var(--ui-muted); font-size: .8rem; line-height: 1.8; }
+.hp-award-note { margin-left: auto; color: var(--ui-muted); font: 400 1.9rem/1.5 'Oooh Baby',cursive; rotate: -3deg; }
+.hp-award-cutout { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 9px #30271b26); }
+.hp-memento[data-format='portrait'] { flex-basis: 180px; width: 180px; }
+.hp-memento[data-format='landscape'] { flex-basis: 320px; width: 320px; }
+.hp-memento > a { display: block; }
+.hp-memento > a:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 12px; border-radius: 4px; }
+:root[data-theme='dark'] .hp-award-cutout { filter: drop-shadow(0 0 10px #f8e6a425) drop-shadow(0 10px 10px #0005); }
+@media(max-width:760px) { .hp-award-2026 { align-items: start; gap: 20px; padding-inline: 8px; } .hp-award-year { font-size: 2.7rem; } .hp-award-note { display: none; } }
+@media(prefers-reduced-motion:reduce) { .hp-memento[data-format] { width: min(100%,280px); } }
 /* A quiet strip of real paper mementos, beneath the consultation form. */
 .hp-mementos { --mementos-duration: 64s; padding-top: clamp(88px,8vw,128px); }
 .hp-mementos-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 28px; }

@@ -10,7 +10,7 @@
     <meta name="keywords" content="Toán Cao Cấp, Toán Cao Cấp UEH, Đề thi Toán Cao Cấp UEH, Giải bài tập Toán UEH, α∫M4A, Hỗ Trợ Học Tập, UEH, Lời Giải Toán Cao Cấp" />
     <meta name="author" content="Phúc Lư" />
     <meta name="robots" content="index, follow" />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://toancaocapueh.id.vn/" />
@@ -32,157 +32,138 @@
     <meta property="twitter:image" content="https://toancaocapueh.id.vn/images/brand/aim4a-social-20261125.png" />
     <meta property="twitter:image:alt" content="α∫M4A - Math for all • Aim for A" />
 
-    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#07110f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" id="app-theme-color" content="#f4f2ec" />
     <title>α∫M4A - Math for all • Aim for A</title>
 
     <!-- Pre-paint theme synchronization script (Prevents FOUC) -->
     <script>
       (function() {
         window.__UEH_TCC_BOOT_STARTED__ = performance.now();
+        var preference = 'system';
+        var theme = 'light';
         try {
-          var savedTheme = localStorage.getItem('ueh_tcc_theme');
-          var theme = savedTheme || 'light';
-          if (theme === 'light') {
-            document.documentElement.classList.add('light-theme');
-          } else {
-            document.documentElement.classList.remove('light-theme');
-          }
-          document.documentElement.setAttribute('data-theme', theme);
+          var savedPreference = localStorage.getItem('ueh_tcc_theme_preference');
+          if (savedPreference === 'light' || savedPreference === 'dark') preference = savedPreference;
         } catch(e) {}
+        if (preference !== 'system') theme = preference;
+        else {
+          try { if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark'; } catch(e) {}
+        }
+        document.documentElement.classList.toggle('light-theme', theme === 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme-preference', preference);
+        document.documentElement.style.colorScheme = theme;
+        document.getElementById('app-theme-color').content = theme === 'dark' ? '#101114' : '#f4f2ec';
       })();
     </script>
 
     <style>
-      @font-face { font-family: "Coiny Brand"; src: url('/fonts/coiny/brand.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-      @font-face { font-family: "Comfortaa Brand Math"; src: url('/fonts/brand-math/comfortaa.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-      #app-boot .app-boot-mark { font-family: "Coiny Brand",sans-serif; font-weight: 400; }
-      .app-boot-mark .brand-math { font-family: "Comfortaa Brand Math",sans-serif; font-weight: 700; -webkit-text-stroke: .04em currentColor; letter-spacing: -.09em; }
-      #app-boot {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        color: #0b1715;
-        background: #f4f2ec;
-        isolation: isolate;
-      }
-      [data-theme="dark"] #app-boot {
-        color: #effaf6;
-        background: #07110f;
-      }
-      #app-boot::before,
-      #app-boot::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-      #app-boot::before {
-        z-index: -2;
-        opacity: .7;
-        background:
-          radial-gradient(circle at 18% 22%, rgba(18, 132, 113, .13), transparent 31%),
-          radial-gradient(circle at 82% 78%, rgba(190, 143, 63, .12), transparent 27%);
-      }
-      #app-boot::after {
-        z-index: -1;
-        opacity: .14;
-        background-image:
-          linear-gradient(rgba(15, 118, 110, .18) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(15, 118, 110, .18) 1px, transparent 1px);
-        background-size: 48px 48px;
-        mask-image: radial-gradient(circle, #000 0%, transparent 70%);
-      }
-      .app-boot-inner {
-        width: min(430px, calc(100vw - 48px));
-        text-align: center;
-      }
-      .app-boot-mark {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 11px;
-        font-family: "Be Vietnam Pro", system-ui, sans-serif;
-        font-size: clamp(2.5rem, 9vw, 5rem);
-        font-weight: 800;
-        letter-spacing: -.075em;
-        line-height: 1;
-        animation: boot-mark-in .65s cubic-bezier(.16,1,.3,1) both;
-      }
-      .app-boot-mark span:last-child { color: #0f766e; }
-      [data-theme="dark"] .app-boot-mark span:last-child { color: #5ee0c1; }
-      .app-boot-kicker {
-        margin: 22px 0 18px;
-        font: 600 .69rem/1.4 "Inter", system-ui, sans-serif;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        opacity: .58;
-        animation: boot-copy-in .5s .12s ease both;
-      }
-      .app-boot-line {
-        position: relative;
-        width: 100%;
-        height: 1px;
-        overflow: hidden;
-        background: currentColor;
-        opacity: .18;
-      }
-      .app-boot-line span {
-        position: absolute;
-        inset: 0;
-        width: 42%;
-        background: #0f766e;
-        animation: boot-line 1.15s cubic-bezier(.65,0,.35,1) infinite;
-      }
-      #app-boot.is-leaving {
-        pointer-events: none;
-        transform: translateY(-101%);
-        transition: transform .62s cubic-bezier(.76,0,.24,1);
-      }
-      #app-boot.is-leaving .app-boot-inner {
-        opacity: 0;
-        transform: translateY(-18px);
-        transition: opacity .22s ease, transform .38s ease;
-      }
-      @keyframes boot-mark-in {
-        from { opacity: 0; transform: translateY(18px); letter-spacing: -.13em; }
-        to { opacity: 1; transform: translateY(0); letter-spacing: -.075em; }
-      }
-      @keyframes boot-copy-in {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: .58; transform: translateY(0); }
-      }
-      @keyframes boot-line {
-        from { transform: translateX(-120%); }
-        to { transform: translateX(340%); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #app-boot,
-        #app-boot *,
-        #app-boot::before,
-        #app-boot::after {
-          animation: none !important;
-          transition-duration: .01ms !important;
-        }
-      }
+/* vietnamese */
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lora/italic-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lora/italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lora/italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lora/normal-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lora/normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lora/normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Oooh Baby';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/oooh-baby/normal-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oooh Baby';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/oooh-baby/normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oooh Baby';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/oooh-baby/normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+#app-boot { position:fixed; inset:0; z-index:99999; display:grid; place-items:center; overflow:hidden; background:#faf8f3 url('/images/brand/loading-landscape.svg') center/cover no-repeat; color:#26382f; }
+.app-boot-inner { position:relative; width:min(1240px,calc(100vw - 100px)); display:grid; grid-template-columns:1fr 1.12fr; align-items:center; gap:3%; }
+.app-boot-mark { grid-column:1/-1; display:flex; align-items:center; gap:13px; margin-bottom:20px; font:400 14px/1.6 system-ui,sans-serif; }.app-boot-mark img { width:48px; height:48px; }.app-boot-mark span { color:#60705f; }
+.app-boot-copy>p { font:400 28px/1.6 'Oooh Baby',cursive; transform:rotate(-3deg); margin:0 0 22px; color:#60705f; }.app-boot-title { font:400 clamp(42px,5.5vw,82px)/1.16 'Lora',Georgia,serif; margin:0; letter-spacing:-.05em; }.app-boot-title em { display:block; position:relative; z-index:1; color:#b35239; font:400 1.32em/1.3 'Oooh Baby',cursive; letter-spacing:0; }.app-boot-title em::after { content:''; position:absolute; z-index:-1; left:0; width:78%; height:11px; background:#edce6e80; bottom:20%; transform:rotate(-2deg); border-radius:40%; }
+.app-boot-art { width:112%; height:auto; margin-left:-6%; }.app-boot-scene { position:relative; transform:rotate(-2deg); }.app-boot-sticker { position:absolute; right:0; bottom:0; padding:14px 20px; background:#efd36d; transform:rotate(7deg); font:400 27px/1.4 'Oooh Baby',cursive; }.app-boot-sticker::before { content:''; position:absolute; top:-9px; left:35%; width:50px; height:17px; background:#98bdc8aa; transform:rotate(-8deg); }
+.app-boot-line { display:flex; align-items:center; gap:14px; margin-top:28px; font:400 12px/1.7 system-ui,sans-serif; color:#60705f; }.app-boot-line span { display:block; width:74px; height:5px; background:#87ad82; transform-origin:left; animation:boot-line 1.4s cubic-bezier(.22,1,.36,1) infinite; }
+.app-boot-footer { grid-column:1/-1; display:flex; justify-content:space-between; margin-top:50px; font:400 14px/1.6 system-ui,sans-serif; }.app-boot-footer em { font:400 28px/1.5 'Oooh Baby',cursive; }
+#app-boot.is-leaving { opacity:0; pointer-events:none; transition:opacity .2s linear; }
+@keyframes boot-line { 0%,100% { transform:scaleX(.3); } 50% { transform:scaleX(1); } }
+[data-theme='dark'] #app-boot { background-color:#101114; color:#f3f1ed; background-blend-mode:normal; background-image:radial-gradient(ellipse at 78% 50%,#bec9ed22,transparent 44%),radial-gradient(ellipse at 58% 70%,#f1c7b01a,transparent 35%),url('/images/brand/loading-landscape.svg'); }[data-theme='dark'] .app-boot-title em { color:#edb296; }[data-theme='dark'] .app-boot-copy>p,[data-theme='dark'] .app-boot-line,[data-theme='dark'] .app-boot-mark span { color:#bdbec8; }
+@media(max-width:760px) { .app-boot-inner { width:calc(100vw - 50px); grid-template-columns:1fr; text-align:center; gap:0; }.app-boot-mark { justify-content:center; margin-bottom:20px; }.app-boot-mark span { font-size:11px; }.app-boot-copy>p { font-size:23px; margin-bottom:12px; }.app-boot-title { font-size:49px; }.app-boot-title em::after { left:10%; }.app-boot-line { justify-content:center; margin-top:20px; }.app-boot-scene { width:min(420px,100%); margin:10px auto 0; }.app-boot-art { width:100%; margin:0; }.app-boot-sticker { font-size:21px; padding:10px 15px; }.app-boot-footer { margin-top:26px; font-size:12px; justify-content:center; }.app-boot-footer em { display:none; } }
+@media(prefers-reduced-motion:reduce) { #app-boot,#app-boot * { animation:none!important; transition:none!important; } }
     </style>
 
-    <!-- Google Fonts with full Vietnamese subset -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- UI fonts are bundled locally, including Vietnamese glyphs. -->
 
   </head>
   <body>
-    <div id="app-boot" aria-hidden="true">
-      <div class="app-boot-inner">
-        <div class="app-boot-mark"><span><span class="brand-math">α∫</span>M4A</span></div>
-        <p class="app-boot-kicker">Learning · Research · Quantitative thinking</p>
-        <div class="app-boot-line"><span></span></div>
-      </div>
-    </div>
+    <div id="app-boot" aria-hidden="true"><div class="app-boot-inner">
+      <div class="app-boot-mark"><img src="/images/brand/aim4a-mark.png" width="48" height="48" alt=""/><span>α∫M4A • Một góc nhỏ. Muôn điều hay.</span></div>
+      <div class="app-boot-copy"><p>Toán dành cho bạn, cho mọi người.</p><h1 class="app-boot-title">Math for all.<em>Aim for A.</em></h1><div class="app-boot-line"><span></span>Đang mở một điều hay…</div></div>
+      <div class="app-boot-scene"><img class="app-boot-art" src="/images/brand/learning-bloom.svg" width="640" height="400" alt=""/><span class="app-boot-sticker">Học thêm một chút,<br/>hiểu thêm thật nhiều.</span></div>
+      <div class="app-boot-footer"><span>Học để hiểu. Làm được.</span><em>Tiến bộ theo cách của bạn.</em></div>
+    </div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

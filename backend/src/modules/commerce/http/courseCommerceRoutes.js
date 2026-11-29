@@ -4,7 +4,7 @@ import { requireAuth } from '../../identity/index.js';
 import { createRateLimit } from '../../../platform/http/rateLimit.js';
 import { hasOwnerRole, normalizeIdentifier } from '../../identity/index.js';
 import { PURCHASE_TERMS } from '../config/purchaseTerms.js';
-import { publicCourseCatalog, quoteCheckout, updateOffering, createPromotion, togglePromotion, listCommerce, commerceOverview, getCheckoutView, clearCheckoutOrder, saveCheckoutDraft } from '../application/courseCommerceService.js';
+import { publicCourseCatalog, quoteCheckout, updateOffering, enrollFreeOffering, createPromotion, togglePromotion, listCommerce, commerceOverview, getCheckoutView, clearCheckoutOrder, saveCheckoutDraft } from '../application/courseCommerceService.js';
 import Payment from '../payments/persistence/Payment.js';
 import { CommerceAudit } from '../persistence/CourseCommerce.js';
 import { reconcileManagedOrder, cancelManagedOrder, normalizePaymentResponse } from '../payments/application/paymentService.js';
@@ -20,6 +20,7 @@ router.use('/course-commerce', (_req, res, next) => { res.set('Cache-Control', '
 router.get('/course-commerce/terms', (_req, res) => res.json({ success: true, data: PURCHASE_TERMS }));
 router.get('/course-commerce/catalog', handle(async (_req, res) => res.json({ success: true, data: await publicCourseCatalog() })));
 router.post('/course-commerce/quote', requireAuth, createRateLimit({ namespace: 'course-quote', windowMs: 60000, max: 40 }), handle(async (req, res) => res.json({ success: true, data: await quoteCheckout(req.body?.courseId, req.authUser, req.body?.promotionCode || '') })));
+router.post('/course-commerce/free-enrollment', requireAuth, createRateLimit({ namespace: 'free-course-enrollment', windowMs: 60000, max: 12, keyGenerator: req => req.authUser.id }), handle(async (req, res) => res.json({ success: true, data: await enrollFreeOffering(req.body?.courseId, req.authUser, req.body?.version) })));
 const serializeCheckout = view => ({ ...view, order: view.order ? normalizePaymentResponse(view.order) : null });
 router.get('/course-commerce/checkout-sessions', requireAuth, handle(async (req, res) => {
   const views = await Promise.all(listCourseOfferings().map(course => getCheckoutView(req.authUser, course.id)));

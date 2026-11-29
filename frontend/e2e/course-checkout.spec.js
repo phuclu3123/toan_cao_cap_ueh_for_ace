@@ -240,10 +240,12 @@ test('refreshed course, player and auth remain usable across screen sizes', asyn
     await page.evaluate(() => scrollTo(0, 0));
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.emulateMedia({ colorScheme: 'dark' }); // App stays light even on a dark OS.
-  await page.getByRole('button', { name: 'Đăng Nhập', exact: true }).first().click();
+  const appTheme = await page.locator('html').getAttribute('data-theme');
+  await page.emulateMedia({ colorScheme: 'dark' }); // The explicit app choice survives an OS theme change.
+  await expect(page.locator('html')).toHaveAttribute('data-theme', appTheme);
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).first().click();
   await expect(page.locator('.auth-modal-panel')).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.fixtureTurnstileThemes.at(-1))).toBe('light');
+  await expect.poll(() => page.evaluate(() => window.fixtureTurnstileThemes.at(-1))).toBe(appTheme);
   await page.locator('#username').fill('student@example.test');
   await page.locator('#password').fill('fixture-password');
   const session = await context.newCDPSession(page);
@@ -252,11 +254,16 @@ test('refreshed course, player and auth remain usable across screen sizes', asyn
   for (const selector of ['#username', '#password']) {
     const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector });
     await session.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['autofill'] });
-    const ink = await page.locator(selector).evaluate(node => ({ ink: getComputedStyle(node).webkitTextFillColor, cover: getComputedStyle(node).boxShadow, scheme: getComputedStyle(node).colorScheme }));
-    expect(ink.ink).toBe('rgb(32, 39, 32)');
-    expect(ink.scheme).toBe('light');
+    const ink = await page.locator(selector).evaluate(node => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--ui-ink)'; probe.style.backgroundColor = 'var(--ui-soft)'; document.body.append(probe);
+      const tokens = { ink: getComputedStyle(probe).color, paper: getComputedStyle(probe).backgroundColor }; probe.remove();
+      return { ink: getComputedStyle(node).webkitTextFillColor, cover: getComputedStyle(node).boxShadow, scheme: getComputedStyle(node).colorScheme, tokens };
+    });
+    expect(ink.ink).toBe(appTheme === 'light' ? 'rgb(32, 39, 32)' : ink.tokens.ink);
+    expect(ink.scheme).toBe(appTheme);
     // Chromium reserves its autofill background; the inset paint is the visible surface.
-    expect(ink.cover).toContain('rgb(255, 255, 255)');
+    expect(ink.cover).toContain(appTheme === 'light' ? 'rgb(255, 255, 255)' : ink.tokens.paper);
     expect(ink.cover).toContain('inset');
   }
   for (const width of [1440, 768, 390]) {

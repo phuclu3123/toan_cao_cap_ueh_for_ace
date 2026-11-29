@@ -45,6 +45,8 @@ const NotificationSettings = safeLazy(() => import('./pages/NotificationSettings
 const NotificationAdmin = safeLazy(() => import('./pages/NotificationAdmin'));
 const PurchaseTerms = safeLazy(() => import('./pages/PurchaseTerms'));
 import { safeLocalStorage } from './utils/safeStorage';
+import useThemePreference from './hooks/useThemePreference';
+import { routeVisualSpace } from './utils/routeVisualSpace';
 import { claimChunkRecovery, isRecoverableChunkError } from './utils/chunkRecovery';
 import './App.css';
 import './assets/styles/experience.css';
@@ -57,6 +59,9 @@ import './assets/styles/CapsuleHeaderLight.css';
 import './assets/styles/LearningSpacesLight.css';
 import './assets/styles/LearningInterfaceRefresh.css';
 import './assets/styles/LearningStudio.css';
+import './assets/styles/FormFieldColors.css';
+import './assets/styles/DarkNotebook.css';
+import './assets/styles/CommunityBooks.css';
 
 // Create Global Contexts
 // eslint-disable-next-line react-refresh/only-export-components
@@ -164,7 +169,8 @@ function Layout() {
 
   return (
     <CommunityProvider>
-      <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isStudyPage && studyHeaderHidden ? ' study-header-hidden' : ''}`}>
+      <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isStudyPage && studyHeaderHidden ? ' study-header-hidden' : ''}`} data-space={routeVisualSpace(location.pathname)}>
+        <div className="route-night-atmosphere" aria-hidden="true"/>
         <ScrollManager />
         <MotionOrchestrator />
         {showHeaderFooter && <Navbar />}
@@ -398,37 +404,21 @@ export default function App() {
     return safeLocalStorage.getItem('ueh_tcc_lang') || 'vi';
   });
 
-  const [theme, setTheme] = useState(() => {
-    return safeLocalStorage.getItem('ueh_tcc_theme') || 'light';
-  });
+  const themeSettings = useThemePreference();
 
   useEffect(() => {
     safeLocalStorage.setItem('ueh_tcc_lang', language);
     document.documentElement.setAttribute('lang', language);
   }, [language]);
 
-  useEffect(() => {
-    safeLocalStorage.setItem('ueh_tcc_theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'light') {
-      document.documentElement.classList.add('light-theme');
-    } else {
-      document.documentElement.classList.remove('light-theme');
-    }
-  }, [theme]);
-
   const toggleLanguage = () => {
     setLanguage(prev => (prev === 'vi' ? 'en' : 'vi'));
-  };
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
   };
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>
       <AppBootLifecycle />
-      <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      <ThemeContext.Provider value={themeSettings}>
         <AuthProvider>
           <NotificationProvider>
             <CheckoutSessionProvider>

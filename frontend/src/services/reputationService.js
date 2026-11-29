@@ -1,5 +1,5 @@
 /**
- * Art of Problem Solving (AoPS) Style Reputation & Ranking Service
+ * Community contribution and achievement rules
  * Tailored for UEH Higher & Applied Mathematics curriculum.
  * Zero emojis, clean metadata.
  */
@@ -17,8 +17,8 @@ export const REPUTATION_POINTS = {
 export const MEMBER_TIERS = [
   {
     id: 'owner',
-    name: 'Quản trị viên UEH TCC',
-    nameEn: 'UEH TCC Administrator',
+    name: 'Quản trị viên α∫M4A',
+    nameEn: 'α∫M4A Administrator',
     minPoints: 9999,
     color: '#a1731f',
     bgColor: 'rgba(161, 115, 31, 0.12)',

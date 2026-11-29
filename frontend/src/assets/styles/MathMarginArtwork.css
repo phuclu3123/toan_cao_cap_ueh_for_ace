@@ -1,8 +1,12 @@
 /* Explicitly requested mathematical universe; the reading lane stays clear. */
 .qa-margin-art { display: none; }
+.qa-geometry-toy { contain: layout style; }
+.qa-geometry-toy[data-motion-active='true'],
+.qa-geometry-toy[data-motion-active='true'] > svg,
+.qa-geometry-toy.is-held { will-change: transform; }
 .qa-thread-workspace { position: relative; isolation: isolate; --qa-reading-width: 1320px; }
 .qa-thread-workspace > .qa-main-container { position: relative; z-index: 1; }
-@media (min-width:1500px) {
+@media (min-width:1400px) {
   :is(.qa-focused-feed,.qa-thread-workspace) .qa-margin-art { display: block; position: absolute; inset: 0; pointer-events: none; color: var(--se-primary); z-index: 0; opacity: 1; overflow: clip; }
   .qa-geometry-band { position: absolute; top: 100px; bottom: 20px; width: calc((100% - var(--qa-reading-width,1100px))/2 - 20px); pointer-events: none; overflow: clip; }
   .qa-geometry-band.is-left { left: 10px; }.qa-geometry-band.is-right { right: 10px; }
@@ -23,5 +27,27 @@
   .qa-margin-art .qa-geometry-trail { position: absolute; width: 140px; height: 140px; pointer-events: none; color: var(--se-primary); stroke: currentColor; stroke-width: 1; opacity: 0; }
   .qa-geometry-trail text { fill: currentColor; stroke: none; }
 }
-@media (min-width:1500px) and (max-width:1739px) { .qa-thread-workspace .qa-margin-art { display: none; } }
+@media (min-width:1400px) and (max-width:1739px) { .qa-thread-workspace .qa-margin-art { display: none; } }
+@media (min-width:1400px) and (max-width:1499px) { :root[data-theme='light'] .qa-margin-art { display: none; } }
+/* The existing draggable characters become individual illuminated objects.
+   Glow is scoped to their small SVGs, never to the full-height margin layer. */
+@media (min-width:1400px) {
+  :root[data-theme='dark'] :is(.qa-focused-feed,.qa-thread-workspace) .qa-margin-art { opacity: 1; filter: none; }
+  :root[data-theme='dark'] .qa-focused-feed .qa-margin-art { --qa-reading-width: 1040px; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-orbits { display: none; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy[data-toy-kind] { color: #cbbbff; opacity: .95; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy.tone-gold[data-toy-kind] { color: #ffe3a1; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy.tone-blue[data-toy-kind] { color: #8de3ff; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy.tone-rose[data-toy-kind] { color: #ffb6d3; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy > svg { filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 9px color-mix(in srgb,currentColor 45%,transparent)); }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-halo { border: 0; background: radial-gradient(ellipse,currentColor,transparent 70%); opacity: .1; transform: none; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy:is(:hover,:focus-visible,.is-held) .qa-geometry-halo { opacity: .23; transform: none; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-caption { color: var(--ui-ink); }
+  /* A neon workshop: sockets and small brackets give the existing toys a home.
+     These sit behind the draggable SVGs and never intercept input. */
+  :root[data-theme='dark'] .qa-geometry-band { background: transparent; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy::before { content: ''; position: absolute; inset: 12px 4px 30px; border-radius: 35% 35% 12px 12px; background: radial-gradient(ellipse at 50% 50%,color-mix(in srgb,currentColor 9%,transparent),transparent 72%); pointer-events: none; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-toy::after { content: none; }
+  :root[data-theme='dark'] .qa-margin-art .qa-geometry-caption { margin-top: 15px; }
+}
 @media (prefers-reduced-motion:reduce) { .qa-geometry-toy,.qa-geometry-halo { transition: none; } }

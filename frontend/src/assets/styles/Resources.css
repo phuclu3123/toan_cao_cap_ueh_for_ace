@@ -252,7 +252,8 @@
 }
 
 .resources-page .search-field::placeholder {
-  color: color-mix(in srgb, var(--library-muted) 78%, transparent);
+  color: var(--library-muted);
+  opacity: 1;
 }
 
 .resources-page .search-field:focus {
@@ -608,6 +609,10 @@
   gap: 7px;
   justify-content: center;
   margin-top: 44px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
 .resources-page .btn-page {
@@ -624,15 +629,15 @@
   font-weight: 690;
 }
 
-.resources-page .btn-page:hover:not(:disabled) {
+.resources-page .btn-page:hover:not(:disabled):not(.active) {
   border-color: var(--library-teal);
   color: var(--library-teal);
 }
 
 .resources-page .btn-page.active {
-  border-color: var(--library-teal);
-  color: #ffffff;
-  background: var(--library-teal);
+  border-color: var(--ui-accent);
+  color: var(--ui-on-accent);
+  background: var(--ui-accent);
 }
 
 .resources-page .btn-page:disabled {

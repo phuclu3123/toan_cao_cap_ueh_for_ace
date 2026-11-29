@@ -45,6 +45,15 @@ function fixture(t, { revoked = false, failGrant = false } = {}) {
     const document = { ...state.payment, async save(options) { assert.equal(options.session, transaction); const { save: _save, ...data } = this; state.payment = data; } };
     return query(document, transaction);
   });
+  t.mock.method(Payment, 'updateOne', async (filter, update) => {
+    assert.equal(filter.orderCode, state.payment.orderCode);
+    assert.deepEqual(filter.verifiedPaidAt, { $exists: false });
+    if (state.payment.verifiedPaidAt) return { matchedCount: 0, modifiedCount: 0 };
+    assert.ok(update.$set.verifiedPaidAt instanceof Date);
+    assert.equal(update.$set.verifiedPaidAmount, state.payment.amount);
+    Object.assign(state.payment, update.$set);
+    return { matchedCount: 1, modifiedCount: 1 };
+  });
   t.mock.method(PromotionReservation, 'findOne', () => query(null, transaction));
   t.mock.method(Enrollment, 'findOne', () => query(state.enrollment, transaction));
   t.mock.method(Enrollment, 'findOneAndUpdate', (filter, update) => {
@@ -90,6 +99,7 @@ test('invalid signature and signed wrong amount never unlock a course', async t 
   const wrong = response(); await handleWebhook({ body: body({ amount: 9999 }) }, wrong);
   assert.equal(wrong.body.reason, 'AMOUNT_MISMATCH');
   assert.equal(state.payment.status, 'PENDING'); assert.equal(state.enrollment, null); assert.equal(state.grants, 0);
+  assert.equal(state.payment.verifiedPaidAt, undefined);
 });
 
 test('fulfillment failure rolls back payment/event and leaves the webhook retryable', async t => {
@@ -97,6 +107,8 @@ test('fulfillment failure rolls back payment/event and leaves the webhook retrya
   const res = response(); await handleWebhook({ body: body() }, res);
   assert.equal(res.statusCode, 500); assert.equal(state.payment.status, 'PENDING');
   assert.equal(state.events.length, 0); assert.equal(state.enrollment, null);
+  assert.ok(state.payment.verifiedPaidAt instanceof Date);
+  assert.equal(state.payment.verifiedPaidAmount, 10000);
 });
 
 test('a paid event records payment without undoing an admin revocation', async t => {

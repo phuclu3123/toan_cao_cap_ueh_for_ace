@@ -1,8 +1,7 @@
-import { mockStudyContent } from './study-api.fixture.js';
-import process from 'node:process';
+import { openStudyIllustration, mockStudyContent, mockStudySession } from './study-api.fixture.js';
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 test('Cramer three-row flow renders all replacements and solution', async ({ page }) => {
   const errors = [];
@@ -12,7 +11,8 @@ test('Cramer three-row flow renders all replacements and solution', async ({ pag
   await page.route('https://accounts.google.com/**', route => route.fulfill({ contentType: 'application/javascript', body: '' }));
   await page.route('**/api/**', route => route.fulfill({ json: { success: true, user: null, data: [], posts: [], notifications: [], members: [], stats: { trendingTags: [] }, leaderboard: [] } }));
   await mockStudyContent(page);
-  await page.goto('/flashcards?topic=chuyen-de-3&mode=lesson&section=section-3');
+  await mockStudySession(page);
+  await page.goto('/flashcards?topic=chuyen-de-3&mode=lesson&section=section-3'); await openStudyIllustration(page);
   const consent = page.getByRole('button', { name: 'Chỉ dùng cần thiết', exact: true });
   if (await consent.isVisible().catch(() => false)) await consent.click();
 
@@ -22,6 +22,8 @@ test('Cramer three-row flow renders all replacements and solution', async ({ pag
   await expect(scene.locator('.cramer-matrix')).toHaveCount(4);
   await scene.scrollIntoViewIfNeeded();
   await scene.getByRole('button', { name: 'Từng bước', exact: true }).click();
+  // Lazy mounting can leave autoplay beyond the first frame while consent/fonts settle.
+  await scene.getByRole('button', { name: /^Xem lại từ đầu / }).click();
   const next = scene.getByRole('button', { name: /^Bước tiếp / });
   await next.click();
   await expect(scene.locator('.cramer-flight')).toHaveCount(3);
@@ -35,6 +37,7 @@ test('Cramer three-row flow renders all replacements and solution', async ({ pag
   await expect(scene.locator('.cramer-conclusion')).toContainText('−1');
   await expect(scene.locator('.math-render-error')).toHaveCount(0);
   expect(errors).toEqual([]);
-  await mkdir(resolve(process.cwd(), '../tmp'), { recursive: true });
-  await page.screenshot({ path: resolve(process.cwd(), '../tmp/cramer-visual-qa.png'), fullPage: true });
+  const folder=fileURLToPath(new URL('../../tmp/',import.meta.url));
+  await mkdir(folder, { recursive: true });
+  await page.screenshot({ path: fileURLToPath(new URL('../../tmp/cramer-visual-qa.png',import.meta.url)), fullPage: true });
 });

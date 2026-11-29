@@ -16,7 +16,9 @@
   width: min(100%, 560px);
   max-height: calc(100dvh - 32px);
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
   position: relative;
   padding: 26px 28px 24px;
   border: 1px solid #dedfd8;
@@ -34,6 +36,17 @@
 .auth-modal-login {
   max-width: 540px;
 }
+
+/* Keep the dismiss control outside the scrolling form, including short screens. */
+.auth-modal-content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: -4px;
+  padding: 4px;
+}
+.auth-modal-panel > .auth-brand-line { flex-shrink: 0; }
 
 .auth-modal-close {
   position: absolute;

@@ -9,6 +9,21 @@ const topics = JSON.parse(await readFile(new URL('../data/flashcard-topics.json'
 test('All 10 published chapters validate and regenerate the same cards', () => {
   for (const topic of topics) assert.deepEqual(validateStudyContent(topic, topic).flashcards, topic.flashcards);
 });
+
+test('Optional deep explanations survive saving and reject non-text or oversized payloads', () => {
+  const topic = topics[0];
+  const input = structuredClone(topic);
+  input.lesson.sections[0].explanation = 'A reviewed explanation, separate from the exam guide.';
+  input.lesson.sections[0].recognition = 'Recognize the type before choosing a formula.';
+  assert.equal(validateStudyContent(input, topic).lesson.sections[0].explanation, input.lesson.sections[0].explanation);
+  assert.equal(validateStudyContent(input, topic).lesson.sections[0].recognition, input.lesson.sections[0].recognition);
+  for (const invalid of [{ $set: 'x' }, 'x'.repeat(30001)]) {
+    input.lesson.sections[0].explanation = invalid;
+    assert.throws(() => validateStudyContent(input, topic), { status: 422 });
+  }
+  delete input.lesson.sections[0].explanation;
+  assert.equal(validateStudyContent(input, topic).lesson.sections[0].explanation, undefined);
+});
 test('Malformed content, unknown scenes, duplicates and orphan quiz references are rejected', () => {
   const cases = [
     t => { t.lesson.sections[0] = null; },
@@ -22,6 +37,24 @@ test('Malformed content, unknown scenes, duplicates and orphan quiz references a
   ];
   for (const mutate of cases) { const input = structuredClone(topics[0]); mutate(input); assert.throws(() => validateStudyContent(input, topics[0]), { status: 422 }); }
 });
+test('Learning descriptions accept only bounded text and preserve omitted metadata', () => {
+  const input = structuredClone(topics[0]);
+  input.badge = 'Phép toán ma trận';
+  input.examStats = 'Nền tảng cho hệ tuyến tính.';
+  input.quote = 'Kiểm tra kích thước trước khi tính.';
+  const result = validateStudyContent(input, topics[0]);
+  assert.equal(result.badge, input.badge);
+  assert.equal(result.examStats, input.examStats);
+  assert.equal(result.quote, input.quote);
+  for (const key of ['badge', 'examStats', 'quote']) {
+    const omitted = structuredClone(input); delete omitted[key];
+    assert.equal(validateStudyContent(omitted, topics[0])[key], topics[0][key]);
+    for (const invalid of [{ $set: 'x' }, '', 'x'.repeat(2001)]) {
+      assert.throws(() => validateStudyContent({ ...input, [key]: invalid }, topics[0]), { status: 422 });
+    }
+  }
+});
+
 test('Untrusted derived cards are ignored and edited recalls regenerate cards', () => {
   const input = structuredClone(topics[4]);
   input.flashcards = [{ id: 'injected' }];

@@ -164,6 +164,7 @@ export const paymentResultUrls = () => {
 // Serialize outbound requests so an in-flight 429 cannot be followed by a burst.
 export function createPayOSClient({ fetchImpl = (...args) => fetch(...args), now = Date.now } = {}) {
   let retryAt = 0;
+  let rateLimitFailures = 0;
   let queue = Promise.resolve();
   const request = async (path, options = {}) => {
   if (now() < retryAt) {
@@ -204,7 +205,10 @@ export function createPayOSClient({ fetchImpl = (...args) => fetch(...args), now
     const delay = Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : Date.parse(header) - now();
     if (Number.isFinite(delay) && delay > 0) error.retryAfterMs = Math.min(delay, 60 * 60 * 1000);
     if (response.status === 429) {
-      error.retryAfterMs ||= 60_000;
+      rateLimitFailures += 1;
+      const backoff = Math.min(60 * 60 * 1000, 120_000 * 2 ** Math.min(5, rateLimitFailures - 1));
+      // A provider-supplied wait takes precedence; otherwise back off locally.
+      error.retryAfterMs ||= backoff;
       retryAt = now() + error.retryAfterMs;
     }
     throw error;
@@ -222,6 +226,7 @@ export function createPayOSClient({ fetchImpl = (...args) => fetch(...args), now
   if (payload.code !== '00') {
     fail('PAYOS_REJECTED', 'PayOS chưa thể xử lý yêu cầu thanh toán.');
   }
+  rateLimitFailures = 0;
   return payload;
   };
   return (path, options) => {

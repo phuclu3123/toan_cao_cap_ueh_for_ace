@@ -104,5 +104,20 @@ Hệ thống chưa tích hợp API chuyển tiền hoàn. Admin phải hoàn ti�
 
 ## 4. Trạng thái bàn giao
 
+### Email tư vấn đang chờ, chưa tới hộp thư
+
+Nếu quản trị báo **Đang tắt gửi email** và lịch sử ghi **Đang chờ / 0 lần thử**, yêu cầu tư vấn đã được lưu; worker chưa được phép gửi. Đây chưa phải lỗi nhà cung cấp.
+
+- Backend chạy local: đặt `NOTIFICATION_EMAIL_ENABLED=true` trong `backend/.env` và khởi động lại backend nếu muốn gửi thư thật từ máy này.
+- Website production: đặt biến đó trong Environment của dịch vụ backend trên Render rồi deploy/restart. Cấu hình local không thay đổi Render và ngược lại.
+- Trước khi bật, xem lại danh sách chờ: các thư `PENDING` hiện có sẽ được xử lý. Tránh bật hai backend vào cùng một database chỉ để thử email.
+- Khi cung cấp email, người đăng ký được xếp hàng nhận xác nhận; quản trị nhận một thư yêu cầu mới. Nếu chỉ cung cấp số điện thoại, không có địa chỉ để gửi thư xác nhận cho học viên.
+
+### Khóa học miễn phí
+
+Trong **Quản trị khóa học → Giá & mở bán**, chọn **Khóa học miễn phí**, chọn **Mở kích hoạt miễn phí** rồi lưu. Không cần tạo giá 0đ như một khóa thu phí. Học viên đăng nhập và bấm kích hoạt; quyền `FREE` được lưu trong MongoDB, worker tạo thông báo web và email xác nhận theo cùng công tắc gửi thư.
+
+Khóa/đơn thu phí cũ không được tự chuyển đổi. Chọn **Tạm đóng đăng ký** chỉ chặn lượt tham gia mới; không thu hồi quyền đã cấp. Bản ghi quyền đã bị thu hồi cần admin khôi phục, không thể tự kích hoạt lại qua chế độ miễn phí.
+
 - Công tắc gửi email mặc định tắt; không có thư thật được gửi trong quá trình triển khai.
 - Chạy build và kiểm tra tĩnh không thay thế xác minh email thật hoặc PayOS thật. Sau khi cấu hình/deploy, dùng tài khoản và giao dịch do bạn kiểm soát để kiểm tra nhận thư, spam, link vào học và link hủy nhận; không cần gửi cho học viên khác để thử.

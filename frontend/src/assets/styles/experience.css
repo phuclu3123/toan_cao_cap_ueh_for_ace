@@ -202,7 +202,7 @@ body {
   position: relative;
   min-width: 0;
   isolation: isolate;
-  animation: route-content-in .62s var(--ease-expressive) both;
+  animation: none;
 }
 
 .route-stage-content {
@@ -252,19 +252,37 @@ body {
 
 .motion-enhanced .reveal-item {
   opacity: 0;
-  transform: translateY(14px);
+  translate: 0 10px;
   animation: none;
   transition:
-    opacity .4s var(--ease-expressive) var(--reveal-delay, 0ms),
-    transform .4s var(--ease-expressive) var(--reveal-delay, 0ms);
+    opacity .32s var(--ease-expressive),
+    translate .4s var(--ease-expressive);
 }
 
 .motion-enhanced .reveal-item.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
   animation: none;
+  transition-delay: var(--reveal-delay,0ms);
 }
-.motion-enhanced .reveal-item:focus-within { opacity: 1; }
+.motion-enhanced .reveal-item:focus-within { opacity: 1; translate: 0 0; }
+
+/* Lazy route styles also define card hover transitions. Keep the entrance
+   channel explicit so those declarations cannot turn a reveal into a pop. */
+:root.motion-enhanced .route-stage-content .reveal-item {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity .52s cubic-bezier(.22,.65,.25,1),translate .64s cubic-bezier(.22,.65,.25,1),transform .22s var(--ease-expressive),border-color .2s,background-color .2s;
+}
+:root.motion-enhanced .route-stage-content .reveal-item:not(.is-revealed) { transition: none; }
+:root.motion-enhanced .route-stage-content .reveal-item.is-revealed { opacity: 1; translate: 0 0; transition-delay: var(--reveal-delay,0ms),var(--reveal-delay,0ms),0ms,0ms,0ms; }
+:root.motion-enhanced .route-stage-content .reveal-item[data-reveal-direction='left']:not(.is-revealed) { translate: -30px 0; }
+:root.motion-enhanced .route-stage-content .reveal-item[data-reveal-direction='right']:not(.is-revealed) { translate: 30px 0; }
+:root.motion-enhanced .route-stage-content .reveal-item:focus-within { opacity: 1; translate: 0 0; }
+@media(max-width:600px) { :root.motion-enhanced .route-stage-content .reveal-item:not(.is-revealed) { translate: 0 18px; } }
+@media(prefers-reduced-motion:reduce) {
+  :root.motion-enhanced .route-stage-content .reveal-item { opacity: 1; translate: 0 0; transition: none; }
+}
 
 /* ---------- Header ---------- */
 .header-wrapper {

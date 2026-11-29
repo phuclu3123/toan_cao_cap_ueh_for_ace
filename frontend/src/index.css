@@ -78,10 +78,10 @@
 }
 
 /* Smooth Theme Transitions */
-body, 
-.glass-panel, 
-.navbar, 
-.footer, 
+body,
+.glass-panel,
+.navbar,
+.footer,
 .exam-practice-topbar,
 .answer-option,
 .question-map-btn,
@@ -91,12 +91,14 @@ body,
 .modal-content,
 .exam-modal,
 .input-group,
-a, 
-button, 
-input, 
-textarea, 
+a,
+button,
+input,
+textarea,
 select {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease !important;
+  /* Components own their motion channels. A forced shorthand here used to
+     erase opacity/translate entrances on links, buttons and form panels. */
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
 }
 
 /* --- BASE STYLES --- */
@@ -351,7 +353,7 @@ img {
   .section {
     padding: 70px 0;
   }
-  
+
   .section-title h2 {
     font-size: 2.2rem;
   }
@@ -361,15 +363,15 @@ img {
   .section {
     padding: 50px 0;
   }
-  
+
   .section-title h2 {
     font-size: 1.8rem;
   }
-  
+
   .container {
     padding: 0 16px;
   }
-  
+
   .btn {
     padding: 10px 24px;
     font-size: 0.9rem;

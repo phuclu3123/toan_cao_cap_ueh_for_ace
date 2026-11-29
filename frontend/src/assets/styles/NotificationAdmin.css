@@ -1,4 +1,6 @@
-.notification-admin {padding-top:130px;}
+.notification-admin {padding-top:54px;}
+.notification-delivery-help { display:block; background:var(--ui-accent-soft); border:1px solid var(--ui-line); color:var(--ui-ink); line-height:1.8; padding:18px 22px; margin:20px 0; }
+.notification-delivery-help p { font-size:13px; margin:8px 0 0; }.notification-delivery-help code { overflow-wrap:anywhere; }
 .notification-admin > .admin-sheet {margin-top:24px;}
 .notification-admin .admin-form fieldset {border:0;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
 .notification-admin .admin-form textarea {width:100%;min-height:140px;resize:vertical;padding:12px;border:1px solid var(--adm-line);border-radius:8px;background:var(--adm-bg);color:var(--adm-ink);font:inherit;line-height:1.7;}

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 const REVEAL_SELECTOR = [
   '.hp-reveal',
+  '.learning-atmosphere',
   '.section-title',
   '.operating-panel',
   '.product-card',
@@ -21,68 +22,107 @@ const REVEAL_SELECTOR = [
   '.list-item-card',
   '.api-doc-card',
   '.exam-ticket',
-  '.exam-teacher-note'
+  '.exam-teacher-note',
+  '.hp-hero-copy', '.hp-publications', '.hp-catalog-inner', '.hp-mementos-heading', '.hp-mementos-body',
+  '.hp-about-note', '.hp-consult-copy', '.consult-guided-form', '.hp-math-lab', '.article-deck-stage',
+  '.study-welcome', '.section-title-split', '.courses-hero-copy', '.courses-lesson-preview', '.enroll-panel',
+  '.course-sample-section > .container > header', '.course-sample-note',
+  '.resources-banner-copy', '.library-index-card', '.resources-control-panel', '.resource-quality-strip',
+  '.exam-hero-copy', '.exam-source-showcase', '.exam-section-heading', '.exam-filter-row',
+  '.exam-catalog-intro', '.journal-intro', '.blog-search', '.journal-filter-bar',
+  '.reading-header', '.blog-header', '.blog-toolbar', '.qa-explore-row', '.qa-feed-search-form',
+  '.qa-tags-scroll-wrap', '.qa-feed-filter-bar', '.qa-profile-identity-card', '.qa-profile-stats-card',
+  '.qa-profile-tabs-rail', '.qa-profile-empty-panel', '.profile-heading', '.profile-identity',
+  '.profile-settings', '.profile-course-card', '.admin-heading', '.admin-sheet', '.fc-lock-intro', '.fc-lock-panel',
+  '.cd-hero__copy', '.cd-hero__art', '.cd-section-heading', '.cd-lesson',
+  '.study-heading', '.study-meta', '.study-tabs', '.study-panel-heading',
+  '.study-article > h2', '.study-condition', '.study-definition', '.study-prose',
+  '.math-explorer', '.study-worked', '.study-errors', '.study-references',
+  '.study-filters', '.study-flashcard', '.study-question',
+  '.study-stat-strip', '.study-history', '.study-empty', '[data-scroll-reveal]'
 ].join(',');
 
 export default function MotionOrchestrator() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const root = document.querySelector('.route-stage-content');
+    const root = document.getElementById('main-content');
     if (!root || !('IntersectionObserver' in window)) return undefined;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tracked = new Set();
     let frame = 0;
     document.documentElement.classList.add('motion-enhanced');
-    const revealEntries = (entries, observing) => {
+    const reveal = item => {
+      item.classList.add('is-revealed');
+      item.dataset.revealState = 'visible';
+    };
+    const reset = item => {
+      if (preference.matches || item.contains(document.activeElement)) return;
+      item.classList.remove('is-revealed');
+      item.dataset.revealState = 'ready';
+    };
+    const revealEntries = entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
-        observing.unobserve(entry.target);
+        if (entry.isIntersecting) reveal(entry.target);
       });
     };
-    const observer = new IntersectionObserver(revealEntries, { rootMargin: '0px 0px -24px 0px', threshold: 0.04 });
-    // Student stories enter once enough of the composition is in view.
-    const storyObserver = new IntersectionObserver(revealEntries, { rootMargin: '0px 0px -64px 0px', threshold: 0.15 });
-    const observeItem = item => (item.hasAttribute('data-reveal-direction') ? storyObserver : observer).observe(item);
+    // Start inside the visible viewport, so the visitor actually sees the
+    // entrance. Observing persists across exits to support both scroll directions.
+    const observer = new IntersectionObserver(revealEntries, { rootMargin: '0px 0px -56px 0px', threshold: 0 });
+    // Entry and exit use different boundaries. An entry observer with a
+    // negative margin alone cannot re-arm items leaving below the viewport:
+    // its exit fires while the last 56px are still visible.
+    const presenceObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (!entry.isIntersecting) reset(entry.target); });
+    }, { rootMargin: '96px 0px', threshold: 0 });
 
     const scan = () => {
       frame = 0;
+      tracked.forEach(item => {
+        if (item.isConnected) return;
+        observer.unobserve(item);
+        presenceObserver.unobserve(item);
+        tracked.delete(item);
+      });
       root.querySelectorAll(REVEAL_SELECTOR).forEach(item => {
         if (tracked.has(item)) return;
         tracked.add(item);
-        // Never hide a focused item, the initial viewport, or a nested reveal.
-        const visible = preference.matches || item.getBoundingClientRect().top < window.innerHeight
-          || item.contains(document.activeElement) || item.parentElement?.closest('.reveal-item');
+        // One moving layer per composition preserves existing artwork transforms.
+        if (item.parentElement?.closest('.reveal-item')) return;
         item.classList.add('reveal-item');
-        if (visible) item.classList.add('is-revealed');
-        else observeItem(item);
+        const siblings = [...item.parentElement.children].filter(sibling => sibling.matches(REVEAL_SELECTOR));
+        item.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(item), 3) * 45}ms`);
+        if (preference.matches || item.contains(document.activeElement)) reveal(item);
+        else reset(item);
+        observer.observe(item);
+        presenceObserver.observe(item);
       });
     };
     const scheduleScan = () => { if (!frame) frame = window.requestAnimationFrame(scan); };
-    const mutations = new MutationObserver(scheduleScan);
+    const mutations = new MutationObserver(records => {
+      // Drag trails and geometry toys do not contain revealable reading content.
+      // Their short-lived SVG clones must not rescan the whole page while dragging.
+      if (records.some(record => !record.target.closest?.('.qa-margin-art'))) scheduleScan();
+    });
     // Lazy routes and fetched lists are discovered without a scroll listener.
     mutations.observe(root, { childList: true, subtree: true });
     const handlePreference = () => {
       if (preference.matches) {
-        tracked.forEach(item => item.classList.add('is-revealed'));
-        observer.disconnect();
-        storyObserver.disconnect();
+        tracked.forEach(reveal);
+      } else {
+        tracked.forEach(item => {
+          const bounds = item.getBoundingClientRect();
+          if (bounds.top < innerHeight && bounds.bottom > 0) reveal(item);
+          else reset(item);
+        });
       }
     };
-    const handleFocus = event => event.target.closest('.reveal-item')?.classList.add('is-revealed');
-    const topSentinel=document.querySelector('[data-scroll-replay-top]');
-    const topObserver=new IntersectionObserver(entries=>{
-      if(!entries[0].isIntersecting || window.scrollY>100 || preference.matches) return;
-      tracked.forEach(item=>{
-        if(!item.isConnected) {tracked.delete(item);return;}
-        if(item.getBoundingClientRect().top>=innerHeight && !item.parentElement?.closest('.reveal-item')) {
-          item.classList.remove('is-revealed');observeItem(item);
-        }
-      });
-      window.dispatchEvent(new Event('ueh-scroll-replay'));
-    },{threshold:0});
-    if(topSentinel) topObserver.observe(topSentinel);
+    const handleFocus = event => {
+      const item = event.target.closest('.reveal-item');
+      if (item) reveal(item);
+    };
+    // IntersectionObserver owns scroll work; there is no per-frame page scan,
+    // persistent animation loop, or React state update while scrolling.
     preference.addEventListener('change', handlePreference);
     root.addEventListener('focusin', handleFocus);
     scheduleScan();
@@ -91,8 +131,7 @@ export default function MotionOrchestrator() {
       window.cancelAnimationFrame(frame);
       mutations.disconnect();
       observer.disconnect();
-      storyObserver.disconnect();
-      topObserver.disconnect();
+      presenceObserver.disconnect();
       preference.removeEventListener('change', handlePreference);
       root.removeEventListener('focusin', handleFocus);
       tracked.forEach(item => item.classList.add('is-revealed'));

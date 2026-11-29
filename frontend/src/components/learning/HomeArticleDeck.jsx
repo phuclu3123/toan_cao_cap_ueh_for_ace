@@ -21,8 +21,8 @@ export default function HomeArticleDeck() {
 
   // Cards and watermark arrive separately, smoothly following the native scroll.
   useEffect(() => {
-    const cards=createScrollArrival(stageRef.current,'--deck-entry',{travel:.38,end:.25,smoothing:260});
-    const watermark=createScrollArrival(watermarkRef.current,'--watermark-entry',{travel:.22,end:.5,smoothing:300});
+    const cards=createScrollArrival(stageRef.current,'--deck-entry',{travel:.14,end:.25,smoothing:180});
+    const watermark=createScrollArrival(watermarkRef.current,'--watermark-entry',{travel:.08,end:.5,smoothing:200});
     releaseEntry.current=cards.settle;
     return ()=>{cards.dispose();watermark.dispose();releaseEntry.current=null;};
   },[]);
@@ -67,7 +67,7 @@ export default function HomeArticleDeck() {
         let offset = (index-active+count)%count;
         if (offset > count/2) offset -= count;
         const distance = Math.abs(offset), current = index === active;
-        return <article className={`article-deck-card${current ? ' is-current' : ''}`} key={post.slug} style={{'--offset':offset,'--distance':distance,'--side':Math.sign(offset),zIndex:count-distance}} aria-label={`${index+1} / ${count}`}>
+        return <article className={`article-deck-card${current ? ' is-current' : ''}`} key={post.slug} style={{'--offset':offset,'--distance':distance,'--side':Math.sign(offset),'--article-light':['#b5a2ff','#8de3ff','#aff0bb','#ffd49a'][index%4],zIndex:count-distance}} aria-label={`${index+1} / ${count}`}>
           <div className="article-deck-card-content" inert={!current} aria-hidden={!current}>
             <div className="article-deck-meta"><span>{post.category}</span><time>{formatResourceDate(post)}</time></div>
             <div className="article-deck-image"><img src={post.image} alt="" loading="lazy" draggable="false"/></div>

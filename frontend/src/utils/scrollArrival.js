@@ -1,8 +1,9 @@
-// Bounded scroll work: observe off-screen, animate only while arriving, re-arm at top.
-export function createScrollArrival(node, property, { travel = .38, end = .25, smoothing = 240 } = {}) {
+// A bounded arrival per viewport pass; detach scroll work as soon as it settles.
+export function createScrollArrival(node, property, { travel = .14, end = .25, smoothing = 180 } = {}) {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0, lastTime = 0, listening = false, visible = false, settled = false;
-  let position = innerWidth * travel, target = position, measureNext = true, reachedEnd = false;
+  const distance = () => Math.min(innerWidth < 700 ? 36 : 120, innerWidth * travel);
+  let position = distance(), target = position, measureNext = true, reachedEnd = false;
 
   const paint = () => node.style.setProperty(property, `${position.toFixed(2)}px`);
   const detach = () => {
@@ -13,7 +14,7 @@ export function createScrollArrival(node, property, { travel = .38, end = .25, s
   const stopFrame = () => { cancelAnimationFrame(frame); frame = 0; lastTime = 0; };
   const settle = () => {
     position = target = 0; settled = true; paint(); detach(); stopFrame();
-    node.dataset.arrivalState = 'settled'; observer.unobserve(node);
+    node.dataset.arrivalState = 'settled';
   };
   const tick = time => {
     frame = 0;
@@ -21,7 +22,7 @@ export function createScrollArrival(node, property, { travel = .38, end = .25, s
     if (measureNext) {
       const progress = Math.max(0, Math.min(1, (innerHeight * .98 - node.getBoundingClientRect().top) / (innerHeight * (.98 - end))));
       reachedEnd ||= progress === 1;
-      target = reachedEnd ? 0 : innerWidth * travel * (1 - progress);
+      target = reachedEnd ? 0 : distance() * (1 - progress);
       measureNext = false;
     }
     const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
@@ -38,27 +39,33 @@ export function createScrollArrival(node, property, { travel = .38, end = .25, s
   }
   const observer = new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
-    if (settled) return;
+    if (settled && visible) return;
     if (visible) {
       if (!listening) { window.addEventListener('scroll', scheduleMeasure, { passive: true }); window.addEventListener('resize', scheduleMeasure); listening = true; }
       node.dataset.arrivalState = 'entering'; scheduleMeasure();
-    } else { detach(); stopFrame(); }
+    } else {
+      detach(); stopFrame();
+      if (!preference.matches && !node.contains(document.activeElement)) {
+        settled = false; reachedEnd = false; measureNext = true;
+        position = target = distance(); paint(); node.dataset.arrivalState = 'armed';
+      }
+    }
   }, { rootMargin: '100px 0px' });
   const arm = () => {
+    settled = false;
     const bounds=node.getBoundingClientRect();
     const focusedInView=node.contains(document.activeElement) && bounds.bottom>0 && bounds.top<innerHeight;
-    if (preference.matches || focusedInView) { settle(); return; }
+    if (preference.matches || focusedInView) { settle(); observer.observe(node); return; }
     stopFrame(); detach(); settled = false; reachedEnd = false; measureNext = true;
-    position = target = innerWidth * travel; paint(); node.dataset.arrivalState = 'armed';
+    position = target = distance(); paint(); node.dataset.arrivalState = 'armed';
     observer.unobserve(node); observer.observe(node);
   };
   const handleVisibility = () => { if (document.visibilityState === 'visible') scheduleMeasure(); else stopFrame(); };
   preference.addEventListener('change', arm);
   document.addEventListener('visibilitychange', handleVisibility);
-  window.addEventListener('ueh-scroll-replay', arm);
   arm();
   return {
     settle,
-    dispose() { stopFrame(); detach(); observer.disconnect(); preference.removeEventListener('change', arm); document.removeEventListener('visibilitychange', handleVisibility); window.removeEventListener('ueh-scroll-replay', arm); }
+    dispose() { stopFrame(); detach(); observer.disconnect(); preference.removeEventListener('change', arm); document.removeEventListener('visibilitychange', handleVisibility); }
   };
 }

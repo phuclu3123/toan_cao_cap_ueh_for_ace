@@ -111,7 +111,7 @@ function CramerStage({ step, reduced }) {
   return <div ref={root} className="cramer-stage" data-cramer-step={step} aria-live="polite">
     <div className="cramer-instruction">
       <span>{stepLabel}</span>
-      <strong>{instruction}</strong>
+      <strong><MathText inline>{instruction}</MathText></strong>
     </div>
 
     <div className="cramer-source-row">
@@ -157,7 +157,7 @@ function CramerStage({ step, reduced }) {
       {step === 1 && <Result>{"Cùng một cột $B$ được đưa vào ba vị trí khác nhau. Ba phép dựng song song; ma trận $A$ ban đầu vẫn nguyên vẹn."}</Result>}
       {step === 2 && <Result>{"$A_1=[B,C_2,C_3],\\quad A_2=[C_1,B,C_3],\\quad A_3=[C_1,C_2,B]$. Mỗi $A_j$ chỉ khác $A$ ở cột $j$."}</Result>}
       {step === 3 && <Result>{"$D_1=12,\\quad D_2=-4,\\quad D_3=-4$. Mỗi định thức thay cột tương ứng với một ẩn; mẫu số vẫn là $D=|A|$."}</Result>}
-      {step >= 4 && <Result>{"$$x=\\frac{D_1}{D}=3,\\qquad y=\\frac{D_2}{D}=-1,\\qquad z=\\frac{D_3}{D}=-1.$$ Thế $X=(3,-1,-1)^T$ vào hệ cho $AX=(-1,0,1)^T=B$."}</Result>}
+      {step >= 4 && <Result>{R`$$\begin{aligned}x&=\frac{D_1}{D}=3,\\y&=\frac{D_2}{D}=-1,\\z&=\frac{D_3}{D}=-1.\end{aligned}$$ Thế $X=(3,-1,-1)^T$ vào hệ cho $AX=(-1,0,1)^T=B$.`}</Result>}
     </div>
   </div>;
 }
@@ -201,7 +201,7 @@ export function RankMinorsScene() {
   const result = [
     "A tam giác trên nên $|A|=1\\cdot(-5)\\cdot0\\cdot6=0$. Suy ra $r(A)\\le3$; đây mới là cận trên.",
     "Chọn các dòng 1, 2, 3 và cột 1, 2, 4. Giao của chúng tạo ma trận con $M$ cấp ba.",
-    "$$|M=1\\cdot(-5)\\cdot2=-10\\ne0,$$ nên $r(A)\\ge3$.",
+    "$$|M|=1\\cdot(-5)\\cdot2=-10\\ne0,$$ nên $r(A)\\ge3$.",
     "$$3\\le r(A)\\le3\\Longrightarrow r(A)=3.$$ Một định thức con khác 0 cho cận dưới; định thức toàn ma trận bằng 0 cho cận trên."
   ];
   return <LessonScene id="rank-minors" title="Chứng minh hạng bằng hai cận" description="Ma trận vuông suy biến chỉ cho cận trên. Ta chọn một định thức con thích hợp để chứng minh cận dưới." steps={4}>{step => <>
@@ -237,7 +237,7 @@ export function RankParameterScene() {
       key={m}
       frames={frames}
       title="Hai trụ hằng và một trụ phụ thuộc m"
-      description="Không chia cho biểu thức phụ thuộc tham số. Phép cộng bội dòng vẫn hợp lệ cả khi hệ số của dòng nhận bằng 0."
+      description="Không chia cho biểu thức phụ thuộc tham số. Các phép cộng bội dòng giữ tương đương cả khi trụ cuối bằng 0."
       conclusion={m === 3
         ? "$3-m=0$. Dòng cuối bằng 0, còn hai trụ: $r(A)=2$."
         : "$3-m=" + (3 - m) + "$. Cả ba trụ đều khác 0: $r(A)=3$."}
@@ -308,7 +308,7 @@ export function MatrixEquationScene() {
 
 export function IOCoefficientScene() {
   const [quantity, setQuantity] = useState(200);
-  return <LessonScene id="io-coefficient" title="0,2 \u0111\u1EA7u v\xE0o cho 1 \u0111\u1EA7u ra: c\xF9ng nh\xE2n v\u1EDBi $X_{3}$" description="Ngành 1 cung, ngành 3 nhận. Theo dõi hai số trong một bảng tỷ lệ trước khi rút ra công thức." steps={5} interval={3200}>{step => {
+  return <LessonScene id="io-coefficient" title={"0,2 đầu vào cho 1 đầu ra: cùng nhân với $X_{3}$"} description="Ngành 1 cung, ngành 3 nhận. Theo dõi hai số trong một bảng tỷ lệ trước khi rút ra công thức." steps={5} interval={3200}>{step => {
       const scale = step < 2 ? 1 : quantity,
         actual = .2 * scale;
       return <>
@@ -354,7 +354,7 @@ export function IOTransactionsScene() {
   </LessonScene>;
 }
 export function IOInverseFlowsScene() {
-  return <LessonScene id="io-flows" title="Tìm ô thiếu từ tổng đầu vào, rồi đọc hai chiều giao dịch" description="B\u1ED9 s\u1ED1 li\u1EC7u ri\xEAng: c\u1ED9t 3 l\xE0 $(0,3;m;0,1), X_{3}=150$, t\u1ED5ng \u0111\u1EA7u v\xE0o 75. $X_{2}=200, a_{32}=0,2$ d\xF9ng cho chi\u1EC1u ng\u01B0\u1EE3c l\u1EA1i." steps={8} interval={3000}>{step => <>
+  return <LessonScene id="io-flows" title="Tìm ô thiếu từ tổng đầu vào, rồi đọc hai chiều giao dịch" description={"Bộ số liệu riêng: cột 3 là $(0,3;m;0,1), X_{3}=150$, tổng đầu vào 75. $X_{2}=200, a_{32}=0,2$ dùng cho chiều ngược lại."} steps={8} interval={3000}>{step => <>
     <div className="reviewed-matrix-pair"><div><h4><MathText inline>{"C\u1ED9t $3 \\cdot$ ng\xE0nh nh\u1EADn 3"}</MathText></h4><div className="cramer-column"><span>0,3</span><span className="io-unknown">{step >= 3 ? '0,1' : 'm'}</span><span>0,1</span></div></div><div><h4><MathText inline>{"Nh\xE2n $X_{3}=150$"}</MathText></h4><div className="cramer-column"><span>{step >= 1 ? '45' : ''}</span><span className="io-unknown">{step >= 4 ? '15' : step >= 1 ? '150m' : ''}</span><span>{step >= 1 ? '15' : ''}</span></div></div><div className="io-equation-total"><span>Tổng đầu vào ngành 3</span><strong>75</strong></div></div>
     <div className="reviewed-proof">{[R`Tổng theo cột: $x_{13}+x_{23}+x_{33}=75$.`, R`Nhân từng định mức với cùng $X_3$: $45+150m+15=75$.`, R`$150m=75-45-15=15$.`, R`$m=15/150=0.1$. Đây là $a_{23}$, định mức ngành 2 cung cho ngành 3.`, R`Chiều 2→3: $x_{23}=a_{23}X_3=0.1(150)=15$.`, R`Chiều 3→2: $x_{32}=a_{32}X_2=0.2(200)=40$. Đổi ngành nhận nên đổi sản lượng nhân.`, R`Tổng hai giao dịch: $x_{23}+x_{32}=15+40=55$.`, R`Kiểm tra cột 3: $45+15+15=75$. Không đưa $x_{32}$=40 vào cột 3, vì ô này thuộc cột 2.`].slice(0, step + 1).map((line, i) => <div key={i} className={i === step ? 'current' : ''}><MathText>{line}</MathText></div>)}</div>
   </>}</LessonScene>;

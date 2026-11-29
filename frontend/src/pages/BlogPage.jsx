@@ -47,7 +47,7 @@ export default function BlogPage() {
   }, [filteredPosts]);
 
   const totalPages = Math.max(1, Math.ceil(remainingPosts.length / pageSize));
-  
+
   const pagePosts = useMemo(() => {
     return remainingPosts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   }, [remainingPosts, currentPage]);

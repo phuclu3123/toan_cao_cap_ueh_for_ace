@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { getCourseOffering, listCourseOfferings, getPublishedCourseStats } from '../../learning/index.js';
-import { countActiveCourseMembers } from '../../access/index.js';
+import { countActiveCourseMembers, grantFreeEnrollment } from '../../access/index.js';
 import { CourseOffer, CoursePromotion, PromotionUsage, PromotionReservation, CommerceAudit, CourseCheckoutSession } from '../persistence/CourseCommerce.js';
 import Payment from '../payments/persistence/Payment.js';
 
@@ -24,7 +24,9 @@ export async function initializeCourseCommerce() {
 export async function getSellableOffering(courseId, session = null) {
   const fallback = knownCourse(courseId); requireDb();
   const saved = await withSession(CourseOffer.findOne({ courseId }), session).lean();
-  return { ...fallback, amount: saved?.amount ?? fallback.amount, compareAtAmount: saved?.compareAtAmount ?? (courseId === 'tu-hoc-toan-cao-cap' ? 799000 : 0), version: saved?.version || 0, status: saved?.status || (fallback.isClosed ? 'CLOSED' : 'OPEN'), isClosed: saved ? saved.status !== 'OPEN' || saved.amount === 0 : Boolean(fallback.isClosed || fallback.amount === 0), updatedAt: saved?.updatedAt || null };
+  const accessMode = saved?.accessMode || 'PAID';
+  const amount = saved?.amount ?? fallback.amount;
+  return { ...fallback, amount, accessMode, isFree: accessMode === 'FREE', compareAtAmount: saved?.compareAtAmount ?? (courseId === 'tu-hoc-toan-cao-cap' ? 799000 : 0), version: saved?.version || 0, status: saved?.status || (fallback.isClosed ? 'CLOSED' : 'OPEN'), isClosed: saved ? saved.status !== 'OPEN' || (accessMode !== 'FREE' && amount === 0) : Boolean(fallback.isClosed || amount === 0), updatedAt: saved?.updatedAt || null };
 }
 export function discountAmount(amount, rule) {
   const calculated = rule.type === 'PERCENT' ? Math.floor(amount * rule.value / 100) : rule.value;
@@ -34,6 +36,7 @@ const eligible = (promotion, now) => promotion.active && (!promotion.startsAt ||
 export async function quoteCheckout(courseId, user, code = '', session = null) {
   const offering = await getSellableOffering(courseId, session);
   if (offering.isClosed) throw fail(403, 'COURSE_CLOSED', 'Khóa học đang tạm đóng đăng ký và thanh toán.');
+  if (offering.isFree) return { courseId, baseAmount: 0, discountAmount: 0, amount: 0, priceVersion: offering.version, promotionId: null, promotionCode: null, promotionLabel: null, promotionVersion: null, currency: 'VND', isFree: true };
   if (typeof code !== 'string' || code.length > 32) throw fail(422, 'INVALID_PROMOTION', 'Mã giảm giá không hợp lệ.');
   const normalized = code.trim().toUpperCase();
   const candidates = await withSession(CoursePromotion.find({ courseId, active: true, ...(normalized ? { code: normalized, mode: 'CODE' } : { mode: 'AUTO' }) }), session).lean();
@@ -58,25 +61,41 @@ export async function publicCourseCatalog() {
     Promise.all(offerings.map(course => getSellableOffering(course.id))),
     countActiveCourseMembers(offerings.map(course => course.id))
   ]);
-  return courses.map(({ id, title, amount, compareAtAmount, isClosed, status, version, updatedAt }) => ({
-    id, title, amount, compareAtAmount, isClosed, status, version, updatedAt,
+  return courses.map(({ id, title, amount, compareAtAmount, isClosed, isFree, accessMode, status, version, updatedAt }) => ({
+    id, title, amount, compareAtAmount, isClosed, isFree, accessMode, status, version, updatedAt,
     ...getPublishedCourseStats(id), studentsCount: members[id]
   }));
 }
 export async function updateOffering(courseId, input, actor) {
   requireReady(); knownCourse(courseId);
+  const accessMode = input.accessMode ?? 'PAID';
+  if (!['PAID', 'FREE'].includes(accessMode)) throw fail(422, 'INVALID_OFFERING', 'Hình thức khóa học không hợp lệ.');
   const amount = int(input.amount, 0, 1000000000, 'Giá');
   const compareAtAmount = int(input.compareAtAmount ?? 0, 0, 1000000000, 'Giá tham chiếu');
   const expectedVersion = int(input.version, 0, 1000000, 'Phiên bản');
-  if (!['OPEN', 'CLOSED'].includes(input.status) || (input.status === 'OPEN' && amount === 0) || (compareAtAmount && compareAtAmount < amount)) throw fail(422, 'INVALID_OFFERING', 'Giá 0đ phải đóng bán; giá tham chiếu phải bằng hoặc cao hơn giá bán.');
+  if (!['OPEN', 'CLOSED'].includes(input.status) || (accessMode === 'FREE' && amount !== 0) || (accessMode === 'PAID' && input.status === 'OPEN' && amount === 0) || (compareAtAmount && compareAtAmount < amount)) throw fail(422, 'INVALID_OFFERING', 'Khóa miễn phí cần học phí 0đ. Khóa thu phí đang mở cần học phí lớn hơn 0đ; giá tham chiếu phải bằng hoặc cao hơn học phí.');
   try {
     return await mongoose.connection.transaction(async session => {
-      const row = await CourseOffer.findOneAndUpdate({ courseId, version: expectedVersion }, { $set: { amount, compareAtAmount, status: input.status, updatedBy: actor.id }, $inc: { version: 1 } }, { upsert: expectedVersion === 0, returnDocument: 'after', session, runValidators: true });
+      const row = await CourseOffer.findOneAndUpdate({ courseId, version: expectedVersion }, { $set: { amount, compareAtAmount, accessMode, status: input.status, updatedBy: actor.id }, $inc: { version: 1 } }, { upsert: expectedVersion === 0, returnDocument: 'after', session, runValidators: true });
       if (!row) throw fail(409, 'CONFIGURATION_CHANGED', 'Cấu hình vừa thay đổi. Hãy làm mới trước khi lưu.');
-      await audit(actor, courseId, 'UPDATE_PRICE', { amount, compareAtAmount, status: input.status, version: row.version }, session);
+      await audit(actor, courseId, 'UPDATE_PRICE', { amount, compareAtAmount, accessMode, status: input.status, version: row.version }, session);
       return row.toObject();
     });
   } catch (error) { if (error.code === 11000) throw fail(409, 'CONFIGURATION_CHANGED', 'Cấu hình vừa thay đổi. Hãy làm mới trước khi lưu.'); throw error; }
+}
+export async function enrollFreeOffering(courseId, user, expectedVersion) {
+  requireReady(); knownCourse(courseId);
+  int(expectedVersion, 1, 1000000, 'Phiên bản');
+  return mongoose.connection.transaction(async session => {
+    // Write the offering as part of the enrollment transaction: a simultaneous
+    // admin price/availability change must conflict instead of granting stale access.
+    const offer = await CourseOffer.findOneAndUpdate({ courseId, version: expectedVersion, status: 'OPEN', accessMode: 'FREE', amount: 0 }, { $inc: { freeEnrollmentCount: 1 } }, { session, returnDocument: 'after' }).lean();
+    if (!offer) throw fail(409, 'CHECKOUT_PRICE_CHANGED', 'Hình thức hoặc trạng thái khóa học vừa thay đổi. Vui lòng tải lại trang khóa học.');
+    const pendingOrder = await Payment.findOne({ userId: user.id, courseId, status: { $in: ['CREATING', 'PENDING'] } }).session(session).select('orderCode').lean();
+    if (pendingOrder) throw fail(409, 'CHECKOUT_ACTIVE_ORDER', 'Bạn còn đơn thanh toán cũ chưa hoàn tất. Hãy kiểm tra hoặc hủy đơn đó trước khi kích hoạt miễn phí.');
+    const enrollment = await grantFreeEnrollment({ user, courseId, mongoSession: session });
+    return { courseId, isFree: true, entitlement: { allowed: true, reason: 'ENROLLED', enrollment } };
+  });
 }
 export async function createPromotion(courseId, input, actor) {
   requireReady(); knownCourse(courseId);
@@ -115,6 +134,7 @@ export async function reserveCommerceOrder(data, expectedQuote, code, user) {
       throw fail(409, 'CHECKOUT_ACTIVE_ORDER', 'Bạn đã có đơn đang chờ thanh toán. Hãy tiếp tục hoặc hủy đơn đó trước khi tạo đơn mới.');
     }
     const quote = await quoteCheckout(data.courseId, user, code, session);
+    if (quote.isFree || quote.amount < 1) throw fail(409, 'CHECKOUT_PRICE_CHANGED', 'Khóa học hiện miễn phí. Vui lòng chọn kích hoạt học miễn phí.');
     if (['amount', 'baseAmount', 'priceVersion', 'promotionId', 'promotionVersion'].some(key => quote[key] !== expectedQuote[key])) throw fail(409, 'CHECKOUT_PRICE_CHANGED', 'Giá hoặc ưu đãi vừa thay đổi. Vui lòng kiểm tra lại.');
     if (quote.promotionId) {
       const rule = await CoursePromotion.findOneAndUpdate({ _id: quote.promotionId, active: true, version: quote.promotionVersion, $expr: { $lt: [{ $add: ['$used', '$reserved'] }, '$maxUses'] } }, { $inc: { reserved: 1 } }, { session, returnDocument: 'after' });

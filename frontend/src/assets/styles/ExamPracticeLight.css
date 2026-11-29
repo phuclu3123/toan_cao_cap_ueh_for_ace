@@ -43,8 +43,8 @@
 .light-practice .option-text { text-align: left; justify-self: stretch; }
 .exam-practice-page .katex-display { text-align: left; }
 .exam-practice-page .katex-display > .katex { text-align: left; }
-.light-practice .option-text .katex-display { margin-block: .25em; }
-.light-practice .option-text .math-block { padding:0 !important; margin:0 !important; border:0; background:transparent; }
+.exam-practice-page .option-text .katex-display { margin-block: .25em; }
+.exam-practice-page .option-text .math-block { padding:0 !important; margin:0 !important; border:0; background:transparent; box-shadow:none; }
 .light-practice .answer-option.correct { background: #acd6af45; border-color: #52875b; box-shadow: none; }
 .light-practice .answer-option.correct .option-key { background: #acd6af; color: #23472a; }
 .light-practice .answer-option.wrong { background: #f8d6d955; border-color: #ba6774; box-shadow: none; }

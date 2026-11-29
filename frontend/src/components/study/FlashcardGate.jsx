@@ -40,7 +40,7 @@ export default function FlashcardGate({ children, adminOnly = false }) {
           // Retry only after the shared session has been verified, never bypass access.
           data = await loadFlashcardAccess(controller.signal);
         }
-        if (!cancelled) setSnapshot({ identity, access: data.access });
+        if (!cancelled) { setClock(Date.now()); setSnapshot({ identity, access: data.access }); }
       } catch {
         if (!cancelled) setSnapshot({ identity, error: 'Chưa kiểm tra được quyền truy cập. Vui lòng thử lại.', access: { allowed: false, status: 'ERROR' } });
       } finally { clearTimeout(timeout); running = false; }
@@ -58,15 +58,19 @@ export default function FlashcardGate({ children, adminOnly = false }) {
     };
   }, [identity, loading, retry, syncUserFromBackend]);
   useEffect(() => {
-    const interval = setInterval(() => setClock(Date.now()), 1000);
-    return () => clearInterval(interval);
-  }, []);
+    const expires = Date.parse(snapshot?.access?.expiresAt || '');
+    if (!Number.isFinite(expires) || expires <= clock) return undefined;
+    // Re-render at the access deadline, without a permanent one-second timer
+    // while someone reads a lesson. Long grants stay below the timer limit.
+    const timeout = setTimeout(() => setClock(Date.now()), Math.min(2_147_483_647, Math.max(0, expires - Date.now()) + 20));
+    return () => clearTimeout(timeout);
+  }, [snapshot?.access?.expiresAt, clock]);
   // A successful redemption updates this tab immediately; no key is persisted.
   const handleRedeem = useCallback(async event => {
     event.preventDefault(); setBusy(true); setNotice('');
     try {
       const data = await redeemFlashcardKey(code);
-      setCode(''); setSnapshot({ identity, access: data.access });
+      setCode(''); setClock(Date.now()); setSnapshot({ identity, access: data.access });
       window.dispatchEvent(new Event('ueh-tcc-flashcard-access-changed'));
     } catch (error) { setNotice(error.message); }
     finally { setBusy(false); }

@@ -528,7 +528,7 @@
   display: grid;
   gap: 0.45rem;
   min-width: 0;
-  color: #34423c;
+  color: var(--profile-muted);
   font-size: 0.78rem;
   font-weight: 760;
 }

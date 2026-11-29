@@ -104,15 +104,15 @@
 .hp-student-joke p { margin: 9px 0 0; font: 400 1.12rem/1.65 var(--font-editorial); letter-spacing: -.025em; color: inherit; }
 .hp-student-joke em { font-style: italic; text-decoration: underline; text-decoration-color: #9b874c88; text-underline-offset: 4px; }
 .hp-voice,.hp-student-story { overflow-x: clip; }
-.motion-enhanced .hp-reveal[data-reveal-direction].reveal-item { opacity: 0; transition: transform .95s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1); }
-.motion-enhanced .hp-reveal[data-reveal-direction='right'].reveal-item { transform: translate3d(clamp(80px,10vw,150px),0,0); }
-.motion-enhanced .hp-reveal[data-reveal-direction='left'].reveal-item { transform: translate3d(clamp(-150px,-10vw,-80px),0,0); }
-.motion-enhanced .hp-reveal[data-reveal-direction].reveal-item.is-revealed { opacity: 1; transform: translate3d(0,0,0); }
+.motion-enhanced .hp-reveal[data-reveal-direction].reveal-item { opacity: 0; transition: translate .45s cubic-bezier(.22,1,.36,1),opacity .32s cubic-bezier(.22,1,.36,1); }
+.motion-enhanced .hp-reveal[data-reveal-direction='right'].reveal-item { translate: 18px 0; }
+.motion-enhanced .hp-reveal[data-reveal-direction='left'].reveal-item { translate: -18px 0; }
+.motion-enhanced .hp-reveal[data-reveal-direction].reveal-item.is-revealed { opacity: 1; translate: 0 0; }
 .motion-enhanced .hp-reveal[data-reveal-direction].reveal-item:focus-within { opacity: 1; transform: none; transition: none; }
 @media(prefers-reduced-motion:reduce) { .motion-enhanced .hp-reveal[data-reveal-direction].reveal-item { opacity: 1; transform: none; transition: none; } }
 @media(max-width:760px) { .hp-student-story { padding: 130px 36px 140px; }.hp-student-story-inner { grid-template-columns: 160px minmax(0,1fr); gap: 32px; }.hp-student-story-photo { height: 230px; }.hp-student-story blockquote { font-size: 1.45rem; } }
 @media(max-width:540px) { .hp-student-story { padding: 118px 28px 128px; }.hp-student-story-inner { grid-template-columns: 1fr; gap: 38px; }.hp-student-story-photo { width: 190px; height: 246px; }.hp-student-story blockquote { font-size: 1.35rem; }.hp-student-story-signature { margin-top: 25px; } }
-.hp-voice-inner { display: grid; grid-template-columns: minmax(0,3fr) minmax(190px,1fr); align-items: center; gap: clamp(48px,6vw,100px); width: min(100%,1080px); margin: 0 auto; }
+.hp-voice-inner { display: block; width: min(100%,860px); margin: 0 auto; text-align: center; }
 .hp-voice-statement > .hp-kicker { color: var(--ui-muted); font-size: .58rem; letter-spacing: .12em; margin-bottom: 22px; }
 .hp-voice blockquote { margin: 0; color: var(--ui-ink); font: 400 clamp(1.6rem,2.35vw,2.25rem)/1.65 var(--font-editorial); letter-spacing: -.035em; text-wrap: pretty; }
 .hp-voice blockquote em { font-weight: 400; background: linear-gradient(transparent 72%,#acd6af99 72%,#acd6af99 94%,transparent 94%); }

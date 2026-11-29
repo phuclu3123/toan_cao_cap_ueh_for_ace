@@ -34,6 +34,8 @@ export function validateStudyContent(input, current) {
       trap: pickText(s.trap, ['title','wrong','right','explanation'], 'trap'),
       workedExample: { ...pickText(s.workedExample, ['question','casioTip'], 'workedExample'), steps: strings(s.workedExample?.steps, 'steps') },
     };
+    if (s.explanation !== undefined && s.explanation !== '') result.explanation = text(s.explanation, 'section.explanation');
+    if (s.recognition !== undefined && s.recognition !== '') result.recognition = text(s.recognition, 'section.recognition');
     if (s.recalls !== undefined) {
       if (!Array.isArray(s.recalls) || !s.recalls.length || s.recalls.length > 30) fail('Danh sách thẻ gợi nhớ không hợp lệ.');
       result.recalls = s.recalls.map(r => pickText(r, ['front','back'], 'recalls'));
@@ -53,7 +55,11 @@ export function validateStudyContent(input, current) {
     return { id: id(q.id), sectionId: q.sectionId, ...pickText(q, ['question','explanation'], 'quiz'), options, correctIndex: q.correctIndex };
   });
   unique(quiz.map(q => q.id), 'câu hỏi');
+  const metadata = Object.fromEntries(['badge', 'examStats', 'quote']
+    .filter(key => input[key] !== undefined)
+    .map(key => [key, text(input[key], `topic.${key}`, 2000)]));
   return { ...current, ...pickText(input, ['title','shortTitle'], 'topic'),
+    ...metadata,
     references: strings(input.references, 'references'),
     lesson: { summary: text(lesson.summary, 'summary'), objectives: strings(lesson.objectives, 'objectives'), references: strings(input.references, 'references'), sections, traps: sections.map(s => s.trap), workedExample: sections[0].workedExample },
     quiz, flashcards: textbookCards(current.id, sections),

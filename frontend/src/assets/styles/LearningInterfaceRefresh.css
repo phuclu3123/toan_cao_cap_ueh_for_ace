@@ -129,21 +129,8 @@
 :root[data-theme='light'] .blog-comment-form :is(input,textarea) { background:#f7f5f1; color:#191918; border-color:#e4e0d9; }
 :root[data-theme='light'] .blog-comment-empty { min-height:140px; padding:24px; }
 :root[data-theme='light'] .blog-engagement button:disabled { opacity:.55; cursor:wait; }
-:root[data-theme='light'] .qa-profile-page-wrapper { background:#faf8f5; }
-:root[data-theme='light'] .qa-profile-2col-layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:28px; align-items:start; }
-:root[data-theme='light'] .qa-profile-sidebar { width:auto; min-width:0; top:110px; }
-:root[data-theme='light'] .qa-profile-main-col { min-width:0; width:100%; }
-:root[data-theme='light'] :is(.qa-profile-card,.qa-profile-tabs-rail,.qa-profile-tab-stream) { border-color:#e4e0d9; background:#fffefd; box-shadow:none; border-radius:18px; }
-:root[data-theme='light'] .qa-profile-identity-card { background:#e6e8f4; }
-:root[data-theme='light'] .qa-profile-avatar-box { background:#191918; box-shadow:none; border-color:#fffefd; }
-:root[data-theme='light'] .qa-stat-hero-box { background:#f5f3ee; border-color:#e4e0d9; }
-:root[data-theme='light'] .qa-stat-mini-tile { background:transparent; border-color:#e4e0d9; }
-:root[data-theme='light'] .qa-profile-tab-stream { padding:24px; }
-:root[data-theme='light'] .qa-profile-empty-panel { border:0; background:transparent; box-shadow:none; padding:0; }
-:root[data-theme='light'] .qa-profile-empty-panel .se-empty-state-container { border:0; background:transparent; box-shadow:none; padding:38px 24px; }
 @media(max-width:900px) {
   :root[data-theme='light'] .cd-hero__grid { gap:30px; }
-  :root[data-theme='light'] .qa-profile-2col-layout { grid-template-columns:240px minmax(0,1fr); gap:18px; }
   .pdf-toolbar { flex-wrap:wrap; gap:8px; }
 }
 @media(max-width:700px) {
@@ -161,8 +148,6 @@
   :root[data-theme='light'] .cd-hero { padding-top:38px; }
   :root[data-theme='light'] .cd-hero__art { min-height:0; width:100%; }
   :root[data-theme='light'] .cd-art-card { inset:auto; }
-  :root[data-theme='light'] .qa-profile-2col-layout { grid-template-columns:1fr; }
-  :root[data-theme='light'] .qa-profile-sidebar { display:grid; grid-template-columns:1fr; }
   .capsule-route .document-workspace { padding-top:32px; }
   .document-workspace .pdf-stage { height:calc(100svh - 260px); min-height:260px; padding:16px; }
   .pdf-fit-page span { display:none; }

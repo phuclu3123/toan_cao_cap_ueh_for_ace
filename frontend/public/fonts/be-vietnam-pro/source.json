@@ -1,0 +1,198 @@
+{
+  "source": "Google Fonts",
+  "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/OFL.txt",
+  "faces": [
+    {
+      "family": "Be Vietnam Pro",
+      "style": "italic",
+      "weight": "400",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVNSTAyLFyeg_IDWvOJmVES_HwyNXcSYIAi.woff2",
+      "file": "italic-400-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "italic",
+      "weight": "400",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVNSTAyLFyeg_IDWvOJmVES_HwyNXYSYIAi.woff2",
+      "file": "italic-400-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "italic",
+      "weight": "400",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVNSTAyLFyeg_IDWvOJmVES_HwyNXgSYA.woff2",
+      "file": "italic-400-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "italic",
+      "weight": "600",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVKSTAyLFyeg_IDWvOJmVES_HwyPac2dbADdyap.woff2",
+      "file": "italic-600-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "italic",
+      "weight": "600",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVKSTAyLFyeg_IDWvOJmVES_HwyPac2dbEDdyap.woff2",
+      "file": "italic-600-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "italic",
+      "weight": "600",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVKSTAyLFyeg_IDWvOJmVES_HwyPac2db8Ddw.woff2",
+      "file": "italic-600-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "400",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Hw4BXoKZA.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "400",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Hw5BXoKZA.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "400",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Hw3BXo.woff2",
+      "file": "normal-400-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "500",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm86Rb0bcw.woff2",
+      "file": "normal-500-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "500",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm87Rb0bcw.woff2",
+      "file": "normal-500-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "500",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm81Rb0.woff2",
+      "file": "normal-500-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "600",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HToIW86Rb0bcw.woff2",
+      "file": "normal-600-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "600",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HToIW87Rb0bcw.woff2",
+      "file": "normal-600-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "600",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HToIW81Rb0.woff2",
+      "file": "normal-600-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "700",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG86Rb0bcw.woff2",
+      "file": "normal-700-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "700",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG87Rb0bcw.woff2",
+      "file": "normal-700-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "700",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG81Rb0.woff2",
+      "file": "normal-700-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "800",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSQI286Rb0bcw.woff2",
+      "file": "normal-800-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "800",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSQI287Rb0bcw.woff2",
+      "file": "normal-800-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "800",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSQI281Rb0.woff2",
+      "file": "normal-800-latin.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "900",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HS0Im86Rb0bcw.woff2",
+      "file": "normal-900-vietnamese.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "900",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HS0Im87Rb0bcw.woff2",
+      "file": "normal-900-latin-ext.woff2"
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "style": "normal",
+      "weight": "900",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HS0Im81Rb0.woff2",
+      "file": "normal-900-latin.woff2"
+    }
+  ]
+}

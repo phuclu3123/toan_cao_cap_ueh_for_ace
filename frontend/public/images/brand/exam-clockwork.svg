@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3600" fill="none">
+ <defs>
+  <radialGradient id="gold"><stop stop-color="#ffe4a6" stop-opacity=".25"/><stop offset="1" stop-color="#ffe4a6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="blue"><stop stop-color="#9ddff4" stop-opacity=".23"/><stop offset="1" stop-color="#9ddff4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal"><stop stop-color="#9f8f73"/><stop offset=".32" stop-color="#ebd5a6"/><stop offset=".68" stop-color="#6d655a"/><stop offset="1" stop-color="#c3ad84"/></linearGradient>
+  <pattern id="rules" width="20" height="28" patternUnits="userSpaceOnUse"><path d="M0 27h20" stroke="#b9deeb" stroke-opacity=".13"/></pattern>
+ </defs>
+ <!-- One cropped mechanical timer; light is emitted by the dial, not a spotlight. -->
+ <ellipse cx="-12" cy="300" rx="230" ry="270" fill="url(#gold)"/>
+ <g transform="translate(-52 270) rotate(-14)">
+  <path d="M-15-145v-30h30v30m-23-42h16" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"/>
+  <circle r="137" fill="#23272d" stroke="url(#metal)" stroke-width="6"/>
+  <circle r="121" stroke="#f8e6a4" stroke-width="2" stroke-opacity=".6"/>
+  <circle r="111" stroke="#f8e6a4" stroke-width="7" stroke-dasharray="2 21.25" opacity=".45"/>
+  <path d="M0-121a121 121 0 0 1 121 121" stroke="#fff1c4" stroke-width="4"/>
+  <path d="M0-78V0l58 36" stroke="#fff0c5" stroke-width="3" stroke-linecap="round"/>
+  <circle r="7" fill="#ffe4a6"/>
+  <circle r="94" stroke="#f8e6a4" stroke-opacity=".08"/>
+ </g>
+ <!-- Carbon-copy sheets: a straight folded edge, quiet ruling, a luminous clip. -->
+ <ellipse cx="1600" cy="1100" rx="220" ry="320" fill="url(#blue)"/>
+ <g transform="translate(1490 870) rotate(9 40 150)">
+  <path d="M12 10h164v345H12Z" fill="#b9deeb" fill-opacity=".07"/>
+  <path d="M0 0h147l30 30v302H0Z" fill="#202b34" stroke="#b9deeb" stroke-opacity=".36"/>
+  <path d="M147 0v30h30" fill="#b9deeb" fill-opacity=".15" stroke="#b9deeb" stroke-opacity=".5"/>
+  <path d="M16 55h145v250H16Z" fill="url(#rules)"/>
+  <path d="M0 40h12v285H0" fill="#b9deeb" fill-opacity=".08"/>
+  <path d="M46 0v-19q0-15 13-15t13 15V19q0 12-9 12t-9-12V-14" stroke="#d6eef7" stroke-opacity=".8" stroke-width="3"/>
+ </g>
+ <ellipse cx="5" cy="2200" rx="230" ry="290" fill="url(#blue)"/>
+ <g transform="translate(-78 1980) rotate(-8 100 150)">
+  <path d="M0 30h170v270H0Z" fill="#b9deeb" fill-opacity=".055" stroke="#b9deeb" stroke-opacity=".22"/>
+  <path d="M0 0h96l23 30H0Z" fill="#b9deeb" fill-opacity=".15" stroke="#b9deeb" stroke-opacity=".25"/>
+  <path d="M0 54h170M152 70v214" stroke="#c9f0fc" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M15 90h120v190H15Z" fill="url(#rules)"/>
+ </g>
+ <ellipse cx="1600" cy="3070" rx="200" ry="260" fill="url(#gold)"/>
+ <g transform="translate(1510 2850) rotate(10 80 160)">
+  <path d="M0 0h155v320H0Z" fill="#302c25" stroke="#f8e6a4" stroke-opacity=".3"/>
+  <path d="M0 0h155v30H0Z" fill="#f8e6a4" fill-opacity=".09"/>
+  <path d="M13 50h126v250H13Z" fill="url(#rules)"/>
+  <path d="M22 0v-20h35V0m46 0v-20h35V0" stroke="#ffecc0" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M0 31h110" stroke="#f8e6a4" stroke-width="2" stroke-opacity=".5"/>
+ </g>
+</svg>

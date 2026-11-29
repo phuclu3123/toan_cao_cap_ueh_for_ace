@@ -1,4 +1,5 @@
 import StudyWelcome from '../components/learning/StudyWelcome';
+import LearningAtmosphere from '../components/learning/LearningAtmosphere';
 import { useEffect, useMemo, useState, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -147,6 +148,7 @@ export default function ResourcesPage() {
   return (
     <div className="resources-page">
       <section className="resources-banner" aria-labelledby="resources-page-title">
+        <LearningAtmosphere kind="library"/>
         <div className="container resources-banner-grid">
           <div className="resources-banner-copy paper-surface" data-paper="peach">
           <span className="resources-banner-subtitle">{t.resources.bannerSubtitle}</span>
@@ -297,7 +299,7 @@ export default function ResourcesPage() {
                 <ChevronLeft size={18} />
               </button>
               {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
-                <button key={page} className={`btn-page ${currentPage === page ? 'active' : ''}`} onClick={() => setCurrentPage(page)}>
+                <button key={page} aria-current={currentPage === page ? 'page' : undefined} className={`btn-page ${currentPage === page ? 'active' : ''}`} onClick={() => setCurrentPage(page)}>
                   {page}
                 </button>
               ))}

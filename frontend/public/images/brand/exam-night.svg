@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3600" fill="none">
+ <defs><radialGradient id="glow"><stop stop-color="#b9deeb" stop-opacity=".2"/><stop offset="1" stop-color="#b9deeb" stop-opacity="0"/></radialGradient><radialGradient id="amber"><stop stop-color="#f8e6a4" stop-opacity=".17"/><stop offset="1" stop-color="#f8e6a4" stop-opacity="0"/></radialGradient></defs>
+ <!-- The exam desk: a quiet clock, answer sheet and sharpened pencil. -->
+ <ellipse cx="1510" cy="290" rx="180" ry="190" fill="url(#glow)"/>
+ <g transform="translate(1444 220)">
+  <circle cx="65" cy="65" r="58" fill="#1a2028" stroke="#b9deeb" stroke-width="3"/><circle cx="65" cy="65" r="51" stroke="#b9deeb" opacity=".25"/>
+  <path d="M65 17v7m0 82v7M17 65h7m82 0h7M31 31l5 5m58 58 5 5m0-68-5 5m-58 58-5 5" stroke="#b9deeb" stroke-width="2"/>
+  <path d="M65 65 45 45m20 20 29-17" stroke="#f8e6a4" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="65" r="4" fill="#f8e6a4"/>
+  <path d="M40 126v9m50-9v9" stroke="#b9deeb" stroke-width="3"/>
+ </g>
+ <ellipse cx="70" cy="1040" rx="180" ry="250" fill="url(#glow)"/>
+ <g transform="translate(20 900) rotate(-7 65 95)">
+  <path d="M7 4h104l15 18v174H7z" fill="#20252d" stroke="#b9deeb" stroke-width="2"/><path d="M111 4v19h15M22 26h67m-67 9h44" stroke="#b9deeb" opacity=".5"/>
+  <g stroke="#b9deeb" opacity=".6"><circle cx="31" cy="61" r="5"/><circle cx="55" cy="61" r="5"/><circle cx="79" cy="61" r="5"/><circle cx="103" cy="61" r="5"/><circle cx="31" cy="87" r="5"/><circle cx="55" cy="87" r="5"/><circle cx="79" cy="87" r="5"/><circle cx="103" cy="87" r="5"/><circle cx="31" cy="113" r="5"/><circle cx="55" cy="113" r="5"/><circle cx="79" cy="113" r="5"/><circle cx="103" cy="113" r="5"/><circle cx="31" cy="139" r="5"/><circle cx="55" cy="139" r="5"/><circle cx="79" cy="139" r="5"/><circle cx="103" cy="139" r="5"/></g>
+  <g fill="#f8e6a4"><circle cx="55" cy="61" r="4"/><circle cx="103" cy="87" r="4"/><circle cx="31" cy="113" r="4"/><circle cx="79" cy="139" r="4"/></g>
+ </g>
+ <ellipse cx="1515" cy="2170" rx="170" ry="300" fill="url(#amber)"/>
+ <g transform="translate(1490 2030) rotate(17 15 100)" stroke="#f8e6a4" stroke-width="2">
+  <path d="M2 15h23v203L13 246 2 218z" fill="#302c23"/><path d="M2 15V0h23v15M9 27v187m9-187v187M2 218h23"/><path d="m10 237 3 9 4-9" fill="#f8e6a4"/>
+ </g>
+</svg>

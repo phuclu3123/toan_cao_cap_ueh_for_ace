@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, GraduationCap, MessageCircle, Play, Smile } from 'lucide-react';
 import { ThemeContext } from '../App';
@@ -7,6 +7,9 @@ import CatalogSummary from '../components/learning/CatalogSummary';
 import KnowledgeStrip from '../components/learning/KnowledgeStrip';
 import HomeArticleDeck from '../components/learning/HomeArticleDeck';
 import HomeMilestones from '../components/learning/HomeMilestones';
+import HomeStudents from '../components/learning/HomeStudents';
+import { NightStars, BookHalo } from '../components/learning/NightLight';
+import '../assets/styles/NightLight.css';
 import '../assets/styles/EditorialType.css';
 import '../assets/styles/CampusHome.css';
 
@@ -27,9 +30,20 @@ function LearningPreview({ stage }) {
 
 export default function CampusHome() {
   const { theme } = useContext(ThemeContext);
-  return <div className="campus-home">
+  const [nightPaused, setNightPaused] = useState(false);
+  return <div className={`campus-home${nightPaused ? ' night-is-paused' : ''}`}>
+    {theme === 'dark' && <div className="night-page-sky" aria-hidden="true"/>}
     <div className="hp-intro">
+      {theme === 'dark' && <NightStars/>}
       <svg className="hp-intro-ribbons" viewBox="0 0 1600 1200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs><filter id="home-ribbon-bloom" x="-10%" y="-30%" width="120%" height="160%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="11"/></filter></defs>
+        {theme === 'dark' && <g className="night-ribbon-halo" filter="url(#home-ribbon-bloom)">
+        <path d="M-120 515C130 755 235 645 420 650S705 500 935 615S1280 960 1720 535" stroke="var(--ui-pastel-peach)" strokeWidth="24"/>
+        <path d="M-120 565C130 805 235 695 420 700S705 550 935 665S1280 1010 1720 585" stroke="var(--ui-pastel-mint)" strokeWidth="34"/>
+        <path d="M-120 625C130 865 235 755 420 760S705 610 935 725S1280 1070 1720 645" stroke="var(--ui-pastel-lavender)" strokeWidth="28"/>
+        <path d="M-120 680C130 920 235 810 420 815S705 665 935 780S1280 1125 1720 700" stroke="var(--ui-pastel-sky)" strokeWidth="26"/>
+        <path d="M-120 730C130 970 235 860 420 865S705 715 935 830S1280 1175 1720 750" stroke="var(--ui-pastel-sun)" strokeWidth="19"/>
+        </g>}
         <path d="M-120 515C130 755 235 645 420 650S705 500 935 615S1280 960 1720 535" stroke="var(--ui-pastel-peach)" strokeWidth="24"/>
         <path d="M-120 565C130 805 235 695 420 700S705 550 935 665S1280 1010 1720 585" stroke="var(--ui-pastel-mint)" strokeWidth="34"/>
         <path d="M-120 625C130 865 235 755 420 760S705 610 935 725S1280 1070 1720 645" stroke="var(--ui-pastel-lavender)" strokeWidth="28"/>
@@ -46,6 +60,7 @@ export default function CampusHome() {
           <div className="hp-hero-notes"><span><CheckCircle2 size={16} /> Học theo chương</span><span><CheckCircle2 size={16} /> Đề thi & lời giải</span><span><CheckCircle2 size={16} /> Hỏi đáp cùng cộng đồng</span></div>
         </div>
         <div className="hp-publications" aria-label="Ấn phẩm α∫M4A">
+          {theme === 'dark' && <BookHalo/>}
           <div className="hp-publication-label"><span>TỦ SÁCH α∫M4A</span><span>ĐỀ THI & LỜI GIẢI</span></div>
           <div className="hp-books">
             <Link className="hp-book hp-book-k51" to="/document/k51-2-dot"><img src="/images/cover-k51.jpg" alt="Toán ứng dụng khóa K51 — đề thi và lời giải" fetchPriority="high" /></Link>
@@ -57,6 +72,7 @@ export default function CampusHome() {
     </section>
 
     <CatalogSummary />
+    {theme === 'dark' && <button className="night-sparkle-toggle" type="button" aria-pressed={nightPaused} onClick={()=>setNightPaused(value=>!value)}>{nightPaused ? 'Bật lấp lánh' : 'Tạm dừng lấp lánh'}</button>}
     </div>
 
     <section className="hp-learning" aria-labelledby="hp-learning-title"><div className="container">
@@ -83,13 +99,8 @@ export default function CampusHome() {
     <section className="hp-voice" aria-labelledby="hp-voice-quote">
       <figure className="hp-voice-inner hp-reveal" data-reveal-direction="right">
         <div className="hp-voice-statement">
-          <span className="hp-kicker">GÓC NHÌN HỌC VIÊN</span>
           <blockquote id="hp-voice-quote">“Mình không chỉ muốn biết đáp án đúng. Mình muốn <em>hiểu cách giải</em>, để gặp một bài toán mới vẫn biết bắt đầu từ đâu.”</blockquote>
         </div>
-        <figcaption className="hp-voice-signature">
-          <span className="hp-voice-portrait"><img src="/images/home/community-voice.jpg" width="88" height="88" alt="Phương Thảo, học viên khóa học" loading="lazy" decoding="async"/></span>
-          <span><strong>Phương Thảo</strong></span>
-        </figcaption>
       </figure>
     </section>
 
@@ -107,8 +118,10 @@ export default function CampusHome() {
       </figure>
     </section>
 
+    <HomeStudents/>
+
     <section className="hp-consult paper-surface" data-paper="peach" id="home-consultation" aria-labelledby="hp-consult-title"><div className="container hp-consult-grid hp-reveal">
-      <div className="hp-consult-copy"><span className="hp-kicker">CÙNG BẮT ĐẦU</span><h2 id="hp-consult-title">Mục tiêu của bạn.<br />Bước tiếp theo cùng α∫M4A.</h2><p>Bạn đang cần củng cố nền tảng hay chuẩn bị cho kỳ thi? Chia sẻ nhu cầu để nhận gợi ý học phù hợp.</p><div className="hp-conversation" aria-label="Các nhu cầu học có thể trao đổi"><span className="hp-chat-line">“Mình muốn hiểu lại phần nền tảng.”</span><span className="hp-chat-line">“Mình cần luyện đề cho kỳ thi sắp tới.”</span><span className="hp-chat-line hp-chat-reply"><MessageCircle size={18}/> Bắt đầu từ điều bạn đang cần.</span></div><a href="#consult-name" className="hp-text-link" onClick={event=>{event.preventDefault();document.getElementById('consult-name')?.focus();}}>Trao đổi nhu cầu học <ArrowRight size={18}/></a></div>
+      <div className="hp-consult-copy"><span className="hp-kicker">CÙNG BẮT ĐẦU</span><h2 id="hp-consult-title">Mục tiêu của bạn.<br />Bước tiếp theo cùng α∫M4A.</h2><p>Bạn đang cần củng cố nền tảng hay chuẩn bị cho kỳ thi? Chia sẻ nhu cầu để nhận gợi ý học phù hợp.</p><div className="hp-conversation" aria-label="Các nhu cầu học có thể trao đổi"><span className="hp-chat-line">“Mình muốn hiểu lại phần nền tảng.”</span><span className="hp-chat-line">“Mình cần luyện đề cho kỳ thi sắp tới.”</span><span className="hp-chat-line hp-chat-reply"><MessageCircle size={18}/> Bắt đầu từ điều bạn đang cần.</span></div><a href="#home-consultation" className="hp-text-link" onClick={event=>{event.preventDefault();document.getElementById('home-consultation')?.querySelector('input[autocomplete="name"]')?.focus();}}>Trao đổi nhu cầu học <ArrowRight size={18}/></a></div>
       <ConsultationForm theme={theme} variant="guided" />
     </div></section>
     <HomeMilestones/>

@@ -14,17 +14,18 @@ export const lightPalette = {
   'footer-line': '#d9d4ca', 'footer-surface': '#faf8f5', 'footer-bottom': '#e7e1d7'
 };
 export const darkPalette = {
-  canvas: '#191918', paper: '#252522', soft: '#33332f',
-  ink: '#f6f4ee', muted: '#ccc9c0', subtle: '#b5b1a7', line: '#48473f',
-  accent: '#f4f1e9', 'accent-hover': '#ffffff', 'accent-soft': '#3c3b35', 'on-accent': '#191918',
-  blue: '#e5e4e9', 'blue-soft': '#35363d', copper: '#e9d9b6', 'copper-soft': '#343027', apricot: '#ead49a',
-  hero: '#21211e', field: '#353744', grid: '#f5f0de0a', 'reader-ground': '#11110f',
-  'pastel-sky': '#abcdd7', 'pastel-lavender': '#b9c2e2', 'pastel-mint': '#aac9a7', 'pastel-peach': '#dfbca8', 'pastel-sun': '#e8d69e',
-  'layer-paper': '#ffffffb5', 'layer-shadow': '#00000025',
-  info: '#d5d4de', success: '#a5d5b3', warning: '#ead49a', danger: '#efa5b0', 'danger-soft': '#482e33',
-  focus: '#f4f1e950', shadow: '#00000030',
-  'footer-bg': '#22221f', 'footer-ink': '#f6f4ee', 'footer-muted': '#ccc9c0', 'footer-accent': '#f6f4ee',
-  'footer-line': '#48473f', 'footer-surface': '#2e2e29', 'footer-bottom': '#171714'
+  grain: "url('/textures/paper-grain.webp')",
+  canvas: '#101114', paper: '#1a1b21', soft: '#24262e',
+  ink: '#f3f1ed', muted: '#bdbec8', subtle: '#a0a3b2', line: '#353740',
+  accent: '#e2dff9', 'accent-hover': '#f1efff', 'accent-soft': '#303044', 'on-accent': '#1c1b29',
+  blue: '#aed9f1', 'blue-soft': '#25303e', copper: '#ecd091', 'copper-soft': '#373126', apricot: '#ecd091',
+  hero: '#14151b', field: '#292b35', grid: '#e4defa08', 'reader-ground': '#0b0c10',
+  'pastel-sky': '#b9deeb', 'pastel-lavender': '#bec9ed', 'pastel-mint': '#acd6af', 'pastel-peach': '#f1c7b0', 'pastel-sun': '#f8e6a4',
+  'layer-paper': '#1a1b21ed', 'layer-shadow': '#00000055',
+  info: '#aed9f1', success: '#a5d6c6', warning: '#ecd091', danger: '#f3acb5', 'danger-soft': '#422b35',
+  focus: '#c7bafa55', shadow: '#00000045',
+  'footer-bg': '#15161c', 'footer-ink': '#f3f1ed', 'footer-muted': '#bdbec8', 'footer-accent': '#e2dff9',
+  'footer-line': '#353740', 'footer-surface': '#202129', 'footer-bottom': '#0d0e12'
 };
 // Fixed print artwork uses light colors in either theme, as a book would.
 export const courseCoverPalette = {

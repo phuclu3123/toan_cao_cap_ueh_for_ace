@@ -41,7 +41,7 @@ beforeEach(() => {
   User.findOne = query => {
     const match = part => rows.find(row => Object.entries(part).every(([key, value]) => value instanceof RegExp ? value.test(row[key] || '') : row[key] === value));
     const row = query.$or ? query.$or.map(match).find(Boolean) || null : match(query) || null;
-    return { lean: async () => row, then: (resolve, reject) => Promise.resolve(row).then(resolve, reject) };
+    return { select() { return this; }, lean: async () => row, then: (resolve, reject) => Promise.resolve(row).then(resolve, reject) };
   };
   User.create = async data => {
     creates += 1;
@@ -179,6 +179,13 @@ test('multiple-accounts-per-email: repairs the original placeholder without chan
   const before = JSON.parse(JSON.stringify(user));
   const result = await sync({ name: 'New provider display name' }, googleToken());
   const after = JSON.parse(JSON.stringify(result));
+  assert.equal(after.notificationEvents.length, 1);
+  const event = after.notificationEvents[0];
+  assert.equal(event.kind, 'email_changed');
+  assert.equal(event.previousEmail, before.username);
+  assert.equal(typeof event.id, 'string');
+  assert.ok(Number.isFinite(Date.parse(event.at)));
+  delete after.notificationEvents;
   delete before.username; delete after.username; delete after.firebaseUid; delete after.role;
   assert.deepEqual(after, before);
   assert.equal(result.username, email); assert.equal(result.firebaseUid, subject);

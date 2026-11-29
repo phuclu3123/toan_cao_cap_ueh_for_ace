@@ -2,8 +2,9 @@ import { useContext, useEffect, useImperativeHandle, useRef, useState } from 're
 import { ThemeContext } from '../App';
 import { loadTurnstile, turnstileEnabled } from '../services/turnstileService';
 
-export default function TurnstileWidget({ action, ref }) {
+export default function TurnstileWidget({ action, ref, appearance }) {
   const { theme = 'light' } = useContext(ThemeContext) || {};
+  const widgetTheme = appearance === 'light' || appearance === 'dark' ? appearance : theme;
   const containerRef = useRef(null);
   const widgetRef = useRef(null);
   const tokenRef = useRef('');
@@ -31,7 +32,7 @@ export default function TurnstileWidget({ action, ref }) {
       widgetRef.current = api.render(containerRef.current, {
         sitekey: import.meta.env.VITE_TURNSTILE_SITE_KEY,
         action,
-        theme: theme === 'dark' ? 'dark' : 'light',
+        theme: widgetTheme === 'dark' ? 'dark' : 'light',
         size: 'flexible',
         callback: (token) => { tokenRef.current = token; setStatus('Đã xác minh chống bot.'); },
         'expired-callback': () => { tokenRef.current = ''; setStatus('Xác minh đã hết hạn. Vui lòng xác minh lại.'); },
@@ -44,7 +45,7 @@ export default function TurnstileWidget({ action, ref }) {
       if (widgetRef.current !== null) window.turnstile?.remove(widgetRef.current);
       widgetRef.current = null;
     };
-  }, [action, enabled, theme]);
+  }, [action, enabled, widgetTheme]);
 
   if (!enabled) return null;
   return (

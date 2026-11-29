@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
-const MINIMUM_DISPLAY_MS = 520;
-const EXIT_DURATION_MS = 620;
+const MINIMUM_DISPLAY_MS = 0;
+const EXIT_DURATION_MS = 220;
 
 export default function AppBootLifecycle() {
   useEffect(() => {

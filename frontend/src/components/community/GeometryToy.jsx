@@ -48,11 +48,13 @@ function PlayfulDrawing({ kind }) {
 }
 
 function drawMesh(mesh, angle) {
+  const cos = Math.cos(angle), sin = Math.sin(angle);
+  const tiltCos = Math.cos(.4), tiltSin = Math.sin(.4);
   const project = ([x, y, z]) => {
-    const rx = x * Math.cos(angle) + z * Math.sin(angle);
-    const rz = z * Math.cos(angle) - x * Math.sin(angle);
-    const ry = y * Math.cos(.4) - rz * Math.sin(.4);
-    const depth = 5 / (5 + y * Math.sin(.4) + rz * Math.cos(.4));
+    const rx = x * cos + z * sin;
+    const rz = z * cos - x * sin;
+    const ry = y * tiltCos - rz * tiltSin;
+    const depth = 5 / (5 + y * tiltSin + rz * tiltCos);
     return `${(90 + rx * 43 * depth).toFixed(2)},${(90 + ry * 43 * depth).toFixed(2)}`;
   };
   return mesh.map(line => line.map((point, index) => `${index ? 'L' : 'M'}${project(point)}`).join('')).join('');
@@ -61,10 +63,12 @@ function drawMesh(mesh, angle) {
 /** A tiny projected wireframe, with bounded drag and damped release physics. */
 export default function GeometryToy({ figure, field, reducedMotion }) {
   const buttonRef = useRef(null);
+  const drawingRef = useRef(null);
   const pathRef = useRef(null);
   const dragRef = useRef(null);
   const effects = useRef(new Set());
   const lastTrail = useRef(0);
+  const bounds = useRef({ width: 0, height: 0, bandWidth: 0, bandHeight: 0 });
   const motion = useRef({ x: 0, y: 0, vx: 0, vy: 0, dx: 0, dy: 0, time: figure.row * 2.7 + (figure.side === 'right' ? 2 : 0), angle: .55 + figure.row * .5, collisionAt: -3000 });
   const [held, setHeld] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -74,12 +78,13 @@ export default function GeometryToy({ figure, field, reducedMotion }) {
   const applyPosition = () => {
     const node = buttonRef.current;
     const state = motion.current;
-    const width = node.parentElement.clientWidth;
-    const limitX = Math.max(0, (width - node.offsetWidth) / 2 - 8);
+    const { width, height, bandWidth, bandHeight } = bounds.current;
+    const limitX = Math.max(0, (bandWidth - width) / 2 - 8);
     state.x = clamp(state.x, -limitX - state.dx, limitX - state.dx);
-    state.y = clamp(state.y, -figure.row * 220 + 10 - state.dy, node.parentElement.clientHeight - node.offsetHeight - figure.row * 220 - 12 - state.dy);
-    node.style.setProperty('--toy-x', `${state.x.toFixed(2)}px`);
-    node.style.setProperty('--toy-y', `${state.y.toFixed(2)}px`);
+    state.y = clamp(state.y, -figure.row * 220 + 10 - state.dy, bandHeight - height - figure.row * 220 - 12 - state.dy);
+    // Transform itself does not inherit into every path of the drawing.
+    // Updating inherited CSS custom properties here invalidated the SVG subtree.
+    node.style.transform = `translate3d(${(state.x + state.dx).toFixed(2)}px,${(state.y + state.dy).toFixed(2)}px,0)`;
   };
 
   const trackEffect = animation => {
@@ -129,6 +134,20 @@ export default function GeometryToy({ figure, field, reducedMotion }) {
     trackEffect(animation); animation.finished.catch(() => {}).finally(() => ghost.remove());
   };
 
+  // Cache real bounds on resize. Reading layout after each toy's style writes
+  // caused repeated synchronous layouts across the eight visible toys.
+  useEffect(() => {
+    const node = buttonRef.current, band = node.parentElement;
+    const measure = () => {
+      bounds.current = { width: node.offsetWidth, height: node.offsetHeight, bandWidth: band.clientWidth, bandHeight: band.clientHeight };
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    observer.observe(band);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const key = `${figure.side}:${figure.row}`;
     field.set(key,{figure,motion,drag:dragRef,place:applyPosition,breakApart,frozen:() => buttonRef.current?.matches(':hover,:focus-visible')});
@@ -140,10 +159,22 @@ export default function GeometryToy({ figure, field, reducedMotion }) {
 
   useEffect(() => {
     const node = buttonRef.current;
-    let frame = 0, last = 0, visible = false;
-    const stop = () => { cancelAnimationFrame(frame); frame = 0; last = 0; };
+    let frame = 0, last = 0, lastProjection = 0, lastFrame = 0, quietFrames = 0, projectionInterval = 64, reportedInterval = 0, visible = false;
+    const stop = () => { cancelAnimationFrame(frame); frame = 0; last = 0; lastProjection = 0; lastFrame = 0; quietFrames = 0; node.dataset.motionActive = 'false'; };
     const tick = now => {
-      if (node.matches(':hover,:focus-visible') || dragRef.current) { last = now; frame = requestAnimationFrame(tick); return; }
+      // Give reading/scrolling priority when the browser misses frame budgets.
+      // Only the decorative 3D projection slows; drift and input stay active.
+      const frameGap = lastFrame ? now - lastFrame : 0;
+      lastFrame = now;
+      if (frameGap > 48) {
+        quietFrames = 0;
+        projectionInterval = Math.min(240, Math.ceil(projectionInterval * 1.4));
+      } else if (frameGap > 0 && frameGap < 24) {
+        quietFrames += 1;
+        if (quietFrames >= 90) { projectionInterval = Math.max(64, projectionInterval - 16); quietFrames = 0; }
+      } else quietFrames = 0;
+      if (projectionInterval !== reportedInterval) { node.dataset.projectionInterval = String(projectionInterval); reportedInterval = projectionInterval; }
+      if (dragRef.current) { last = now; frame = requestAnimationFrame(tick); return; }
       if (!last) last = now;
       const delta = now - last;
       if (delta >= 32) {
@@ -153,22 +184,30 @@ export default function GeometryToy({ figure, field, reducedMotion }) {
         state.angle += dt * .14;
         state.x += state.vx * dt; state.y += state.vy * dt;
         state.vx *= Math.exp(-dt * 2.8); state.vy *= Math.exp(-dt * 2.8);
-        const available = Math.max(0,(node.parentElement.clientWidth-node.offsetWidth)/2-12);
+        const available = Math.max(0,(bounds.current.bandWidth-bounds.current.width)/2-12);
         state.dx = Math.sin(state.time*.31)*Math.min(available,42) + Math.sin(state.time*.53)*Math.min(available*.3,12);
         state.dy = Math.cos(state.time*.27)*64 + Math.sin(state.time*.43)*24;
         applyPosition();
         resolveCollisions();
-        node.style.setProperty('--toy-drift-x', `${state.dx.toFixed(2)}px`);
-        node.style.setProperty('--toy-drift-y', `${state.dy.toFixed(2)}px`);
-        if (mesh) [...pathRef.current.children].forEach((path,index) => path.setAttribute('d',drawMesh([mesh[index]],state.angle)));
-        else node.style.setProperty('--toy-tilt', `${Math.sin(state.time * .2) * 5}deg`);
+        // Rotation is slow: sub-pixel changes do not need a new filtered SVG
+        // at every position update. Keep drift at 30 Hz, project at most 15 Hz.
+        if (now - lastProjection >= projectionInterval) {
+          if (mesh) {
+            const paths = pathRef.current.children;
+            for (let index = 0; index < paths.length; index++) paths[index].setAttribute('d',drawMesh([mesh[index]],state.angle));
+          } else drawingRef.current.style.transform = `rotate(${Math.sin(state.time * .2) * 5}deg)`;
+          lastProjection = now;
+        }
         last = now;
       }
       frame = requestAnimationFrame(tick);
     };
     const sync = () => {
       stop();
-      if (visible && !document.hidden && !reducedMotion && !held && !hovered && !focused) frame = requestAnimationFrame(tick);
+      if (visible && !document.hidden && !reducedMotion && !held && !hovered && !focused) {
+        node.dataset.motionActive = 'true';
+        frame = requestAnimationFrame(tick);
+      }
     };
     const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); });
     observer.observe(node);
@@ -215,7 +254,7 @@ export default function GeometryToy({ figure, field, reducedMotion }) {
     aria-label={`${figure.name}: kéo để di chuyển; phím mũi tên để di chuyển, Home để đặt lại`} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerEnd}
     onLostPointerCapture={() => { dragRef.current = null; setHeld(false); }} onKeyDown={handleKeyDown} onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)} onFocus={event => setFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setFocused(false)}>
     <span className="qa-geometry-halo" aria-hidden="true" />
-    <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+    <svg ref={drawingRef} viewBox="0 0 180 180" fill="none" aria-hidden="true">
       {mesh ? <g ref={pathRef}>{mesh.map((line,index) => <path key={index} d={drawMesh([line], .55 + figure.row * .5)} />)}</g> : !['curve','triangle'].includes(figure.kind) ? <PlayfulDrawing kind={figure.kind} /> : figure.kind === 'curve' ? <g>
         <path d="M20 140H164M80 165V18M158 136l6 4-6 4M76 24l4-6 4 6M28 32Q80 236 136 32" />
         <path d="M38 143l95-73M108 106v34" strokeDasharray="3 5" /><circle cx="108" cy="106" r="3" />

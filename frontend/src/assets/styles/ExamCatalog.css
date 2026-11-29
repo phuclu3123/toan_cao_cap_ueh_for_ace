@@ -15,6 +15,11 @@
 .exam-catalog-summary { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 32px; }
 .exam-catalog-summary dd { color: var(--exam-ink); font-size: 1.5rem; font-weight: 700; letter-spacing: -.025em; }
 .exam-catalog-summary dt { color: var(--exam-muted); font-size: .73rem; margin-top: 3px; }
+.exam-duration-watermark { display: none; }
+:root[data-theme='dark'] .exam-duration-watermark { display: block; position: absolute; top: 5px; right: max(25px,calc((100vw - 1200px)/2)); z-index: 0; color: #b9deeb0e; font: 750 clamp(130px,21vw,320px)/1 var(--font-body); letter-spacing: -.08em; pointer-events: none; }
+:root[data-theme='dark'] .exam-catalog-hero .exam-source-showcase { margin-top: 32px; position: relative; }
+:root[data-theme='dark'] .exam-catalog-hero .exam-source-showcase::before { content: ''; position: absolute; top: -13px; left: calc(50% - 35px); width: 70px; height: 22px; background: #4a4d55; border: 2px solid #898b94; border-radius: 5px; box-shadow: 0 5px 8px #0003; }
+@media(max-width:760px) { :root[data-theme='dark'] .exam-duration-watermark { top: 18px; right: 18px; font-size: 140px; } }
 .exam-paper-stack { position: relative; max-width: 350px; width: 100%; margin: 8px auto; transform: rotate(4deg); }
 .exam-paper-stack::before { content: ''; position: absolute; inset: 0; border-radius: 4px; background: var(--ui-blue-soft); transform: rotate(-9deg); }
 .exam-paper-sheet { position: relative; background: var(--exam-paper); padding: 28px 30px; border: 1px solid var(--exam-line); border-radius: 4px; box-shadow: 0 8px 26px #2432460b; }
@@ -87,3 +92,36 @@
 @media (max-width: 700px) { .exam-catalog-hero { padding-block: 34px 50px; } .exam-catalog-hero > .container { grid-template-columns: 1fr; gap: 42px; } .exam-catalog-intro h1 { font-size: 2.7rem; } .exam-paper-stack { max-width: 300px; } .exam-section-heading { align-items: start; flex-direction: column; gap: 22px; } .exam-search { width: 100%; max-width: none; } .exam-catalog-grid, .exam-midterm-grid { grid-template-columns: 1fr; } .exam-teacher-note { padding: 16px; gap: 16px; } .exam-note-art { flex-basis: 76px; height: 100px; } }
 @media (prefers-reduced-motion: reduce) { .exam-ticket { transition: none; } }
 @media (max-width:700px) { .exam-source-showcase { width: min(100%,480px); margin: auto; padding: 22px; }.exam-source-pages { height: clamp(250px,80vw,360px); }.exam-source-showcase figcaption { font-size: .67rem; }.exam-showcase-label { font-size: .5rem; }.exam-practice-section { padding-top: 42px; }.exam-pdf-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 17px; }.exam-pdf-dialog > header { padding: 18px; gap: 16px; }.exam-pdf-dialog h2 { font-size: .9rem; }.exam-pdf-dialog-body { padding-inline: 8px; }.exam-pdf-dialog > footer { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }.exam-pdf-dialog .pdf-stage { height: calc(100dvh - 340px); min-height: 220px; }.exam-pdf-dialog > footer span { font-size: .66rem; } }
+
+.exam-launch-cohorts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 25px; }
+.exam-launch-cohorts > span { width: 100%; color: var(--ui-muted); font-size: .8rem; margin-bottom: 5px; }
+.exam-launch-cohorts a { display: inline-flex; align-items: center; justify-content: center; min-width: 45px; min-height: 40px; border-radius: 5px; color: var(--ui-ink); border: 1px solid var(--ui-line); font-size: .8rem; }
+.exam-launch-cohorts a:hover { background: var(--ui-pastel-sun); color: #29242c; }
+:root[data-theme='dark'] .exam-catalog-hero { position: relative; isolation: isolate; overflow: clip; }
+:root[data-theme='dark'] .exam-catalog-hero > .container { position: relative; z-index: 1; }
+
+/* Paper defines its own ink; inherited dark-page tokens cannot color it. */
+.exam-catalog-page .exam-teacher-note.paper-surface {
+  --exam-ink: #20222a; --exam-muted: #4c4d56; --exam-accent: #303442;
+  --exam-line: #20222a30;
+}
+.exam-catalog-page .exam-teacher-note.paper-surface :is(h3,.exam-note-link) { color: #20222a; }
+:root[data-theme='dark'] .exam-catalog-page .exam-midterm-section { background: transparent; padding-block: 72px 96px; }
+:root[data-theme='dark'] .exam-catalog-page .exam-midterm-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+:root[data-theme='dark'] .exam-catalog-page .exam-teacher-note { flex-direction: row; gap: 24px; padding: 24px; border-radius: 8px 22px 22px 22px; box-shadow: 0 12px 30px #0003; }
+:root[data-theme='dark'] .exam-catalog-page .exam-note-art { flex: 0 0 148px; width: 148px; height: 200px; align-self: center; border-radius: 5px; rotate: -2deg; }
+:root[data-theme='dark'] .exam-catalog-page .exam-note-copy { padding: 0; min-width: 0; }
+:root[data-theme='dark'] .exam-catalog-page .exam-note-copy > span:first-child { font-size: .72rem; letter-spacing: .035em; color: #4c4d56; }
+:root[data-theme='dark'] .exam-catalog-page .exam-note-copy h3 { font-size: 1.18rem; line-height: 1.5; font-weight: 650; margin: 10px 0 12px; }
+:root[data-theme='dark'] .exam-catalog-page .exam-note-copy p { font-size: .88rem; line-height: 1.8; color: #484a50; }
+:root[data-theme='dark'] .exam-catalog-page .exam-note-link { font-size: .8rem; min-height: 44px; }
+:root[data-theme='dark'] .exam-catalog-page .exam-teacher-note:focus-visible { outline: 3px solid #b9deeb; outline-offset: 5px; }
+@media(max-width:1050px) {
+  :root[data-theme='dark'] .exam-catalog-page .exam-midterm-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:560px) {
+  :root[data-theme='dark'] .exam-catalog-page .exam-teacher-note { padding: 18px; gap: 17px; }
+  :root[data-theme='dark'] .exam-catalog-page .exam-note-art { flex-basis: 90px; width: 90px; height: 145px; }
+  :root[data-theme='dark'] .exam-catalog-page .exam-note-copy h3 { font-size: 1.05rem; }
+  :root[data-theme='dark'] .exam-catalog-page .exam-note-copy p { font-size: .8rem; }
+}

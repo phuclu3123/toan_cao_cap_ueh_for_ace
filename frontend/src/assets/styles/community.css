@@ -28,7 +28,7 @@
   --se-primary-hover: var(--ui-accent-hover);
   --se-primary-bg: var(--ui-accent-soft);
   --se-primary-border: var(--ui-line);
-  
+
   /* Status Colors */
   --se-solved-bg: var(--ui-accent);
   --se-solved-text: var(--ui-on-accent);
@@ -399,7 +399,7 @@
 .qa-math-site-wrapper {
   min-height: 100vh;
   background-color: var(--se-canvas-bg);
-  background-image: 
+  background-image:
     linear-gradient(var(--se-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--se-grid-line) 1px, transparent 1px);
   background-size: 28px 28px;
@@ -1600,7 +1600,7 @@
   border-radius: var(--se-radius-md);
   border: 1px solid transparent;
   background: var(--ui-accent);
-  color: #ffffff;
+  color: var(--ui-on-accent, #ffffff);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;

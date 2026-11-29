@@ -18,11 +18,13 @@ export function createCommerceMaintenanceRunner({
   now = Date.now, logger = console
 } = {}) {
   let busy = false;
+  let providerRetryAt = 0;
+  let rateLimitFailures = 0;
   return async () => {
     if (busy || !connected()) return;
     busy = true;
     try {
-      const pending = await payments.find({
+      const pending = now() < providerRetryAt ? [] : await payments.find({
         status: { $in: PENDING },
         $or: [{ maintenanceRetryAt: null }, { maintenanceRetryAt: { $lte: new Date(now()) } }]
       }).sort({ providerStatusCheckedAt: 1, createdAt: 1 }).limit(10).select('orderCode expiresAt maintenanceFailures').lean();
@@ -30,13 +32,24 @@ export function createCommerceMaintenanceRunner({
         try {
           if (row.expiresAt && +new Date(row.expiresAt) <= now()) await cancel(row.orderCode);
           else await reconcile(row.orderCode);
-          if (row.maintenanceFailures) await payments.updateOne({ _id: row._id }, { $unset: { maintenanceFailures: '', maintenanceRetryAt: '' } });
+          rateLimitFailures = 0;
+          if (row.maintenanceFailures) await payments.updateOne({ _id: row._id, status: { $in: PENDING } }, { $unset: { maintenanceFailures: '', maintenanceRetryAt: '' } });
         } catch (error) {
           const failures = Math.min(100, (Number(row.maintenanceFailures) || 0) + 1);
           const retryAt = new Date(now() + Math.max(maintenanceRetryDelay(failures), Math.min(Number(error.retryAfterMs) || 0, MAX_BACKOFF_MS)));
+          if (error.providerHttpStatus === 429) {
+            rateLimitFailures += 1;
+            providerRetryAt = Math.max(+retryAt, now() + maintenanceRetryDelay(rateLimitFailures));
+            retryAt.setTime(providerRetryAt);
+            // Persist the merchant-wide pause, so a restart or another worker
+            // cannot simply pick a different waiting order on the next minute.
+          }
           // A failed provider check is never proof of payment or cancellation.
           // Preserve a PAID webhook that wins this race.
           await payments.updateOne({ _id: row._id, status: { $in: PENDING } }, { $set: { maintenanceRetryAt: retryAt }, $inc: { maintenanceFailures: 1 } });
+          if (error.providerHttpStatus === 429) {
+            await payments.updateMany({ status: { $in: PENDING } }, { $max: { maintenanceRetryAt: retryAt } });
+          }
           logger.warn('[Course order maintenance]', {
             code: typeof error.code === 'string' ? error.code : 'MAINTENANCE_FAILED',
             providerCode: error.providerCode || null,

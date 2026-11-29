@@ -1,8 +1,8 @@
 /**
  * TOÁN CAO CẤP & TOÁN ỨNG DỤNG UEH - HỆ THỐNG BÀI HỌC & FLASHCARD CHUẨN MỰC
- * Biên soạn độc quyền cho sinh viên UEH cứu rớt môn và bứt phá điểm A/A+.
- * Dữ liệu bám sát tài liệu 10 buổi học chính thức và ngân hàng đề thi K46 - K51.
- * (Đã lược bỏ hoàn toàn Phương trình vi phân cấp 2 theo đúng quy chuẩn UEH hiện hành).
+ * Dữ liệu nền được biên tập qua studyCurriculum và các lớp rà soát lý thuyết.
+ * Dùng studyCurriculum cho học liệu hiện tại; không suy cơ cấu điểm thi hoặc
+ * phạm vi chương trình chính thức từ các ghi chú cũ trong dữ liệu nền này.
  */
 
 export const flashcardTopics = [

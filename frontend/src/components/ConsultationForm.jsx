@@ -1,4 +1,4 @@
-import { useState, useContext, useRef } from 'react';
+import { useState, useContext, useRef, useId } from 'react';
 import TurnstileWidget from './TurnstileWidget';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { API_BASE_URL } from '../config';
@@ -8,6 +8,9 @@ import '../assets/styles/ConsultationForm.css';
 
 export default function ConsultationForm({ theme = 'dark', onClose, variant = 'standard' }) {
   const turnstileRef = useRef(null);
+  const formId = useId();
+  const submittingRef = useRef(false);
+  const submissionKeyRef = useRef(crypto.randomUUID());
   const { language } = useContext(LanguageContext);
   const t = translations[language];
 
@@ -22,16 +25,19 @@ export default function ConsultationForm({ theme = 'dark', onClose, variant = 's
   const [errorMsg, setErrorMsg] = useState('');
 
   const updateField = (field, value) => {
+    submissionKeyRef.current = crypto.randomUUID();
     setForm((current) => ({ ...current, [field]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (!form.name.trim() || !form.phone.trim() || !form.email.trim()) {
       setErrorMsg(t.consultForm.validationError);
       return;
     }
 
+    submittingRef.current = true;
     setIsSubmitting(true);
     setErrorMsg('');
 
@@ -48,8 +54,10 @@ export default function ConsultationForm({ theme = 'dark', onClose, variant = 's
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           'cf-turnstile-response': turnstileToken,
+          submissionKey: submissionKeyRef.current,
           name: form.name.trim(),
           email: form.email.trim(),
+          phone: form.phone.trim(),
           subject: language === 'vi' ? 'Đăng ký tư vấn khóa học α∫M4A' : 'α∫M4A Course Consultation Registration',
           message: language === 'vi'
             ? `Thông tin đăng ký tư vấn:\n- Khóa học quan tâm: ${courseNames[form.course] || form.course}\n- Số điện thoại: ${form.phone.trim()}\n- Email: ${form.email.trim()}`
@@ -67,6 +75,7 @@ export default function ConsultationForm({ theme = 'dark', onClose, variant = 's
       console.error('Error submitting consultation form:', err);
       setErrorMsg(err.message || t.consultForm.serverError);
     } finally {
+      submittingRef.current = false;
       turnstileRef.current?.reset();
       setIsSubmitting(false);
     }
@@ -100,13 +109,13 @@ export default function ConsultationForm({ theme = 'dark', onClose, variant = 's
       ) : variant === 'guided' ? (
         <form onSubmit={handleSubmit} className="consult-guided-form">
           <div className="consult-guided-fields">
-            <label htmlFor="consult-name">Họ và tên<input id="consult-name" autoComplete="name" type="text" placeholder="Tên của bạn" value={form.name} onChange={event=>updateField('name',event.target.value)} required /></label>
-            <label htmlFor="consult-phone">Số điện thoại<input id="consult-phone" autoComplete="tel" type="tel" placeholder="Số điện thoại liên hệ" value={form.phone} onChange={event=>updateField('phone',event.target.value)} required /></label>
-            <label htmlFor="consult-email">Email<input id="consult-email" autoComplete="email" type="email" placeholder="ban@example.com" value={form.email} onChange={event=>updateField('email',event.target.value)} required /></label>
-            <label htmlFor="consult-course">Bạn muốn tìm hiểu<select id="consult-course" value={form.course} onChange={event=>updateField('course',event.target.value)}><option value="foundation">Nền tảng Toán cao cấp</option><option value="calculus">Giải tích & các dạng bài</option><option value="economic">Toán ứng dụng trong kinh tế</option></select></label>
+            <label htmlFor={`${formId}-name`}>Họ và tên<input id={`${formId}-name`} autoComplete="name" type="text" placeholder="Tên của bạn" value={form.name} onChange={event=>updateField('name',event.target.value)} required /></label>
+            <label htmlFor={`${formId}-phone`}>Số điện thoại<input id={`${formId}-phone`} autoComplete="tel" type="tel" placeholder="Số điện thoại liên hệ" value={form.phone} onChange={event=>updateField('phone',event.target.value)} required /></label>
+            <label htmlFor={`${formId}-email`}>Email<input id={`${formId}-email`} autoComplete="email" type="email" placeholder="ban@example.com" value={form.email} onChange={event=>updateField('email',event.target.value)} required /></label>
+            <label htmlFor={`${formId}-course`}>Bạn muốn tìm hiểu<select id={`${formId}-course`} value={form.course} onChange={event=>updateField('course',event.target.value)}><option value="foundation">Nền tảng Toán cao cấp</option><option value="calculus">Giải tích & các dạng bài</option><option value="economic">Toán ứng dụng trong kinh tế</option></select></label>
           </div>
           {errorMsg && <div className="consult-error-msg" role="alert">{errorMsg}</div>}
-          <TurnstileWidget ref={turnstileRef} action="contact" />
+          <TurnstileWidget ref={turnstileRef} action="contact" appearance="light" />
           <div className="consult-form-actions"><button type="submit" className="btn-consult-submit" disabled={isSubmitting}><span>{isSubmitting ? t.consultForm.submitting : 'Đăng ký tư vấn miễn phí'}</span><ArrowRight size={17}/></button></div>
           <p className="consult-guided-note">Thông tin được dùng để liên hệ về nhu cầu học của bạn.</p>
         </form>

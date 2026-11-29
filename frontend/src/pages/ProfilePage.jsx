@@ -24,6 +24,7 @@ import { getInitials } from '../utils/userInitials';
 import { needsGoogleEmail } from '../utils/accountIdentity';
 import { useAuth } from '../contexts/AuthContext';
 import '../assets/styles/ProfilePage.css';
+import '../assets/styles/MemberNotebook.css';
 
 const DEFAULT_SCHOOL = 'Đại học Kinh tế TP.HCM (UEH)';
 
@@ -335,7 +336,7 @@ export default function ProfilePage() {
               type="button"
               className="profile-avatar-edit-btn"
               onClick={() => setShowAvatarCropModal(true)}
-              title="Căn chỉnh & đổi ảnh đại diện (Chuẩn Apple / Facebook)"
+              title="Đổi và căn chỉnh ảnh đại diện"
             >
               <Camera size={14} />
             </button>
@@ -360,7 +361,7 @@ export default function ProfilePage() {
                       <img src={course.image} alt="" />
                       <span>
                         <CheckCircle2 aria-hidden="true" />
-                        {enrollment.source === 'FREE' ? 'Đã kích hoạt' : 'Đã thanh toán'}
+                        {enrollment.source === 'PAYOS' ? 'Đã thanh toán' : 'Đã kích hoạt'}
                       </span>
                     </div>
                     <div className="profile-course-body">
@@ -393,7 +394,7 @@ export default function ProfilePage() {
                 <div className="profile-state-icon"><GraduationCap aria-hidden="true" /></div>
                 <p className="profile-eyebrow">Lộ trình của bạn</p>
                 <h2>Chưa có khóa học được kích hoạt</h2>
-                <p>Sau khi PayOS xác nhận thanh toán, khóa học sẽ tự xuất hiện tại đây.</p>
+                <p>Khóa học sẽ xuất hiện tại đây sau khi bạn kích hoạt miễn phí, thanh toán hoặc được cấp quyền học.</p>
                 <Link to="/courses" className="profile-primary-link">Khám phá khóa học</Link>
               </section>
             )}

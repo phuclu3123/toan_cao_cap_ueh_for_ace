@@ -13,7 +13,7 @@ function Formula({
 }
 export function ImplicitElasticityScene() {
   return <Scene id="implicit-elasticity" title="Chọn nhánh hợp lệ rồi tính co giãn"
-    description="Quan hệ tiết kiệm ẩn: chọn nghiệm theo điều kiện $S\\le0{,}3I$, sau đó so sánh độ nhạy tuyệt đối và tương đối."
+    description={"Quan hệ tiết kiệm ẩn: chọn nghiệm theo điều kiện $S\\le0{,}3I$, sau đó so sánh độ nhạy tuyệt đối và tương đối."}
     steps={6} interval={3000}>{step => {
       const px = i => 40 + (i - 8) * 24,
         py = s => 260 - s * 12;
@@ -26,7 +26,7 @@ export function ImplicitElasticityScene() {
         R`Hoàn thành bình phương: $\left(S-\frac I2\right)^2=I$, nên $S=\frac I2\pm\sqrt I$ với $I>0$.`,
         R`Tại $I=16$, hai nghiệm là $S=\frac{16}{2}\pm\sqrt{16}=8\pm4$, tức $S=4$ hoặc $S=12$.`,
         R`Điều kiện $S\le0{,}3I=4{,}8$ chọn điểm $(16,4)$; nhánh qua $(16,12)$ không thuộc miền mô hình.`,
-        R`Với $F(I,S)=S^2+\frac{I^2}{4}-SI-I$, tại $(16,4)$ có $F_I=3$ và $F_S=-8$. Do đó $S'=-\frac{F_I}{F_S}=\frac38$.`,
+        R`Với $g(I,S)=S^2+\frac{I^2}{4}-SI-I$, tại $(16,4)$ có $g_I=3$ và $g_S=-8$. Do đó $S'=-\frac{g_I}{g_S}=\frac38$.`,
         R`Chuẩn hóa thay đổi: $\varepsilon_{S,I}=\frac I S S'=\frac{16}{4}\cdot\frac38=\frac32$. Đây là hệ số co giãn, còn $S'=\frac38$ là đạo hàm.`,
         R`Nếu $I$ tăng $1\%$, thì $\Delta I\approx0{,}16$ và $\Delta S\approx\frac38(0{,}16)=0{,}06$. Tỉ lệ $\frac{0{,}06}{4}=1{,}5\%$ khớp với dự báo co giãn.`
       ];
@@ -50,19 +50,19 @@ export function PartialElasticityScene() {
       <div className="elasticity-track"><span>Qua y</span>{step >= 2 && <div className="elasticity-bar negative"><b><MathText inline>{"$\\frac13\\times(-3\\%)=-1\\%$"}</MathText></b></div>}</div>
       <div className="elasticity-track"><span>Tổng</span>{step >= 3 && <div className="elasticity-bar combined"><b>+3%</b></div>}</div>
     </div>
-    <Formula>{step < 1 ? R`$\varepsilon_{R,x}=\frac{2}{3}$, $\varepsilon_{R,y}=\frac{1}{3}$. Chưa cộng hai phần trăm khi chưa tính trọng số.` : step < 3 ? R`$\frac{\Delta R}{R}\approx\frac{2}{3}(0{,}06)+\frac{1}{3}(-0{,}03)$. Hai đóng góp có dấu trái nhau.` : step === 3 ? R`$\frac{\Delta R}{R}\approx0{,}04-0{,}01=0{,}03$.` : step === 4 ? R`$\Delta R\approx720(0{,}03)=21{,}6$, $R_{\mathrm{mới}}\approx741{,}6$.` : R`Chính xác: $R_{\mathrm{mới}}=720(1{,}06)^{2/3}(0{,}97)^{1/3}\approx740{,}96$. Chênh lệch với 741,6 là sai số xấp xỉ, không phải sai số làm tròn.`}</Formula>
+    <Formula>{step < 1 ? R`$\varepsilon_{R,x}=\frac{2}{3}$, $\varepsilon_{R,y}=\frac{1}{3}$. Chưa cộng hai phần trăm khi chưa tính trọng số.` : step < 3 ? R`$\frac{\Delta R}{R}\approx\frac{2}{3}(0{,}06)+\frac{1}{3}(-0{,}03)$. Hai đóng góp có dấu trái nhau.` : step === 3 ? R`$\frac{\Delta R}{R}\approx0{,}04-0{,}01=0{,}03$.` : step === 4 ? R`$\Delta R\approx720(0{,}03)=21{,}6$. Giá trị mới $R_1\approx741{,}6$.` : R`Giá trị mới chính xác: $R_1=720(1{,}06)^{2/3}(0{,}97)^{1/3}\approx740{,}96$. Chênh lệch với 741,6 là sai số xấp xỉ, không phải sai số làm tròn.`}</Formula>
   </>}</Scene>;
 }
 export function DegenerateExtremaScene() {
   const [kind, setKind] = useState('min');
   const labels = {
     min: "$x^{4} + y^{4}$",
-    max: "\u2212$x^{4} - y^{4}$",
+    max: "$-x^{4}-y^{4}$",
     saddle: "$x^{4} - y^{4}$"
   };
   const a = kind === 'max' ? -1 : 1,
     b = kind === 'min' ? 1 : -1;
-  return <Scene id="degenerate-extrema" title="$D=0$: quay l\u1EA1i d\u1EA5u c\u1EE7a ch\xEDnh h\xE0m" description="Cùng Hessian 0 tại gốc, kết luận vẫn có thể khác nhau. Hai mặt cắt cho thấy một phép bác bỏ cực trị, còn chứng minh cực trị cần bất đẳng thức trên toàn lân cận." steps={7}>{step => {
+  return <Scene id="degenerate-extrema" title={"$D=0$: quay lại dấu của chính hàm"} description="Cùng Hessian 0 tại gốc, kết luận vẫn có thể khác nhau. Hai mặt cắt cho thấy một phép bác bỏ cực trị, còn chứng minh cực trị cần bất đẳng thức trên toàn lân cận." steps={7}>{step => {
       const t = (step - 3) / 3,
         px = x => 245 + x * 150,
         py = z => 150 - z * 100;
@@ -72,16 +72,16 @@ export function DegenerateExtremaScene() {
         const x = -1 + j / 40;
         return `${j ? 'L' : 'M'}${px(x)},${py(sign * x ** 4)}`;
       }).join(' ');
-      return <><div className="course-case-tabs">{Object.entries(labels).map(([id, label]) => <button key={id} aria-pressed={id === kind} onClick={() => setKind(id)}>{label}</button>)}</div>
+      return <><div className="course-case-tabs">{Object.entries(labels).map(([id, label]) => <button key={id} aria-pressed={id === kind} onClick={() => setKind(id)}><MathText inline>{label}</MathText></button>)}</div>
       <svg viewBox="0 0 490 300" className="analysis-plot" role="img" aria-label={`Hai mặt cắt f(t,0)=${a}$t^4$ và f(0,t)=${b}$t^4$, cùng Hessian bằng 0 tại gốc`}><path d="M45 150H450M245 25V275" className="analysis-axis" /><path d={path(a)} className="analysis-curve orange" /><path d={path(b)} className="analysis-curve blue dashed" /><circle cx={px(t)} cy={py(a * t ** 4)} r="7" className="analysis-dot orange" /><circle cx={px(t)} cy={py(b * t ** 4)} r="5" className="analysis-dot blue" /><text x="40" y="22">Đường cam: biến thứ nhất thay đổi · nét đứt xanh: biến thứ hai thay đổi</text><text x="453" y="168">t</text><text x="253" y="147">0</text></svg>
-      <div className="analysis-inputs"><div className="tone-orange"><span><MathText inline>{"$f(t,0) \\cdot  t$="}</MathText>{fmt(t)}</span><strong>{fmt(a * t ** 4)}</strong></div><div className="tone-blue"><span>f(0,t)</span><strong>{fmt(b * t ** 4)}</strong></div></div>
+      <div className="analysis-inputs"><div className="tone-orange"><span><MathText inline>{R`$f(t,0)$`}</MathText> · t={fmt(t)}</span><strong>{fmt(a * t ** 4)}</strong></div><div className="tone-blue"><span>f(0,t)</span><strong>{fmt(b * t ** 4)}</strong></div></div>
       <Formula>{kind === 'saddle' ? R`$f(t,0)=t^4>0$, $f(0,t)=-t^4<0$ khi $t\ne0$: có cả hai dấu sát gốc, nên yên ngựa.` : kind === 'min' ? R`Chứng minh trên mọi điểm: $x^4+y^4\ge0$, dấu bằng chỉ tại gốc. Vì vậy gốc là cực tiểu chặt, đồng thời là tối thiểu toàn cục.` : R`Chứng minh trên mọi điểm: $-x^4-y^4\le0$, dấu bằng chỉ tại gốc. Vì vậy gốc là cực đại chặt, đồng thời là tối đa toàn cục.`}</Formula>
     </>;
     }}</Scene>;
 }
 export function BudgetConstraintScene() {
   const [equality, setEquality] = useState(true);
-  return <Scene id="budget-constraint" title="Dùng hết ngân sách khác với không được vượt ngân sách" description="$\\pi =120x+240y-x^{2}-2xy-3y^{2}, x,y\\ge 0$. So s\xE1nh \u0111\u01B0\u1EDDng $x+2y=120$ v\u1EDBi mi\u1EC1n $x+2y\\le 120$." steps={5} interval={3000}>{step => {
+  return <Scene id="budget-constraint" title="Dùng hết ngân sách khác với không được vượt ngân sách" description={"$\\pi =120x+240y-x^{2}-2xy-3y^{2}, x,y\\ge 0$. So sánh đường $x+2y=120$ với miền $x+2y\\le 120$."} steps={5} interval={3000}>{step => {
       const px = x => 45 + x * 3.15,
         py = y => 255 - y * 3.15;
       const curve = r => Array.from({

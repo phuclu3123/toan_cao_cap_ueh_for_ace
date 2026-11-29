@@ -96,14 +96,16 @@
 .designed-courses .enroll-contact-box a { color: #191918; }
 .designed-courses .enroll-form { gap: 20px 16px; align-content: start; }
 .designed-courses .enroll-form label { display: grid; gap: 9px; font: 500 .75rem/1.7 var(--font-body); min-width: 0; }
-.designed-courses .enroll-form .form-input { background: #fffefde3; color: #191918; border: 1px solid #19191829; margin: 0; width: 100%; min-width: 0; font-size: .81rem; }
-.designed-courses .enroll-form .form-input::placeholder { color: #68665f; }
+.designed-courses .enroll-form .form-input { background: var(--field-paper,#fffefd) !important; color: #191918 !important; -webkit-text-fill-color:#191918; caret-color:#191918; border: 1px solid #19191829 !important; margin: 0; width: 100%; min-width: 0; font-size: .81rem; }
+.designed-courses .enroll-form .form-input:focus { background:var(--field-paper,#fffefd) !important; border-color:#615580 !important; box-shadow:0 0 0 3px #77649a26 !important; }
+.designed-courses .enroll-form .form-input::placeholder { color: #68665f !important; -webkit-text-fill-color:#68665f; opacity:1; }
 .designed-courses .enroll-form textarea.form-input { height: auto; min-height: 110px; resize: vertical; }
 .designed-courses .enroll-form .course-form-note { grid-column: 1/-1; }
 .designed-courses .course-consult-submit { background: #191918; color: #fff; border: 1px solid #191918; box-shadow: none; }
 .designed-courses .course-consult-submit:hover { background: #373733; }
 .designed-courses .enroll-benefits { border-top: 1px solid #19191826; padding-top: 26px; color: #191918; }
 .designed-courses .enroll-benefits svg { color: #191918; }
+.designed-courses .course-consultation.paper-surface { --text-primary: #191918; --text-secondary: #45464c; }
 :root[data-theme='dark'] .courses-page.designed-courses { --course-paper: var(--ui-paper); --course-bg: var(--ui-canvas); --course-ink: var(--ui-ink); --course-muted: var(--ui-muted); --course-border: var(--ui-line); }
 @media (max-width: 900px) { .designed-courses .courses-hero > .container { grid-template-columns: 1fr; gap: 40px; }.courses-lesson-preview { width: min(100%,600px); margin: auto; }.designed-courses .enroll-panel { grid-template-columns: 1fr; }.course-consultation > .container { width: calc(100% - 64px); } }
 @media (max-width: 600px) { .designed-courses .courses-hero { padding-block: 38px 72px; }.designed-courses .courses-grid-section { padding-bottom: 80px; }.designed-courses .course-consultation { width: calc(100% - 24px); margin-bottom: 80px; padding-block: 34px; }.course-consultation > .container { width: calc(100% - 40px); }.courses-lesson-preview { padding: 19px; border-radius: 22px; }.courses-lesson-preview figcaption { align-items: start; font-size: .72rem; gap: 10px; }.courses-lesson-preview figcaption small { font-size: .63rem; }.courses-preview-label { font-size: .51rem; }.designed-courses .courses-hero h1 { font-size: 2.7rem; }.designed-courses .section-title-split, .designed-courses .course-cards-container { grid-template-columns: 1fr; gap: 22px; }.designed-courses .elearning-card-body { padding: 22px; }.designed-courses .enroll-form .form-input { font-size: 16px; }.designed-courses .enroll-benefits { grid-template-columns: 1fr; gap: 12px; } }

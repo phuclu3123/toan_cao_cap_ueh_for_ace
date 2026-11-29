@@ -56,8 +56,8 @@ test('Two distinct solutions differ by a homogeneous solution, matching the sour
  assert.deepEqual(multiplyMatrices(a,affineCombination),b);
  const section=studyTopics[2].lesson.sections.find(s=>s.id==='exam-logic');
  assert.match(section.workedExample.question,/hai nghiệm phân biệt/);
- assert.match(section.content,/A\(X_1-X_2\)=0/);
- assert.ok(section.references.some(ref=>ref.includes('trang 24')));
+ assert.match(section.definition + '\n' + section.content,/A\(X_1-X_2\)=0/);
+ assert.ok(section.references.some(ref=>ref.includes('Chương 2')));
 });
 test('Adjugate formulas (7) and (8) hold for invertible and singular matrices',()=>{
  for(const a of [[[1,0,6],[2,1,5],[3,4,1]],[[1,2,3],[2,4,6],[0,1,2]],[[0,0,0],[0,0,0],[0,0,0]],[[2,0,0,0],[0,3,0,0],[0,0,-1,0],[0,0,0,4]]]){

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 3600" fill="none">
+ <defs>
+  <radialGradient id="ink"><stop stop-color="#f1c7b0" stop-opacity=".25"/><stop offset="1" stop-color="#f1c7b0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lilac"><stop stop-color="#bec9ed" stop-opacity=".2"/><stop offset="1" stop-color="#bec9ed" stop-opacity="0"/></radialGradient>
+  <linearGradient id="copper"><stop stop-color="#fde0ca"/><stop offset=".4" stop-color="#c7937c"/><stop offset=".6" stop-color="#f5d0b8"/><stop offset="1" stop-color="#7b665f"/></linearGradient>
+  <pattern id="screen" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#f1c7b0" fill-opacity=".22"/></pattern>
+ </defs>
+ <!-- An editor's press: layered stock, halftone ink and a copper pen. -->
+ <ellipse cx="0" cy="310" rx="220" ry="290" fill="url(#ink)"/>
+ <g transform="translate(-110 100) rotate(-9 100 160)">
+  <path d="M20-12h195v310H20Z" fill="#f1c7b0" fill-opacity=".04" stroke="#f1c7b0" stroke-opacity=".22"/>
+  <path d="M9 0h195v310H9Z" fill="#f1c7b0" fill-opacity=".04" stroke="#f1c7b0" stroke-opacity=".24"/>
+  <path d="M0 15h195v310H0Z" fill="#f1c7b0" fill-opacity=".06" stroke="#f1c7b0" stroke-opacity=".25"/>
+  <path d="M19 38h150v128H19Z" fill="url(#screen)"/>
+  <path d="M18 200h148m-148 13h148m-148 13h110m-110 35h148m-148 13h128" stroke="#f1c7b0" stroke-opacity=".18"/>
+  <path d="M195 55v124" stroke="#f9d9c4" stroke-opacity=".5" stroke-width="2"/>
+ </g>
+ <ellipse cx="1600" cy="490" rx="210" ry="280" fill="url(#ink)"/>
+ <g transform="translate(1540 310) rotate(19)">
+  <path d="M-32-80h64v74h-64Z" fill="#332b2c" stroke="url(#copper)" stroke-width="2"/>
+  <path d="m-32-6-28 100 60 108 60-108-28-100Z" fill="#2c2629" stroke="url(#copper)" stroke-width="2"/>
+  <path d="M0 202V83m-44 15L0 202 44 98M-28 1h56" stroke="url(#copper)" stroke-width="2"/>
+  <circle cy="71" r="11" fill="#101114" stroke="url(#copper)" stroke-width="2"/>
+  <path d="M-19-57h38m-38 12h38" stroke="#f1c7b0" stroke-opacity=".35"/>
+ </g>
+ <ellipse cx="0" cy="1430" rx="220" ry="350" fill="url(#lilac)"/>
+ <g transform="translate(-155 1190) rotate(8 120 180)">
+  <path d="M0 0h280v340H0Z" fill="#bec9ed" fill-opacity=".07" stroke="#bec9ed" stroke-opacity=".25"/>
+  <path d="M15 15h250v310H15Z" fill="url(#screen)"/>
+  <path d="M0 94h280v28H0Z" fill="#bec9ed" fill-opacity=".08"/>
+  <path d="M260 45v130" stroke="#d5d0f5" stroke-width="2" stroke-opacity=".55"/>
+ </g>
+ <ellipse cx="1600" cy="2250" rx="210" ry="300" fill="url(#ink)"/>
+ <g transform="translate(1490 1980) rotate(7 100 160)">
+  <path d="M0 0h145l40 40v350H0Z" fill="#f1c7b0" fill-opacity=".055" stroke="#f1c7b0" stroke-opacity=".25"/>
+  <path d="M145 0v40h40" fill="#f1c7b0" fill-opacity=".14" stroke="#f1c7b0" stroke-opacity=".4"/>
+  <path d="M15 68h155v140H15Z" fill="url(#screen)"/>
+  <path d="M15 244h145m-145 14h145m-145 14h145m-145 14h109M15 328h145" stroke="#f1c7b0" stroke-opacity=".2"/>
+  <path d="M0 128v135" stroke="#f8d9c8" stroke-width="2" stroke-opacity=".55"/>
+ </g>
+ <ellipse cx="0" cy="3200" rx="220" ry="290" fill="url(#ink)"/>
+ <g transform="translate(-130 2950) rotate(-6 120 180)">
+  <path d="M0 0h260v310H0Z" fill="#bec9ed" fill-opacity=".06" stroke="#bec9ed" stroke-opacity=".2"/>
+  <path d="M5 12h238v284H5Z" fill="#f1c7b0" fill-opacity=".055" stroke="#f1c7b0" stroke-opacity=".2"/>
+  <path d="M27 40h185M27 55h154m-154 40h185m-185 15h185m-185 15h185m-185 15h140m-140 40h185m-185 15h185m-185 15h153m-153 40h185" stroke="#f1c7b0" stroke-opacity=".18"/>
+  <path d="M243 55v112" stroke="#f8dcc8" stroke-opacity=".5" stroke-width="2"/>
+ </g>
+</svg>

@@ -1,0 +1,150 @@
+{
+  "source": "Google Fonts",
+  "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+  "faces": [
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "400",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "400",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "400",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "file": "normal-400-latin.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "500",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "500",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "500",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "file": "normal-400-latin.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "600",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "600",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "600",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "file": "normal-400-latin.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "700",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "700",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "700",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "file": "normal-400-latin.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "800",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "800",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "800",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "file": "normal-400-latin.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "900",
+      "subset": "vietnamese",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "file": "normal-400-vietnamese.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "900",
+      "subset": "latin-ext",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "file": "normal-400-latin-ext.woff2"
+    },
+    {
+      "family": "Inter",
+      "style": "normal",
+      "weight": "900",
+      "subset": "latin",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "file": "normal-400-latin.woff2"
+    }
+  ]
+}

@@ -506,6 +506,7 @@ export default function AuthModal({
         </button>
 
         <div className="auth-brand-line"><img src="/images/brand/aim4a-mark.png" alt="α∫M4A" /><span>α∫M4A - Math for all • Aim for A</span></div>
+        <div className="auth-modal-content">
         <header className="auth-modal-header paper-surface" data-paper="mint">
           <span className="auth-modal-mark" aria-hidden="true">
             {authMode === 'forgot' ? <KeyRound size={21} /> : <CircleUserRound size={22} />}
@@ -883,6 +884,7 @@ export default function AuthModal({
             </button>
           </form>
         )}
+        </div>
       </section>
     </div>,
     document.body

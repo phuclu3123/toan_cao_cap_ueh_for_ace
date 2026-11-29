@@ -49,7 +49,6 @@ export default function MathMarginArtwork() {
   }), [rowCount]);
   return <aside ref={artRef} className="qa-margin-art" aria-label="Vũ trụ sáng tạo tương tác">
     {['left', 'right'].map(side => <div key={side} className={`qa-geometry-band is-${side}`}>
-      <svg className="qa-geometry-orbits" viewBox="0 0 200 1500" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M120 0C-80 170 260 240 100 420S-60 650 120 800S240 1030 60 1200S150 1430 100 1500" /><path d="M40 0C250 240-60 300 90 540S260 790 100 1000S-50 1260 160 1500" strokeDasharray="2 14" /></svg>
       {figures.filter(figure => figure.side === side).map(figure => <GeometryToy key={figure.row} figure={figure} field={field} reducedMotion={reducedMotion} />)}
     </div>)}
   </aside>;

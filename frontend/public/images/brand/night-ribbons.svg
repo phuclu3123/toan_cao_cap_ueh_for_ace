@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" fill="none">
+ <defs>
+  <linearGradient id="light" x1="100" y1="130" x2="1470" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#f1c7b0"/><stop offset=".25" stop-color="#f8e6a4"/><stop offset=".5" stop-color="#acd6af"/><stop offset=".73" stop-color="#b9deeb"/><stop offset="1" stop-color="#bec9ed"/></linearGradient>
+  <filter id="halo" x="-10%" y="-80%" width="120%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter>
+  <path id="wave" d="M-100 410C180 80 350 115 640 325S1170 530 1700 185"/>
+ </defs>
+ <g stroke="url(#light)" stroke-linecap="round">
+  <g filter="url(#halo)" opacity=".55" stroke-width="22"><use href="#wave"/><use href="#wave" transform="translate(0 32)"/><use href="#wave" transform="translate(0 64)"/></g>
+  <g opacity=".85" stroke-width="2"><use href="#wave"/><use href="#wave" transform="translate(0 32)"/><use href="#wave" transform="translate(0 64)"/></g>
+ </g>
+</svg>

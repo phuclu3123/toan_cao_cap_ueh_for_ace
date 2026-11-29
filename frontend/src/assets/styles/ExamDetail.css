@@ -349,7 +349,7 @@
 .answer-option.selected {
   border-color: var(--accent-teal);
   background: rgba(6, 182, 212, 0.08);
-  box-shadow: 
+  box-shadow:
     0 4px 20px rgba(6, 182, 212, 0.08),
     inset 0 0 10px rgba(6, 182, 212, 0.04);
 }
@@ -892,7 +892,7 @@
   padding: 36px;
   border-radius: 20px;
   text-align: center;
-  box-shadow: 
+  box-shadow:
     0 24px 48px -12px rgba(0, 0, 0, 0.8),
     0 0 40px -15px rgba(45, 212, 191, 0.15);
   animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1010,16 +1010,16 @@
   .exam-practice-shell {
     padding: 24px 16px 60px;
   }
-  
+
   .exam-practice-layout {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  
+
   .exam-control-panel {
     order: -1; /* Question Grid goes to the top on tablets/mobiles */
   }
-  
+
   .exam-question-panel {
     padding: 30px;
   }
@@ -1030,68 +1030,68 @@
     height: 70px;
     padding: 0 16px;
   }
-  
+
   .exam-practice-page {
     padding-top: 70px;
   }
-  
+
   .exam-header-title-container {
     max-width: 40%;
   }
-  
+
   .exam-header-title {
     font-size: 0.95rem;
   }
-  
+
   .exam-timer {
     padding: 6px 12px;
     font-size: 0.85rem;
   }
-  
+
   .exam-submit-inline {
     padding: 7px 14px;
     font-size: 0.8rem;
   }
-  
+
   .exam-question-panel {
     padding: 20px;
   }
-  
+
   .question-prompt {
     font-size: 1.05rem;
     margin-bottom: 24px;
   }
-  
+
   .answer-option {
     padding: 14px 16px;
     font-size: 0.95rem;
     gap: 12px;
     grid-template-columns: 36px 1fr auto;
   }
-  
+
   .option-key {
     width: 28px;
     height: 28px;
     font-size: 0.85rem;
   }
-  
+
   .exam-result-panel {
     flex-direction: column;
     padding: 24px;
     gap: 20px;
     text-align: center;
   }
-  
+
   .result-main-info {
     flex-direction: column;
     gap: 16px;
   }
-  
+
   .result-stats-grid {
     width: 100%;
     justify-content: center;
   }
-  
+
   .review-table-header,
   .review-table-row {
     grid-template-columns: 80px 1fr 80px;
@@ -1099,7 +1099,7 @@
     padding: 12px 10px;
     font-size: 0.85rem;
   }
-  
+
   /* Hide correct answers column on small phones to fit text */
   .review-table-header div:nth-child(3),
   .review-table-row div:nth-child(3) {
@@ -1240,3 +1240,40 @@ body.dark-mode .exam-video-modal-card {
 dialog.exam-modal-overlay { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 20px; border: 0; color: inherit; }
 dialog.exam-modal-overlay::backdrop { background: transparent; }
 button.review-table-row { width: 100%; border: 0; border-bottom: 1px solid var(--ui-line); border-radius: 0; background: transparent; font: inherit; text-align: left; color: inherit; }
+
+/* Keep all exam controls reachable in either theme on narrow phones. */
+@media (max-width: 700px) {
+  .exam-practice-page { padding-top: 124px; }
+  .exam-practice-topbar {
+    height: auto;
+    min-height: 100px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 10px 16px;
+  }
+  .exam-practice-page .exam-header-title-container {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-items: start;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .exam-header-kicker { display: none; }
+  .exam-header-title { max-width: 100%; font-size: .75rem; }
+  .exam-live-status { min-width: 0; justify-self: end; gap: 7px; }
+  .exam-back-btn { padding: 9px 12px; font-size: .75rem; }
+  .exam-timer { padding: 9px 10px; font-size: .79rem; gap: 6px; }
+  .exam-submit-inline { padding: 9px 10px; font-size: .74rem; }
+  .exam-meta-compact { flex-direction: column; align-items: start; padding: 22px; gap: 20px; }
+  .exam-meta-compact .meta-left { width: 100%; min-width: 0; }
+  .exam-meta-compact .meta-details { flex-wrap: wrap; line-height: 1.7; }
+  .exam-meta-compact .meta-details strong { overflow-wrap: anywhere; }
+  .exam-meta-compact .mini-stat-pill { min-width: 74px; }
+}
+.exam-modal { max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-height: 560px) {
+  .exam-modal { padding: 24px; }
+  .exam-modal .modal-icon { width: 40px; height: 40px; margin-bottom: 12px; }
+  .exam-modal .modal-desc { margin-bottom: 18px; }
+}

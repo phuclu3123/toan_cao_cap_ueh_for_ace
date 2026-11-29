@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './assets/styles/LocalTypography.css'
 import './assets/styles/tokens.css'
 import './assets/styles/theme.css'
 import './index.css'

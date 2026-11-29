@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400" fill="none">
+ <defs><radialGradient id="amber"><stop stop-color="#ffe7a4" stop-opacity=".5"/><stop offset=".25" stop-color="#ffd187" stop-opacity=".18"/><stop offset="1" stop-color="#ffd187" stop-opacity="0"/></radialGradient><radialGradient id="lilac"><stop stop-color="#d4c6ff" stop-opacity=".4"/><stop offset="1" stop-color="#baa6ff" stop-opacity="0"/></radialGradient></defs>
+ <g><circle cx="104" cy="248" r="24" fill="url(#amber)"/><circle cx="104" cy="248" r="2" fill="#ffe7a4"/><circle cx="1442" cy="496" r="20" fill="url(#lilac)"/><circle cx="1442" cy="496" r="1.5" fill="#d4c6ff"/>
+ <circle cx="232" cy="951" r="28" fill="url(#amber)"/><circle cx="232" cy="951" r="2" fill="#ffe7a4"/><circle cx="1480" cy="1100" r="24" fill="url(#amber)"/><circle cx="1480" cy="1100" r="1.6" fill="#ffe7a4"/>
+ <circle cx="944" cy="1320" r="19" fill="url(#lilac)"/><circle cx="944" cy="1320" r="1.5" fill="#d4c6ff"/>
+ <circle cx="1252" cy="165" r="1" fill="#ffe7a4" opacity=".5"/><circle cx="340" cy="722" r="1" fill="#d4c6ff" opacity=".45"/><circle cx="67" cy="1220" r="1.4" fill="#ffe7a4" opacity=".5"/>
+ <ellipse cx="101" cy="245" rx="3.5" ry="1.4" transform="rotate(35 101 245)" fill="#fff" opacity=".12"/><ellipse cx="107" cy="245" rx="3.5" ry="1.4" transform="rotate(-35 107 245)" fill="#fff" opacity=".12"/>
+ </g>
+</svg>

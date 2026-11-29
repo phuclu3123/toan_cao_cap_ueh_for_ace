@@ -1,0 +1,33 @@
+.hp-students { display: grid; grid-template-columns: minmax(240px,.85fr) minmax(0,1.8fr); align-items: center; gap: 60px; padding-block: 60px 100px; }
+.hp-students { scroll-margin-top: 110px; }
+.campus-home .hp-students h2 { font: 400 clamp(2rem,3.2vw,3.25rem)/1.3 'Lora',Georgia,serif; letter-spacing: -.045em; margin: 18px 0; }
+.hp-students-intro p { color: var(--ui-muted); font-size: 1rem; line-height: 1.9; max-width: 390px; }
+.hp-students-intro a { display: inline-flex; align-items: center; gap: 12px; margin-top: 25px; font-weight: 600; font-size: .9rem; }
+.hp-students-portraits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 16px; padding: 28px 4px; }
+.hp-student-print { --print-light: #bec9ed; position: relative; cursor: pointer; font: inherit; text-align: center; border: 1px solid #e6e1d4; background: #fffdf6; padding: 10px 10px 0; margin: 0; border-radius: 4px; rotate: -4deg; box-shadow: 0 12px 28px #30271b16; transition: transform 220ms ease; }
+.hp-student-print[data-tone='peach'] { --print-light: #f1c7b0; rotate: 3deg; translate: 0 28px; }
+.hp-student-print[data-tone='sky'] { --print-light: #b9deeb; rotate: -2deg; }
+.hp-student-print img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: center 32%; border-radius: 2px; }
+.hp-student-print .hp-student-name { display: flex; justify-content: center; align-items: center; gap: 10px; color: #27252a; font: 400 2rem/1.6 'Oooh Baby',cursive; }
+.hp-student-open { display: block; color: #625c61; font-size: .65rem; padding-bottom: 12px; }
+.hp-student-print:hover { transform: translateY(-8px); }
+.hp-student-print:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 8px; }
+:root[data-theme='dark'] .hp-student-print { border: 1px solid var(--print-light); box-shadow: 0 0 22px color-mix(in srgb,var(--print-light) 25%,transparent),0 0 70px color-mix(in srgb,var(--print-light) 14%,transparent),0 12px 28px #0004; }
+.hp-students-intro a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hp-students a:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 6px; }
+@media(max-width:900px) { .hp-students { grid-template-columns: 1fr; gap: 20px; padding-block: 35px 75px; } .hp-students-intro p { max-width: 570px; } .hp-students-portraits { max-width: 700px; width: 100%; margin-inline: auto; } }
+.hp-student-dialog { width: min(850px,calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; border-radius: 14px; background: #fffaf0; color: #28252b; box-shadow: 0 30px 100px #0008; overflow-y: auto; }
+.hp-student-dialog::backdrop { background: #0b0c14c9; }
+.hp-student-letter { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; }
+.hp-student-letter > img { display: block; width: 100%; height: 100%; min-height: 530px; object-fit: cover; object-position: center 30%; }
+.hp-student-dialog-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #ccc4bc; border-radius: 50%; color: #27252b; background: #fffaf0; cursor: pointer; z-index: 1; }
+.hp-student-letter-copy { padding: 55px 36px 32px; }
+.hp-student-letter-copy .hp-kicker { color: #6b6060; font-size: .64rem; }
+.hp-student-letter-copy h3 { font: 400 2.5rem/1.4 'Lora',Georgia,serif; color: #29242a; margin: 18px 0; }
+.hp-student-letter-copy p { color: #51474c; font-size: .95rem; line-height: 1.9; margin-bottom: 17px; }
+.hp-student-letter-signature { display: block; text-align: right; margin-right: 8px; color: #51447a; font: 400 3rem/1.4 'Oooh Baby',cursive; }
+.hp-student-letter-copy a { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; color: #383042; font-weight: 600; font-size: .85rem; }
+.hp-student-dialog :is(a,button):focus-visible { outline: 3px solid #63528e; outline-offset: 4px; }
+@media(max-width:560px) { .hp-student-letter { grid-template-columns: 1fr; } .hp-student-letter > img { height: 250px; min-height: 0; object-position: center 25%; } .hp-student-letter-copy { padding: 28px; } }
+@media(max-width:480px) { .hp-students-portraits { gap: 10px; padding-inline: 3px; } .hp-student-print { padding: 6px 6px 0; } .hp-student-print .hp-student-name { font-size: 1.65rem; gap: 3px; } .hp-student-name svg { width: 12px; } .hp-student-open { font-size: .6rem; } }
+@media(prefers-reduced-motion:reduce) { .hp-student-print { rotate: 0deg; translate: none; transition: none; } .hp-student-print:hover { transform: none; } }

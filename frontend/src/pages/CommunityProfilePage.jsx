@@ -40,6 +40,7 @@ import ErrorState from '../components/ui/ErrorState';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
 import '../assets/styles/community.css';
 import '../assets/styles/community-workspace.css';
+import '../assets/styles/MemberNotebook.css';
 
 /** Map string icon keys to Lucide icons */
 const BADGE_ICON_MAP = {
@@ -287,7 +288,7 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
           <div className="qa-profile-top-bar">
             <Link to="/community" className="qa-profile-back-btn">
               <span className="qa-back-icon-wrap"><ArrowLeft size={15} /></span>
-              <span className="qa-back-text">Về diễn đàn Toán học</span>
+              <span className="qa-back-text">Về mục Hỏi đáp</span>
             </Link>
           </div>
           <ErrorState
@@ -304,14 +305,14 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
   return (
     <div className="community-page-wrapper qa-profile-page-wrapper">
       <div className="qa-profile-main-container">
-        
+
         {/* Sleek Top Navigation Pill (Image 2 Redesign) */}
         <div className="qa-profile-top-bar">
-          <Link to="/community" className="qa-profile-back-btn" title="Quay lại Diễn đàn Toán học UEH">
+          <Link to="/community" className="qa-profile-back-btn" title="Quay lại Hỏi đáp α∫M4A">
             <span className="qa-back-icon-wrap">
               <ArrowLeft size={15} />
             </span>
-            <span className="qa-back-text">Về diễn đàn Toán học</span>
+            <span className="qa-back-text">Về mục Hỏi đáp</span>
           </Link>
 
           <div className="qa-profile-top-actions">
@@ -336,10 +337,10 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
         {copyError && <p className="qa-action-feedback is-error" role="alert">{copyError}</p>}
         {/* 2-Column Asymmetrical Portfolio-Inspired Layout */}
         <div className="qa-profile-2col-layout">
-          
+
           {/* ================= LEFT COLUMN: STICKY PROFILE & STATS RAIL ================= */}
           <aside className="qa-profile-sidebar">
-            
+
             {/* Identity Card */}
             <div className={`qa-profile-card qa-profile-identity-card ${profile?.isAdmin ? 'is-admin-card' : ''}`}>
               <div className="qa-profile-avatar-wrap">
@@ -427,7 +428,7 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
                   <span className="qa-stat-hero-label">Điểm cống hiến</span>
                 </div>
                 <div className="qa-stat-hero-value q-num">{points.toLocaleString('vi-VN')}</div>
-                <span className="qa-stat-hero-hint">Tích lũy từ lời giải đúng & đóng góp diễn đàn</span>
+                <span className="qa-stat-hero-hint">Tích lũy từ lời giải đúng & đóng góp cho cộng đồng</span>
               </div>
 
               {/* 4-Item Grid Metrics */}
@@ -531,7 +532,7 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
 
           {/* ================= RIGHT COLUMN: CONTENT STREAM & TABS ================= */}
           <main className="qa-profile-main-col">
-            
+
             {/* Modern Tab Bar */}
             <div className="qa-profile-tabs-rail" role="tablist">
               {tabs.map(({ id: tabId, label, icon: Icon, count }) => (
@@ -559,14 +560,15 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
               ) : displayedTab === 'posts' ? (
                 userPosts.length === 0 ? (
                   <div className="qa-profile-empty-panel">
+                    <img className="qa-profile-empty-art" src="/images/brand/learning-bloom.svg" width="640" height="400" alt=""/>
                     <EmptyState
                       variant="no-posts"
                       title="Chưa có bài toán nào"
                       description={isMe
-                        ? 'Bạn chưa đăng câu hỏi hoặc bài viết nào trên diễn đàn Toán học.'
-                        : 'Thành viên này chưa đăng bài toán nào trên diễn đàn.'}
-                      actionLabel="Về diễn đàn Toán học"
-                      onAction={() => { window.location.href = '/community'; }}
+                        ? 'Một câu hỏi, một góc nhìn mới. Bắt đầu cuộc trao đổi đầu tiên của bạn.'
+                        : 'Thành viên này chưa đăng bài toán nào trong cộng đồng.'}
+                      actionLabel="Về mục Hỏi đáp"
+                      onAction={() => { navigate('/community'); }}
                     />
                   </div>
                 ) : (
@@ -593,7 +595,7 @@ export default function CommunityProfilePage({ defaultTab = 'posts' }) {
                       title="Chưa có bài toán đã lưu"
                       description="Bạn chưa lưu bài toán nào. Hãy bấm biểu tượng Lưu trên các bài viết để đọc lại sau."
                       actionLabel="Khám phá diễn đàn"
-                      onAction={() => { window.location.href = '/community'; }}
+                      onAction={() => { navigate('/community'); }}
                     />
                   </div>
                 ) : (
