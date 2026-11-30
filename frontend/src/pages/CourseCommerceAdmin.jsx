@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { coursesData } from '../data/coursesData';
 import CourseAdminPanel from '../components/CourseAdminPanel';
 import { commerceRequest, notifyCommerceChanged, downloadOrderReceipt, money, dateTime } from '../services/courseCommerceService';
+import { prepareOfferingUpdate, supportsFreeCourseOffering, verifyOfferingUpdate } from '../utils/backendCompatibility';
 import '../assets/styles/CourseCommerceAdmin.css';
 
 const statusLabel = { CREATING: 'Đang tạo', PENDING: 'Chờ thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã hủy', FAILED: 'Không thành công' };
@@ -57,7 +58,10 @@ function AdminWorkspace({ course, onCourseChange }) {
           <div><p className="admin-eyebrow">CẤU HÌNH BÁN HÀNG</p><h2>Học phí & trạng thái</h2></div>
           <div className="admin-saved-status"><small>Đã lưu</small><span className={`admin-status ${offer?.isClosed ? '' : 'is-good'}`}>{offer?.isClosed ? 'Đã đóng đăng ký' : offer?.isFree ? 'Đang mở miễn phí' : 'Đang mở thu phí'}</span></div>
         </div>
-        <PriceForm key={`${course.id}-${offer?.version}`} offer={offer} busy={busy} onSave={body => handleWork(() => commerceRequest(`/admin/${course.id}/price`, body), 'Đã lưu học phí và trạng thái bán.')} />
+        <PriceForm key={`${course.id}-${offer?.version}-${offer?.accessMode || 'legacy'}`} offer={offer} busy={busy} onSave={form => handleWork(async () => {
+          const body = prepareOfferingUpdate(offer, form);
+          return verifyOfferingUpdate(await commerceRequest(`/admin/${course.id}/price`, body), body);
+        }, 'Đã lưu học phí và trạng thái bán.')} />
         <aside className="admin-note"><ShieldCheck size={19} /><div><strong>Đơn cũ giữ nguyên giá đã chốt</strong><p>Chọn Miễn phí để mở kích hoạt không qua PayOS. Đóng đăng ký sẽ chặn lượt tham gia mới; quyền học và đơn thanh toán đã có được giữ nguyên.</p></div></aside>
       </section>}
       {['orders', 'promotions', 'audit'].includes(tab) && <CommerceListing key={`${course.id}-${tab}`} course={course} kind={tab} refresh={refresh} busy={busy} onWork={handleWork} />}
@@ -71,6 +75,7 @@ function AdminWorkspace({ course, onCourseChange }) {
 function PriceForm({ offer, busy, onSave }) {
   const [form, setForm] = useState({ amount: offer?.amount ?? 0, compareAtAmount: offer?.compareAtAmount ?? 0, status: offer?.status || 'CLOSED', accessMode: offer?.accessMode || 'PAID' });
   const free = form.accessMode === 'FREE';
+  const freeSupported = supportsFreeCourseOffering(offer);
   const dirty = form.accessMode !== (offer?.accessMode || 'PAID') || form.status !== (offer?.status || 'CLOSED')
     || (free ? 0 : Number(form.amount)) !== (offer?.amount ?? 0)
     || (free ? 0 : Number(form.compareAtAmount)) !== (offer?.compareAtAmount ?? 0);
@@ -78,13 +83,14 @@ function PriceForm({ offer, busy, onSave }) {
   const handleSubmit = event => {
     event.preventDefault();
     if (!offer) return;
-    onSave({ amount: free ? 0 : Number(form.amount), compareAtAmount: free ? 0 : Number(form.compareAtAmount), status: form.status, accessMode: form.accessMode, version: offer.version });
+    onSave(form);
   };
   return <form className="admin-form" onSubmit={handleSubmit}>
     <fieldset className="admin-access-mode" disabled={busy}><legend>Hình thức khóa học</legend>
       <label className={free ? '' : 'is-selected'}><input type="radio" name="accessMode" value="PAID" checked={!free} onChange={() => setForm({ ...form, accessMode: 'PAID' })}/><span><strong>Khóa học thu phí</strong><small>Đăng ký và thanh toán qua PayOS.</small></span><Wallet size={22}/></label>
-      <label className={free ? 'is-selected' : ''}><input type="radio" name="accessMode" value="FREE" checked={free} onChange={() => setForm({ ...form, accessMode: 'FREE' })}/><span><strong>Khóa học miễn phí</strong><small>Đăng nhập và kích hoạt quyền học ngay.</small></span><Users size={22}/></label>
+      <label className={free ? 'is-selected' : ''}><input type="radio" name="accessMode" value="FREE" checked={free} disabled={!freeSupported} aria-describedby={!freeSupported ? 'free-course-compatibility' : undefined} onChange={() => setForm({ ...form, accessMode: 'FREE' })}/><span><strong>Khóa học miễn phí</strong><small>Đăng nhập và kích hoạt quyền học ngay.</small></span><Users size={22}/></label>
     </fieldset>
+    {offer && !freeSupported && <p id="free-course-compatibility" className="admin-alert" role="status">Backend đang chạy bản chưa hỗ trợ khóa học miễn phí. Cập nhật backend rồi bấm Làm mới để sử dụng. Học phí đã lưu vẫn được giữ nguyên.</p>}
     {free && <p className="admin-free-explanation">Học viên không qua thanh toán. Quyền học được lưu vào tài khoản và gửi thông báo xác nhận theo cấu hình email của hệ thống.</p>}
     <div className="admin-form-grid">
       {!free && <><label>Học phí (VNĐ)<input type="number" min={form.status === 'OPEN' ? 1 : 0} max="1000000000" step="1" required value={form.amount} disabled={busy} onChange={event => setForm({ ...form, amount: event.target.value })}/><small>{money(form.amount)}</small></label><label>Giá tham chiếu (VNĐ)<input type="number" min="0" max="1000000000" step="1" required value={form.compareAtAmount} disabled={busy} onChange={event => setForm({ ...form, compareAtAmount: event.target.value })}/><small>Để 0 nếu không hiển thị giá so sánh.</small></label></>}

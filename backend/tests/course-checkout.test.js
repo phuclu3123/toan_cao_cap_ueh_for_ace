@@ -7,7 +7,7 @@ import { createOrder, createPayOSSignature, getPaymentStatus } from '../src/modu
 import { getCourseAccess } from '../src/modules/access/application/enrollmentService.js';
 
 import { CourseOffer, CoursePromotion, PromotionUsage, PromotionReservation, CommerceAudit, CourseCheckoutSession } from '../src/modules/commerce/persistence/CourseCommerce.js';
-import { initializeCourseCommerce, getCheckoutView, clearCheckoutOrder, quoteCheckout } from '../src/modules/commerce/application/courseCommerceService.js';
+import { initializeCourseCommerce, getCheckoutView, clearCheckoutOrder, quoteCheckout, updateOffering, getSellableOffering, enrollFreeOffering } from '../src/modules/commerce/application/courseCommerceService.js';
 import { PURCHASE_TERMS } from '../src/modules/commerce/config/purchaseTerms.js';
 const query = value => ({ lean: async () => value, catch(reject) { return Promise.resolve(value).catch(reject); }, session() { return this; }, sort() { return this; }, select() { return this; }, then(resolve, reject) { return Promise.resolve(value).then(resolve, reject); } });
 
@@ -33,7 +33,7 @@ async function fixture(t, { connected = true, enrollment = null } = {}) {
   const state = { enrollment, row: null, selection: null, offer: null, promotions: [], providerCalls: 0, enrollmentQueries: [], writes: 0 };
   t.mock.method(Enrollment, 'findOne', filter => {
     state.enrollmentQueries.push(filter);
-    return { lean: async () => state.enrollment };
+    return query(state.enrollment);
   });
   t.mock.method(Enrollment, 'findOneAndUpdate', () => { throw new Error('Unexpected enrollment write'); });
   for (const model of [CourseOffer, CoursePromotion, PromotionUsage, PromotionReservation, CommerceAudit, CourseCheckoutSession, Payment]) t.mock.method(model.collection, 'createIndex', async () => 'fixture-index');
@@ -212,4 +212,73 @@ test('a second tab with another key cannot create another waiting order', async 
   assert.equal(second.body.code, 'CHECKOUT_ACTIVE_ORDER');
   assert.equal(state.row.orderCode, firstCode);
   assert.equal(state.writes, 1); assert.equal(state.providerCalls, 1);
+});
+
+test('owner can open a free course and restore a paid offering without touching existing orders', async t => {
+  const state = await fixture(t);
+  state.offer = { courseId, accessMode: 'PAID', amount: 10000, compareAtAmount: 599000, status: 'OPEN', version: 4 };
+  const audits = [];
+  t.mock.method(CommerceAudit, 'create', async rows => { audits.push(...rows); return rows; });
+  t.mock.method(CourseOffer, 'findOneAndUpdate', async (filter, update) => {
+    if (filter.version !== state.offer.version) return null;
+    state.offer = { ...state.offer, ...update.$set, version: state.offer.version + 1 };
+    return { toObject: () => ({ ...state.offer }) };
+  });
+  const free = await updateOffering(courseId, { accessMode: 'FREE', amount: 0, compareAtAmount: 0, status: 'OPEN', version: 4 }, { id: 'fixture-owner' });
+  assert.equal(free.accessMode, 'FREE');
+  assert.equal(free.version, 5);
+  const published = await getSellableOffering(courseId);
+  assert.equal(published.isFree, true);
+  assert.equal(published.isClosed, false);
+  assert.equal(published.amount, 0);
+  const quote = await quoteCheckout(courseId, student);
+  assert.equal(quote.amount, 0);
+  assert.equal(quote.isFree, true);
+  await updateOffering(courseId, { accessMode: 'PAID', amount: 10000, compareAtAmount: 599000, status: 'OPEN', version: 5 }, { id: 'fixture-owner' });
+  assert.equal((await getSellableOffering(courseId)).isFree, false);
+  assert.equal(state.providerCalls, 0);
+  assert.equal(state.writes, 0);
+  assert.equal(audits.length, 2);
+});
+
+test('zero price never opens a paid course and stale price versions cannot overwrite a free offer', async t => {
+  const state = await fixture(t);
+  state.offer = { courseId, accessMode: 'FREE', amount: 0, compareAtAmount: 0, status: 'OPEN', version: 5 };
+  t.mock.method(CourseOffer, 'findOneAndUpdate', async () => null);
+  for (const input of [
+    { accessMode: 'PAID', amount: 0, compareAtAmount: 0, status: 'OPEN', version: 5 },
+    { accessMode: 'FREE', amount: 1, compareAtAmount: 0, status: 'OPEN', version: 5 }
+  ]) await assert.rejects(updateOffering(courseId, input, { id: 'fixture-owner' }), { code: 'INVALID_OFFERING' });
+  await assert.rejects(updateOffering(courseId, { accessMode: 'PAID', amount: 10000, compareAtAmount: 0, status: 'OPEN', version: 4 }, { id: 'fixture-owner' }), { code: 'CONFIGURATION_CHANGED' });
+  assert.equal(state.offer.accessMode, 'FREE');
+  assert.equal(state.writes, 0);
+  assert.equal(state.providerCalls, 0);
+});
+
+test('free enrollment grants real account access without creating a payment or calling PayOS', async t => {
+  const state = await fixture(t);
+  state.offer = { courseId, accessMode: 'FREE', amount: 0, status: 'OPEN', version: 5 };
+  t.mock.method(CourseOffer, 'findOneAndUpdate', filter => {
+    assert.deepEqual(filter, { courseId, accessMode: 'FREE', amount: 0, status: 'OPEN', version: 5 });
+    return query(state.offer);
+  });
+  t.mock.method(Enrollment, 'create', async rows => { state.enrollment = rows[0]; return rows; });
+  const enrolled = await enrollFreeOffering(courseId, student, 5);
+  assert.equal(enrolled.isFree, true);
+  assert.equal(enrolled.entitlement.allowed, true);
+  assert.equal(enrolled.entitlement.enrollment.source, 'FREE');
+  assert.equal(state.enrollment.userId, student.id);
+  assert.equal(state.providerCalls, 0);
+  assert.equal(state.writes, 0);
+});
+
+test('free enrollment preserves existing paid access and never restores revoked access', async t => {
+  const state = await fixture(t, { enrollment: { userId: student.id, courseId, status: 'ACTIVE', source: 'PAYOS' } });
+  t.mock.method(CourseOffer, 'findOneAndUpdate', () => query({ courseId, accessMode: 'FREE', amount: 0, status: 'OPEN', version: 5 }));
+  const enrolled = await enrollFreeOffering(courseId, student, 5);
+  assert.equal(enrolled.entitlement.enrollment.source, 'PAYOS');
+  state.enrollment = { ...state.enrollment, status: 'REVOKED' };
+  await assert.rejects(enrollFreeOffering(courseId, student, 5), { code: 'ACCESS_REVOKED' });
+  assert.equal(state.enrollment.status, 'REVOKED');
+  assert.equal(state.writes, 0);
 });

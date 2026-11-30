@@ -1,5 +1,20 @@
 # Thông báo và email α∫M4A
 
+## Kiểm tra đúng bản backend sau khi deploy
+
+Nếu `/notifications/admin` báo thiếu endpoint, hoặc mở miễn phí bị báo giá 0đ phải đóng bán, hãy kiểm tra backend Render trước. Frontend mới và backend cũ có thể đang phục vụ đồng thời; khởi động lại dịch vụ không đồng nghĩa triển khai commit mới.
+
+Trong Render, dịch vụ `ueh-tcc-backend` cần lấy nhánh `main` của repo này, root `backend`, build `npm ci --include=dev && npm run build`, start `node server.js`. Dùng **Manual Deploy → Deploy latest commit** nếu tự triển khai đang tắt, hoặc **Clear build cache & deploy** nếu bản đang chạy vẫn cũ. Giữ các biến môi trường hiện có.
+
+Sau khi Render báo Live, chạy từ thư mục repo:
+
+```powershell
+node backend/scripts/check-deployment.mjs https://ueh-tcc-backend.onrender.com
+node backend/scripts/check-deployment.mjs https://toancaocapueh.id.vn
+```
+
+Có thể truyền SHA đầy đủ làm tham số cuối để kiểm tra đúng commit. Script chỉ đọc: kiểm tra bản chạy trong `/api/health`, hai route thông báo cần đăng nhập (`401`, không phải `404`), catalog có `accessMode` và `isFree`, cùng trạng thái kết nối. Không đổi học phí, quyền học hoặc gửi thư. `release.capabilities` mô tả API có trong bản build, không thay thế trạng thái sẵn sàng của MongoDB hay cấu hình gửi email.
+
 ## 1. Các kênh đã triển khai
 
 | Sự kiện | Trên web | Email |

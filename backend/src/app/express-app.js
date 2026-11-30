@@ -138,6 +138,10 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: database.status === 'connected' ? 'ok' : 'degraded',
     environment: process.env.NODE_ENV || 'development',
+    release: {
+      commit: /^[a-f0-9]{40}$/i.test(process.env.RENDER_GIT_COMMIT || '') ? process.env.RENDER_GIT_COMMIT : null,
+      capabilities: { notificationAdmin: true, notificationSettings: true, freeCourseEnrollment: true }
+    },
     uptime: Math.round(process.uptime()),
     database,
     courseCommerce: { ready: commerceReady() },

@@ -68,6 +68,20 @@ test('health endpoint reports the real database state', async () => {
   assert.match(payload.database.status, /^(disconnected|connected|connecting|disconnecting|unknown)$/);
   assert.match(payload.passwordReset.status, /^(ready|unavailable)$/);
   assert.deepEqual(Object.keys(payload.passwordReset), ['status']);
+  assert.deepEqual(payload.release.capabilities, { notificationAdmin: true, notificationSettings: true, freeCourseEnrollment: true });
+});
+
+test('notification delivery and free enrollment routes are mounted before the API fallback', async () => {
+  for (const path of ['/api/notification-admin', '/api/notification-settings']) {
+    const response = await fetch(`${baseUrl}${path}`);
+    assert.equal(response.status, 401, path);
+    assert.equal((await response.json()).code, 'AUTH_REQUIRED');
+  }
+  const response = await fetch(`${baseUrl}/api/course-commerce/free-enrollment`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+  });
+  assert.equal(response.status, 401);
+  assert.equal((await response.json()).code, 'AUTH_REQUIRED');
 });
 
 test('course content routes are mounted on the HTTP application', async () => {

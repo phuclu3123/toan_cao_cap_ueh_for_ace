@@ -2,9 +2,13 @@ import { useEffect,useState,useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { apiFetch,readApiJson } from '../utils/apiClient';
+import { notificationAdminError } from '../utils/backendCompatibility';
 import '../assets/styles/CourseCommerceAdmin.css';
 import '../assets/styles/NotificationAdmin.css';
-const request=async(path='',body)=>readApiJson(await apiFetch(`/api/notification-admin${path}`,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}));
+const request=async(path='',body)=>{
+  try { return await readApiJson(await apiFetch(`/api/notification-admin${path}`,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})); }
+  catch(error) { throw notificationAdminError(error); }
+};
 const labels={PENDING:'Đang chờ',SENDING:'Đang gửi',SENT:'Nhà cung cấp đã nhận',FAILED:'Gửi lỗi',REVIEW:'Cần đối soát',SUPPRESSED:'Đã ngừng nhận'};
 const eventLabels={payment_paid:'Thanh toán thành công',payment_closed:'Đơn chưa hoàn tất',payment_pending_access:'Đang mở quyền học',payment_access_alert:'Cần đối soát quyền học',enrollment_granted:'Cấp quyền học',enrollment_restored:'Khôi phục quyền',enrollment_revoked:'Thu hồi quyền',access_changed:'Thay đổi quyền',refund_confirmed:'Xác nhận hoàn tiền',support_paid:'Cảm ơn ủng hộ',password_changed:'Đổi mật khẩu',email_changed:'Đổi email',contact_received:'Xác nhận tư vấn',contact_admin:'Yêu cầu tư vấn mới',course_update:'Giới thiệu khóa học'};
 export default function NotificationAdmin() {

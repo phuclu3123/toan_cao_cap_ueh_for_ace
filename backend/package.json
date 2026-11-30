@@ -16,6 +16,7 @@
     "build": "tsc -p tsconfig.json",
     "postinstall": "npm run build",
     "check:architecture": "node scripts/check-architecture.mjs",
+    "check:deployment": "node scripts/check-deployment.mjs",
     "prestart": "npm run build",
     "predev": "npm run build",
     "seed:community": "node scripts/seed-community-db.js"
