@@ -35,3 +35,21 @@ export async function recordCommentHeart({ recipientId, actor, postId, commentId
     isRead: false, dismissedAt: null, createdAt: new Date(), updatedAt: new Date()
   } }, { upsert: true, session, timestamps: false });
 }
+
+/** Classroom changes and their inbox event share the caller's transaction. */
+export async function recordClassroomNotification({ kind, eventKey, recipientId, actor, assessmentTitle, classroomId, assessmentId, attemptId }, session) {
+  if (!recipientId || recipientId === actor.id) return;
+  const published = kind === 'classroom_grade_published';
+  if (!published && kind !== 'classroom_regrade_requested') throw new Error('Unsupported classroom notification');
+  const id = createHash('sha256').update(`${kind}:${eventKey}:${recipientId}`).digest('hex');
+  const link = published
+    ? `/classroom/attempts/${encodeURIComponent(attemptId)}#nhan-xet-giang-vien`
+    : `/classroom/${encodeURIComponent(classroomId)}/assessments/${encodeURIComponent(assessmentId)}/grade?attempt=${encodeURIComponent(attemptId)}`;
+  await UserNotification.updateOne({ id }, { $setOnInsert: {
+    id, recipientId, type: kind,
+    title: published ? 'Bài thi đã có điểm và lời chữa' : 'Học viên đề nghị xem lại bài',
+    message: published ? `Giảng viên đã công bố bản chấm cho “${assessmentTitle}”. Mở để xem điểm và nhận xét.` : `${actor.name} đề nghị xem lại bài “${assessmentTitle}”.`,
+    link, targetId: attemptId, actor,
+    isRead: false, dismissedAt: null, createdAt: new Date(), updatedAt: new Date()
+  } }, { upsert: true, session, timestamps: false });
+}

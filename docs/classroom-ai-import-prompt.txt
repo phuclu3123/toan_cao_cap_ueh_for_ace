@@ -1,0 +1,7 @@
+Hãy chuyển đề trong ảnh/PDF tôi gửi sang JSON theo mẫu m4a.classroom-exam.v1 đính kèm.
+Trả về duy nhất JSON hợp lệ, không lời dẫn. Giữ 10 câu MC trước và 3 hoặc 4 câu ESSAY sau; nếu ảnh không đủ cấu trúc này, báo tôi để bổ sung, không tự bịa câu.
+Dịch tiếng Việt đúng nghĩa; giữ nguyên giả thiết, số liệu, đơn vị và thứ tự lựa chọn. Dùng LaTeX trong $...$ hoặc $$...$$; ưu tiên \dfrac, tách hàng ma trận bằng \\ trong mã JSON. Mọi dấu gạch chéo ngược của LaTeX cần escape theo JSON.
+MC có options là mảng bốn chuỗi theo A B C D, answer là A/B/C/D hoặc null. Không điền answer khi chưa có nguồn hoặc chưa chứng minh được. Chỗ ảnh mờ ghi [CẦN KIỂM TRA ẢNH], không đoán.
+Mặc định 120 phút; trắc nghiệm 10 x 0.5 = 5 điểm; tự luận tổng 5. rubric của mỗi câu có label và points, tổng đúng points của câu. Điểm tối đa hai chữ số thập phân.
+Chỉ dùng lời giải/rubric có căn cứ tôi cung cấp; nếu phải tự đề xuất, ghi rõ trong solution là đề xuất cần giáo viên duyệt. Chấp nhận cách giải đúng tương đương. Nếu thiếu hướng dẫn chấm, để trống solution và label để hệ thống cảnh báo.
+Không đưa tên, email học viên hoặc thông tin tài khoản vào file. Không thêm JavaScript, HTML, đường dẫn ảnh, quyền truy cập hoặc trạng thái phát hành. File chỉ chứa nội dung đề; giáo viên kiểm tra và phát hành sau.

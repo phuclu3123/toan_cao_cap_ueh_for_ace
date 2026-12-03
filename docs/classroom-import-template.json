@@ -1,0 +1,192 @@
+{
+  "schema": "m4a.classroom-exam.v1",
+  "title": "Tên đề thi",
+  "durationMinutes": 120,
+  "instructions": "Làm trắc nghiệm trên web. Tự luận nộp ảnh hoặc PDF theo từng câu.",
+  "formatNotes": [
+    "Giữ đủ 10 MC trước, 3 hoặc 4 ESSAY sau. Tổng 10 điểm, mặc định 5 + 5.",
+    "Dùng $...$ hoặc $$...$$ cho LaTeX. Trong JSON, mỗi dấu gạch chéo ngược viết hai lần: \\dfrac{1}{2}.",
+    "answer nhận A, B, C, D hoặc null nếu chưa xác định. Không đoán đáp án hoặc chữ không đọc được.",
+    "solution là lời giải riêng cho giáo viên. rubric là tiêu chí chấm có điểm cộng đúng điểm câu."
+  ],
+  "questions": [
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "MC",
+      "prompt": "",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "answer": null,
+      "points": 0.5,
+      "solution": ""
+    },
+    {
+      "type": "ESSAY",
+      "prompt": "",
+      "points": 1.25,
+      "solution": "",
+      "rubric": [
+        {
+          "label": "",
+          "points": 1.25
+        }
+      ]
+    },
+    {
+      "type": "ESSAY",
+      "prompt": "",
+      "points": 1.25,
+      "solution": "",
+      "rubric": [
+        {
+          "label": "",
+          "points": 1.25
+        }
+      ]
+    },
+    {
+      "type": "ESSAY",
+      "prompt": "",
+      "points": 1.25,
+      "solution": "",
+      "rubric": [
+        {
+          "label": "",
+          "points": 1.25
+        }
+      ]
+    },
+    {
+      "type": "ESSAY",
+      "prompt": "",
+      "points": 1.25,
+      "solution": "",
+      "rubric": [
+        {
+          "label": "",
+          "points": 1.25
+        }
+      ]
+    }
+  ]
+}

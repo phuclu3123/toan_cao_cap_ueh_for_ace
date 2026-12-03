@@ -43,6 +43,7 @@ const FlashcardAdmin = safeLazy(() => import('./pages/FlashcardAdmin'));
 const CourseCommerceAdmin = safeLazy(() => import('./pages/CourseCommerceAdmin'));
 const NotificationSettings = safeLazy(() => import('./pages/NotificationSettings'));
 const NotificationAdmin = safeLazy(() => import('./pages/NotificationAdmin'));
+const ClassroomPage = safeLazy(() => import('./features/classroom/ClassroomPage'));
 const PurchaseTerms = safeLazy(() => import('./pages/PurchaseTerms'));
 import { safeLocalStorage } from './utils/safeStorage';
 import useThemePreference from './hooks/useThemePreference';
@@ -132,6 +133,7 @@ function Layout() {
   const [studyHeaderHidden, setStudyHeaderHidden] = useState(false);
   const isGiftPage = location.pathname === '/20-10';
   const isExamPage = location.pathname.startsWith('/exam/');
+  const isClassroomPage = location.pathname === '/classroom' || location.pathname.startsWith('/classroom/');
 
   useEffect(() => {
     const legacyHash = window.location.hash;
@@ -170,7 +172,7 @@ function Layout() {
   return (
     <CommunityProvider>
       <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isStudyPage && studyHeaderHidden ? ' study-header-hidden' : ''}`} data-space={routeVisualSpace(location.pathname)}>
-        <div className="route-night-atmosphere" aria-hidden="true"/>
+        {!isClassroomPage && <div className="route-night-atmosphere" aria-hidden="true"/>}
         <ScrollManager />
         <MotionOrchestrator />
         {showHeaderFooter && <Navbar />}
@@ -180,8 +182,8 @@ function Layout() {
         </main>
         <GlobalPlayer />
         <CheckoutSessionDock />
-        {showHeaderFooter && <ContactLauncher />}
-        {showHeaderFooter && <Footer />}
+        {showHeaderFooter && !isClassroomPage && <ContactLauncher />}
+        {showHeaderFooter && !isClassroomPage && <Footer />}
         {showHeaderFooter && <CookieConsent />}
       </div>
     </CommunityProvider>
@@ -307,6 +309,7 @@ const router = createBrowserRouter([
       },
       {path:'notifications/settings',element:<Suspense fallback={<BrandLoader label="Đang tải tùy chọn thông báo…"/>}><NotificationSettings/></Suspense>},
       {path:'notifications/admin',element:<Suspense fallback={<BrandLoader label="Đang tải quản trị email…"/>}><NotificationAdmin/></Suspense>},
+      {path:'classroom/*',element:<Suspense fallback={<BrandLoader label="Đang mở lớp học riêng…"/>}><ClassroomPage/></Suspense>},
       {
         path: 'purchase-terms',
         element: <Suspense fallback={<BrandLoader label="Đang tải điều khoản mua…" />}><PurchaseTerms /></Suspense>

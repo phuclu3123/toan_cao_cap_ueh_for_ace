@@ -1367,6 +1367,7 @@ export default function Navbar() {
 
                       <div className="user-dropdown-divider" />
 
+                      <Link to="/classroom" className="user-dropdown-item" onClick={() => setShowUserDropdown(false)}>Lớp học riêng <ChevronRight size={14} /></Link>
                       {loggedInUser.role === 'Admin' && <Link to="/admin/flashcards" className="user-dropdown-item" onClick={() => setShowUserDropdown(false)}>Quản lý quyền Flashcard <ChevronRight size={14} /></Link>}
                       {loggedInUser.role === 'Admin' && <Link to="/admin/courses" className="user-dropdown-item" onClick={() => setShowUserDropdown(false)}>Quản trị khóa học <ChevronRight size={14} /></Link>}
 
@@ -1548,6 +1549,7 @@ export default function Navbar() {
                         <span>{t.nav.upload} Admin</span>
                       </button>
                     )}
+                    <Link to="/classroom" className="btn btn-secondary w-full mb-2" onClick={() => setIsOpen(false)}>Lớp học riêng <ChevronRight size={15}/></Link>
                     <button type="button" className="btn btn-secondary w-full" onClick={handleLogout}>{t.nav.logout}</button>
                   </div>
                 ) : (

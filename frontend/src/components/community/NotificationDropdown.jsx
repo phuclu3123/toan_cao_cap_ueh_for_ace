@@ -79,6 +79,10 @@ export default function NotificationDropdown() {
 
   const getNotifIcon = (type) => {
     switch (type) {
+      case 'classroom_grade_published':
+        return <CheckCheck size={16} className="notif-type-icon icon-accepted" />;
+      case 'classroom_regrade_requested':
+        return <MessageSquare size={16} className="notif-type-icon icon-comment" />;
       case 'payment_paid':
       case 'enrollment_granted':
       case 'enrollment_restored':

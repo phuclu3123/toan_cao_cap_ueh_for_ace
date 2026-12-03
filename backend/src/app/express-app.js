@@ -15,6 +15,7 @@ import studyContentRoutes from '../modules/learning/http/studyContentRoutes.js';
 import flashcardAccessRoutes from '../modules/access/http/flashcardAccessRoutes.js';
 import courseAccessRoutes from '../modules/access/http/courseAccessRoutes.js';
 import courseCommerceRoutes from '../modules/commerce/http/courseCommerceRoutes.js';
+import classroomRoutes from '../modules/classrooms/http/classroomRoutes.js';
 import { getDatabaseStatus } from '../platform/database/db.js';
 import { getPasswordResetReadiness } from '../modules/identity/index.js';
 import { commerceReady } from '../modules/commerce/index.js';
@@ -127,6 +128,7 @@ app.use('/api', studyContentRoutes);
 app.use('/api', flashcardAccessRoutes);
 app.use('/api', courseAccessRoutes);
 app.use('/api', courseCommerceRoutes);
+app.use('/api', classroomRoutes);
 app.use('/', paymentRoutes);
 app.use('/', supportPaymentRoutes);
 
