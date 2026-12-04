@@ -1,9 +1,9 @@
 /* --- DESIGN SYSTEM & CSS VARIABLES --- */
 :root {
-  --bg-primary: #f7f8fb;
+  --bg-primary: #ffffff;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #eef2f7;
-  --bg-soft: #f1f5f9;
+  --bg-tertiary: #f4f4f4;
+  --bg-soft: #f6f6f6;
   --bg-white: #ffffff;
 
   --text-primary: #111827;

@@ -1,17 +1,17 @@
-// UEH TCC: black ink on layered pastel paper. Craft is the visual reference.
+// Neutral white canvas with the site's original pastel artwork and paper panels.
 export const lightPalette = {
   grain: "url('/textures/paper-grain.webp')",
-  canvas: '#faf8f5', paper: '#fffefd', soft: '#f0eeeb',
-  ink: '#191918', muted: '#5e5d58', subtle: '#6c6a65', line: '#dedbd5',
-  accent: '#191918', 'accent-hover': '#373733', 'accent-soft': '#eeece8', 'on-accent': '#ffffff',
+  canvas: '#ffffff', paper: '#ffffff', soft: '#f6f6f6',
+  ink: '#191918', muted: '#5e5e5e', subtle: '#6c6c6c', line: '#e4e4e4',
+  accent: '#191918', 'accent-hover': '#373733', 'accent-soft': '#f1f1f1', 'on-accent': '#ffffff',
   blue: '#292a28', 'blue-soft': '#ececf5', copper: '#4e4b40', 'copper-soft': '#f6eedb', apricot: '#f7e6a9',
-  hero: '#faf8f5', field: '#d3dcf1', grid: '#1919180a', 'reader-ground': '#eae7e2',
+  hero: '#ffffff', field: '#d3dcf1', grid: '#1919180a', 'reader-ground': '#f0f0f0',
   'pastel-sky': '#b9deeb', 'pastel-lavender': '#bec9ed', 'pastel-mint': '#acd6af', 'pastel-peach': '#f1c7b0', 'pastel-sun': '#f8e6a4',
   'layer-paper': '#ffffffbb', 'layer-shadow': '#24201c17',
   info: '#484950', success: '#367457', warning: '#8a661e', danger: '#b43e4e', 'danger-soft': '#f8e5e7',
   focus: '#19191835', shadow: '#25211b16',
-  'footer-bg': '#eee9e1', 'footer-ink': '#191918', 'footer-muted': '#5e5d58', 'footer-accent': '#191918',
-  'footer-line': '#d9d4ca', 'footer-surface': '#faf8f5', 'footer-bottom': '#e7e1d7'
+  'footer-bg': '#fafafa', 'footer-ink': '#191918', 'footer-muted': '#5e5e5e', 'footer-accent': '#191918',
+  'footer-line': '#e4e4e4', 'footer-surface': '#ffffff', 'footer-bottom': '#f4f4f4'
 };
 export const darkPalette = {
   grain: "url('/textures/paper-grain.webp')",

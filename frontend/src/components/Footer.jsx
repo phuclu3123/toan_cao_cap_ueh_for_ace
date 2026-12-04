@@ -37,7 +37,7 @@ export default function Footer() {
         </div>
         <nav className="footer-links" aria-label={vi ? 'Khám phá α∫M4A' : 'Explore α∫M4A'}>
           <h4>{vi ? 'Khám phá' : 'Explore'}</h4>
-          <ul><li><Link to="/courses">{t.nav.courses}</Link></li><li><Link to="/exams">{t.nav.exams}</Link></li><li><Link to="/resources?category=all">{t.nav.library}</Link></li><li><Link to="/community">{vi ? 'Hỏi đáp cộng đồng' : 'Community'}</Link></li><li><Link to="/flashcards">Flashcard</Link></li><li><Link to="/blog">{t.nav.blog}</Link></li></ul>
+          <ul><li><Link to="/courses">{t.nav.courses}</Link></li><li><Link to="/exams">{t.nav.exams}</Link></li><li><Link to="/resources?category=all">{t.nav.library}</Link></li><li><Link to="/community">{vi ? 'Hỏi đáp cộng đồng' : 'Community'}</Link></li><li><Link to="/flashcards">Flashcard</Link></li><li><Link to="/blog">{t.nav.blog}</Link></li><li><Link to="/huong-dan">{vi ? 'Hướng dẫn sử dụng' : 'How to use M4A'}</Link></li></ul>
         </nav>
         <div className="footer-newsletter paper-surface" data-paper="sun">
           <span className="footer-kicker">{vi ? 'MỘT CHÚT KIẾN THỨC MỚI' : 'SOMETHING NEW TO LEARN'}</span>

@@ -5,6 +5,8 @@ import Access from '../persistence/FlashcardAccess.js';
 import Key from '../persistence/FlashcardKey.js';
 import Audit from '../persistence/FlashcardAudit.js';
 import RateLimit from '../persistence/FlashcardRateLimit.js';
+import Invitation from '../persistence/FlashcardInvitation.js';
+import JoinRequest from '../persistence/FlashcardJoinRequest.js';
 import { hasOwnerRole, normalizeIdentifier } from '../../identity/index.js';
 
 export const accessError = (status, code, message) => Object.assign(new Error(message), { status, code });
@@ -33,7 +35,7 @@ export async function getFlashcardAccess(user) {
 }
 
 // Mongo retries transient conflicts. Retry a first-time unique upsert race too.
-async function transaction(work) {
+export async function transaction(work) {
   requireAccessDatabase();
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
@@ -184,7 +186,7 @@ export async function initializeFlashcardAccess() {
   // bufferCommands=false: models must not auto-create before connect. Creating
   // indexes explicitly here also creates missing collections without using the
   // cached Model.init() promise from module evaluation. Never drop/sync indexes.
-  for (const model of [Access, Key, Audit, RateLimit]) {
+  for (const model of [Access, Key, Audit, RateLimit, Invitation, JoinRequest]) {
     for (const [fields, options] of model.schema.indexes()) {
       await model.collection.createIndex(fields, { ...options, maxTimeMS: 10000 });
     }

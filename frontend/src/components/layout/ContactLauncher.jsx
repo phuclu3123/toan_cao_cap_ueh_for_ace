@@ -1,4 +1,5 @@
 import { useState, useContext, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { MessageSquare, X, ArrowUpRight, PhoneCall, FileText, ArrowUp } from 'lucide-react';
 import { LanguageContext } from '../../App';
 import ConsultationForm from '../ConsultationForm';
@@ -79,6 +80,7 @@ export default function ContactLauncher() {
         {isOpen && (
           <div className="contact-launcher-menu" id="contact-launcher-menu">
             <header className="launcher-menu-heading"><span>α∫M4A / {language === 'en' ? 'A LITTLE HELP' : 'CÙNG GỠ MỘT CHÚT'}</span><strong>{language === 'en' ? 'Let’s talk.' : 'Bạn cần hỗ trợ gì nè?'}</strong><svg viewBox="0 0 80 25" aria-hidden="true"><path d="M3 12q18-12 36 0t36-3M64 4l12 5-8 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></header>
+            <Link to="/huong-dan" className="launcher-item" onClick={() => setIsOpen(false)}><FileText size={18}/><span><strong>{language === 'en' ? 'How to use M4A' : 'Hướng dẫn sử dụng'}</strong><small>{language === 'en' ? 'Find a task and follow the steps.' : 'Tìm đúng việc và làm theo từng bước.'}</small></span><ArrowUpRight size={16}/></Link>
             <a
               href="https://zalo.me/0833830322"
               target="_blank"

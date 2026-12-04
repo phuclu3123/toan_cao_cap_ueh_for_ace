@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useBlocker } from 'react-router-dom';
 import { ArrowLeft, Download, KeyRound, Search, Upload, Users, X } from 'lucide-react';
 import FlashcardGate from '../components/study/FlashcardGate';
+import FlashcardInvitationsAdmin from '../components/study/FlashcardInvitationsAdmin';
 import { createFlashcardKeys, disableFlashcardKey, grantFlashcardEmails, listFlashcardAdmin, revokeFlashcardMember } from '../services/flashcardAccessService';
 import '../assets/styles/FlashcardAccess.css';
 
 const labels = { ACTIVE: 'Có quyền', REVOKED: 'Đã thu hồi', EXPIRED: 'Hết hạn', UNUSED: 'Chưa dùng', USED: 'Đã sử dụng', DISABLED: 'Vô hiệu hóa',
-  GRANT: 'Cấp quyền', RESTORE: 'Khôi phục', REVOKE: 'Thu hồi', REDEEM: 'Kích hoạt key', ISSUE_KEYS: 'Tạo key', DISABLE_KEY: 'Vô hiệu hóa key' };
+  GRANT: 'Cấp quyền', RESTORE: 'Khôi phục', REVOKE: 'Thu hồi', REDEEM: 'Kích hoạt key', ISSUE_KEYS: 'Tạo key', DISABLE_KEY: 'Vô hiệu hóa key', CREATE_INVITATION: 'Tạo link mời', DISABLE_INVITATION: 'Đóng link mời', APPROVE_REQUEST: 'Duyệt tham gia', REJECT_REQUEST: 'Từ chối yêu cầu' };
 const date = value => value ? new Date(value).toLocaleString('vi-VN') : 'Không giới hạn';
 const isoDate = value => value ? new Date(value).toISOString() : null;
 const download = (name, value) => {
@@ -19,7 +20,7 @@ export default function FlashcardAdmin() {
   return <FlashcardGate adminOnly><AdminWorkspace /></FlashcardGate>;
 }
 function AdminWorkspace() {
-  const [tab, setTab] = useState('members');
+  const [tab, setTab] = useState('invitations');
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -56,6 +57,7 @@ function AdminWorkspace() {
     else blocker.reset();
   }, [blocker]);
   useEffect(() => {
+    if (tab === 'invitations') { setLoading(false); return; }
     const controller = new AbortController();
     // Loading is reset by the user's navigation handler; a stale page is never actionable.
     listFlashcardAdmin(tab, page, query, controller.signal).then(data => {
@@ -122,7 +124,8 @@ function AdminWorkspace() {
   const actionTitle = action?.kind === 'revoke' ? 'Thu hồi quyền Flashcard' : action?.kind === 'disable' ? 'Vô hiệu hóa mã' : action?.kind === 'restore' ? 'Khôi phục quyền Flashcard' : 'Cập nhật thời hạn quyền';
   return <main className="fc-access fc-admin">
     <header className="fc-admin-heading"><div><Link className="fc-back" to="/flashcards"><ArrowLeft size={15} /> Trở về Flashcard</Link><p className="fc-eyebrow">α∫M4A / Quản trị</p><h1>Quyền truy cập Flashcard</h1><p className="fc-muted">Cấp cho tài khoản đã đăng ký hoặc phát mã kích hoạt một lần.</p></div><button className="fc-secondary" onClick={handleRefresh} disabled={loading}>Làm mới</button></header>
-    <nav className="fc-tabs" aria-label="Quản trị Flashcard">{[['members', 'Người được cấp quyền'], ['keys', 'Mã kích hoạt'], ['audit', 'Lịch sử thay đổi']].map(([id, title]) => <button key={id} onClick={() => handleTab(id)} aria-current={tab === id ? 'page' : undefined}>{title}</button>)}</nav>
+    <nav className="fc-tabs" aria-label="Quản trị Flashcard">{[['invitations', 'Link mời & chờ duyệt'], ['members', 'Người được cấp quyền'], ['keys', 'Mã kích hoạt'], ['audit', 'Lịch sử thay đổi']].map(([id, title]) => <button key={id} onClick={() => handleTab(id)} aria-current={tab === id ? 'page' : undefined}>{title}</button>)}</nav>
+    {tab === 'invitations' && <FlashcardInvitationsAdmin refreshToken={refresh}/>}
     {error && <p className="fc-alert" role="alert">{error}</p>}
     {tab === 'members' && <section className="fc-admin-section"><div><Users size={22} /><h2>Cấp qua email</h2><p className="fc-muted">Tối đa 100 email mỗi lần. Email chưa đăng ký sẽ được báo lỗi riêng.</p><button className="fc-secondary" onClick={() => fileRef.current?.click()} disabled={busy}><Upload size={15} /> Nhập JSON</button><p className="fc-help">Định dạng: ["email1@gmail.com", "email2@gmail.com"]</p><input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={handleImport} /></div>
       <form className="fc-form-panel" onSubmit={handleGrant}><label htmlFor="fc-emails">Email đã đăng ký</label><textarea id="fc-emails" rows={4} value={emails} onChange={event => setEmails(event.target.value)} placeholder="Mỗi email một dòng" maxLength={26000} required disabled={busy} />
@@ -136,13 +139,13 @@ function AdminWorkspace() {
         <button className="fc-primary" disabled={busy || codes.length > 0}>{busy ? 'Đang tạo mã…' : 'Tạo mã kích hoạt'}</button>
       </form></section>}
     {codes.length > 0 && <section className="fc-new-codes" aria-label="Mã vừa tạo"><h2>{codes.length} mã vừa tạo</h2><p>Hãy tải xuống và cất giữ trước khi rời trang. Hệ thống không hiển thị lại toàn bộ mã.</p><textarea aria-label="Danh sách mã vừa tạo" readOnly value={codes.join('\n')} rows={Math.min(8, codes.length + 1)} spellCheck={false} /><div className="fc-actions"><button className="fc-primary" onClick={() => download('ueh-tcc-flashcard-keys.txt', codes.join('\n'))}><Download size={16} /> Tải danh sách mã</button><button className="fc-secondary" onClick={() => { if (window.confirm('Bạn đã lưu toàn bộ mã? Sau khi ẩn sẽ không xem lại được.')) setCodes([]); }}>Đã lưu, ẩn mã</button></div></section>}
-    <section className="fc-list-section" aria-busy={loading}>
+    {tab !== 'invitations' && <section className="fc-list-section" aria-busy={loading}>
       <div className="fc-list-heading"><h2>{tab === 'members' ? 'Danh sách quyền' : tab === 'keys' ? 'Danh sách mã' : 'Nhật ký quản trị'}</h2>{tab === 'members' && <form className="fc-search" onSubmit={handleSearch}><input aria-label="Tìm phần đầu email được cấp quyền" placeholder="Tìm phần đầu email…" value={search} onChange={event => setSearch(event.target.value)} maxLength={100} /><button className="fc-secondary" aria-label="Tìm kiếm"><Search size={16} /></button></form>}</div>
       {loading ? <p className="fc-empty" role="status">Đang tải danh sách…</p> : error ? <p className="fc-empty">Danh sách chưa sẵn sàng. Hãy làm mới để thử lại.</p> : !listing?.items.length ? <p className="fc-empty">{tab === 'members' ? 'Chưa có quyền phù hợp. Bạn có thể cấp bằng email ở phía trên.' : tab === 'keys' ? 'Chưa có mã kích hoạt. Tạo mã mới để bắt đầu.' : 'Chưa có thay đổi nào được ghi nhận.'}</p> : <div className="fc-table-scroll"><table><thead><tr>{(tab === 'members' ? ['Tài khoản', 'Trạng thái', 'Nguồn cấp', 'Hết hạn', 'Thao tác'] : tab === 'keys' ? ['Mã nhận diện', 'Trạng thái', 'Hạn kích hoạt', 'Quyền sau kích hoạt', 'Thao tác'] : ['Thời điểm', 'Thay đổi', 'Tài khoản / mã', 'Người thực hiện', 'Ghi chú']).map(title => <th key={title}>{title}</th>)}</tr></thead><tbody>{listing.items.map(row => <tr key={row._id}>
-        {tab === 'members' ? <><td><strong>{row.email}</strong><small>{row.userId}</small></td><td><span className={`fc-status fc-status-${row.effectiveStatus.toLowerCase()}`}>{labels[row.effectiveStatus]}</span></td><td>{row.source === 'ADMIN' ? 'Admin' : 'Key'}</td><td>{date(row.expiresAt)}</td><td><div className="fc-row-actions">{row.status === 'REVOKED' ? <button className="fc-secondary" onClick={() => handleOpenAction('restore', row)}>Khôi phục</button> : <><button className="fc-secondary" onClick={() => handleOpenAction('update', row)}>Thời hạn</button><button className="fc-secondary" onClick={() => handleOpenAction('revoke', row)}>Thu hồi</button></>}</div></td></> : tab === 'keys' ? <><td><strong>{row.label}</strong><small>{row._id}</small>{row.usedBy && <small>Người dùng: {row.usedEmail || row.usedBy}<br />{date(row.usedAt)}</small>}</td><td><span className={`fc-status fc-status-${row.status.toLowerCase()}`}>{row.status === 'UNUSED' && row.activateBefore && new Date(row.activateBefore) <= new Date() ? 'Hết hạn kích hoạt' : labels[row.status]}</span></td><td>{date(row.activateBefore)}</td><td>{row.accessDays ? `${row.accessDays} ngày` : 'Không giới hạn'}</td><td>{row.status === 'UNUSED' && <button className="fc-secondary" onClick={() => handleOpenAction('disable', row)}>Vô hiệu hóa</button>}</td></> : <><td>{date(row.createdAt)}</td><td>{labels[row.action] || row.action}</td><td>{row.email || row.keyId || '—'}</td><td>{row.actorId}</td><td>{row.reason || '—'}</td></>}
+        {tab === 'members' ? <><td><strong>{row.email}</strong><small>{row.userId}</small></td><td><span className={`fc-status fc-status-${row.effectiveStatus.toLowerCase()}`}>{labels[row.effectiveStatus]}</span></td><td>{row.source === 'ADMIN' ? 'Admin' : row.source === 'INVITATION' ? 'Link mời' : 'Key'}</td><td>{date(row.expiresAt)}</td><td><div className="fc-row-actions">{row.status === 'REVOKED' ? <button className="fc-secondary" onClick={() => handleOpenAction('restore', row)}>Khôi phục</button> : <><button className="fc-secondary" onClick={() => handleOpenAction('update', row)}>Thời hạn</button><button className="fc-secondary" onClick={() => handleOpenAction('revoke', row)}>Thu hồi</button></>}</div></td></> : tab === 'keys' ? <><td><strong>{row.label}</strong><small>{row._id}</small>{row.usedBy && <small>Người dùng: {row.usedEmail || row.usedBy}<br />{date(row.usedAt)}</small>}</td><td><span className={`fc-status fc-status-${row.status.toLowerCase()}`}>{row.status === 'UNUSED' && row.activateBefore && new Date(row.activateBefore) <= new Date() ? 'Hết hạn kích hoạt' : labels[row.status]}</span></td><td>{date(row.activateBefore)}</td><td>{row.accessDays ? `${row.accessDays} ngày` : 'Không giới hạn'}</td><td>{row.status === 'UNUSED' && <button className="fc-secondary" onClick={() => handleOpenAction('disable', row)}>Vô hiệu hóa</button>}</td></> : <><td>{date(row.createdAt)}</td><td>{labels[row.action] || row.action}</td><td>{row.email || row.keyId || '—'}</td><td>{row.actorId}</td><td>{row.reason || '—'}</td></>}
       </tr>)}</tbody></table></div>}
       <div className="fc-pagination"><span>{listing && !loading ? `${listing.total} kết quả · Trang ${listing.page}/${listing.pages}` : ''}</span><button className="fc-secondary" disabled={loading || page <= 1} onClick={() => handlePage(page - 1)}>Trước</button><button className="fc-secondary" disabled={loading || !listing || page >= listing.pages} onClick={() => handlePage(page + 1)}>Sau</button></div>
-    </section>
+    </section>}
     <dialog ref={dialogRef} className="fc-access fc-dialog" onCancel={event => { if (busy) event.preventDefault(); else setAction(null); }}><form onSubmit={handleConfirm}><div className="fc-dialog-heading"><h2>{actionTitle}</h2><button type="button" className="fc-secondary" aria-label="Đóng" onClick={handleCloseAction} disabled={busy}><X size={17} /></button></div><p>{action?.row.email || action?.row.label}</p>
       {['update', 'restore'].includes(action?.kind) && <><label htmlFor="fc-action-expiry">Hết hạn quyền mới (để trống: không giới hạn)</label><input id="fc-action-expiry" type="datetime-local" value={actionExpiry} onChange={event => setActionExpiry(event.target.value)} disabled={busy} /></>}
       {action?.kind !== 'disable' && <><label htmlFor="fc-action-reason">Lý do / ghi chú</label><textarea id="fc-action-reason" value={actionReason} onChange={event => setActionReason(event.target.value)} maxLength={500} rows={3} disabled={busy} /></>}

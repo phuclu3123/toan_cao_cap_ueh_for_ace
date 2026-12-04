@@ -1,0 +1,84 @@
+import { useContext, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, BookOpen, CircleHelp, FileCheck2, GraduationCap, MessageSquareText, Users, X } from 'lucide-react';
+import { LanguageContext } from '../../App';
+import { safeLocalStorage } from '../../utils/safeStorage';
+import useCourseCatalog from '../../hooks/useCourseCatalog';
+import './guide-welcome.css';
+
+const SEEN_KEY = 'm4a:guide-welcome:2026-12-v1';
+const entryPages = new Set(['/', '/courses', '/resources', '/blog', '/community', '/about']);
+const competingOverlay = '#app-boot, .cookie-banner, dialog[open], .auth-modal-overlay, .search-overlay, .mobile-drawer.open, .brand-loader, .modal-overlay';
+const shortcuts = [
+  { slug: 'tham-gia-lop', icon: Users, title: 'Vào lớp học riêng', en: 'Join your class' },
+  { slug: 'nop-bai-viet-tay', icon: FileCheck2, title: 'Làm bài & nộp tự luận', en: 'Take an exam and upload work' },
+  { slug: 'xem-diem-loi-chua', icon: MessageSquareText, title: 'Xem điểm & lời chữa', en: 'Read grades and feedback' },
+];
+
+function WelcomeDialog({ onClose }) {
+  const ref = useRef(null), previousFocus = useRef(null);
+  const { language } = useContext(LanguageContext), en = language === 'en';
+  const { courses } = useCourseCatalog();
+  const course = courses.find(item => item.id === 'tu-hoc-toan-cao-cap');
+  const isFree = course?.isFree && !course.isClosed;
+  useEffect(() => {
+    const dialog = ref.current, overflow = document.body.style.overflow;
+    previousFocus.current = document.activeElement;
+    dialog.showModal(); document.body.style.overflow = 'hidden';
+    dialog.querySelector('h2')?.focus({ preventScroll: true });
+    return () => {
+      dialog.close(); document.body.style.overflow = overflow;
+      if (previousFocus.current?.isConnected) previousFocus.current.focus({ preventScroll: true });
+    };
+  }, []);
+  const close = () => { ref.current?.close(); onClose(); };
+  return createPortal(<dialog ref={ref} className="m4a-welcome" aria-labelledby="m4a-welcome-title" aria-describedby="m4a-welcome-summary"
+    onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
+    <header className="m4a-welcome-header"><div><img src="/images/brand/aim4a-mark.png" alt="" width="34" height="34"/><span>{en ? 'YOUR M4A GUIDE' : 'HƯỚNG DẪN M4A'}</span></div><button type="button" className="m4a-welcome-close" aria-label={en ? 'Close introduction' : 'Đóng thông báo giới thiệu'} onClick={close}><X size={21}/></button></header>
+    <div className="m4a-welcome-content">
+      <section className="m4a-welcome-guide">
+        <h2 id="m4a-welcome-title" tabIndex="-1">{en ? <>New to M4A?<br/>Start here.</> : <>Mới đến M4A?<br/>Bắt đầu từ đây.</>}</h2>
+        <p id="m4a-welcome-summary">{en ? 'Learn your way around courses, practice and private classes with our step-by-step guide.' : 'Học, luyện đề hay tham gia lớp riêng — tìm đúng tính năng và làm theo từng bước trong hướng dẫn mới.'}</p>
+        <div className="m4a-welcome-shortcuts">{shortcuts.map(item => {
+          const Icon = item.icon;
+          return <Link key={item.slug} to={`/huong-dan/${item.slug}`} onClick={close}><Icon size={18}/><span>{en ? item.en : item.title}</span><ArrowRight size={15}/></Link>;
+        })}</div>
+        <Link className="m4a-welcome-primary" to="/huong-dan" onClick={close}><BookOpen size={18}/>{en ? 'Explore the guide' : 'Khám phá hướng dẫn'}<ArrowRight size={18}/></Link>
+      </section>
+      <aside className="m4a-welcome-course">
+        <div className="m4a-welcome-course-art"><img src="/images/courses/calculus.svg" alt="" width="640" height="400"/>{isFree && <span>{en ? 'FREE TO LEARN' : 'HỌC MIỄN PHÍ'}</span>}</div>
+        <div className="m4a-welcome-course-copy"><span className="m4a-welcome-course-label"><GraduationCap size={16}/>{isFree ? en ? 'Free for the community' : 'Miễn phí cho cộng đồng' : en ? 'Video lessons' : 'Bài giảng video'}</span><h3>{en ? 'Self-study Advanced Mathematics' : 'Tự học Toán cao cấp'}</h3><p>{en ? 'Build your foundations with structured video lessons.' : 'Từ nền tảng đến ứng dụng, học theo từng bài giảng video.'}</p><Link to="/course/tu-hoc-toan-cao-cap" onClick={close}>{isFree ? en ? 'Explore the free course' : 'Xem khóa học miễn phí' : en ? 'Explore the course' : 'Khám phá khóa học'}<ArrowRight size={16}/></Link></div>
+      </aside>
+    </div>
+    <footer className="m4a-welcome-footer"><CircleHelp size={16}/><span>{en ? 'The guide is always available in the menu and the ? button.' : 'Bạn luôn có thể mở hướng dẫn từ menu hoặc nút ? trên thanh điều hướng.'}</span></footer>
+  </dialog>, document.body);
+}
+
+export default function GuideWelcome() {
+  const location = useLocation();
+  const [dismissed, setDismissed] = useState(() => safeLocalStorage.getItem(SEEN_KEY) === '1');
+  const [open, setOpen] = useState(false);
+  const eligible = entryPages.has(location.pathname);
+  useEffect(() => {
+    if (dismissed || open || !eligible) return;
+    let timer;
+    const blocked = () => document.visibilityState !== 'visible' || Boolean(document.querySelector(competingOverlay));
+    const schedule = () => {
+      if (blocked()) { clearTimeout(timer); timer = undefined; return; }
+      if (timer) return;
+      timer = setTimeout(() => { timer = undefined; if (!blocked()) setOpen(true); }, 1800);
+    };
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open'] });
+    document.addEventListener('visibilitychange', schedule); schedule();
+    return () => { clearTimeout(timer); observer.disconnect(); document.removeEventListener('visibilitychange', schedule); };
+  }, [dismissed, open, eligible, location.pathname]);
+  useEffect(() => {
+    const sync = event => { if (event.key === SEEN_KEY && event.newValue === '1') { setDismissed(true); setOpen(false); } };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  const close = () => { safeLocalStorage.setItem(SEEN_KEY, '1'); setDismissed(true); setOpen(false); };
+  return open && eligible && !dismissed ? <WelcomeDialog onClose={close}/> : null;
+}

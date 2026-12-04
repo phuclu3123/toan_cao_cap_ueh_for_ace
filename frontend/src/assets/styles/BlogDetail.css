@@ -3,7 +3,7 @@
   --article-muted: #637069;
   --article-line: #dfe5e1;
   --article-paper: #ffffff;
-  --article-canvas: #f4f6f3;
+  --article-canvas: var(--ui-canvas);
   --article-soft: #f0f5f1;
   --article-accent: #176b4a;
   --article-accent-dark: #0e4e35;
@@ -13,9 +13,7 @@
   --article-danger: #a23f3f;
   --article-danger-pale: #fbeceb;
   --article-shadow: 0 26px 70px rgba(28, 45, 36, 0.1);
-  background:
-    radial-gradient(circle at 92% 7%, rgba(38, 113, 79, 0.08), transparent 23rem),
-    var(--article-canvas);
+  background: var(--article-canvas);
   color: var(--article-ink);
   overflow-x: clip;
 }

@@ -10,10 +10,7 @@
   overflow: hidden;
   padding: clamp(7.5rem, 11vw, 9.5rem) 1.25rem clamp(4rem, 8vw, 7rem);
   color: var(--profile-ink);
-  background:
-    radial-gradient(circle at 84% 8%, rgba(80, 161, 132, 0.12), transparent 25rem),
-    radial-gradient(circle at 5% 44%, rgba(210, 170, 91, 0.1), transparent 23rem),
-    #f7f5ef;
+  background: var(--ui-canvas);
 }
 
 .profile-page::before {

@@ -14,6 +14,7 @@ import GoogleAuthTab from './pages/GoogleAuthTab';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import ContactLauncher from './components/layout/ContactLauncher';
+import GuideWelcome from './features/help/GuideWelcome';
 import ScrollManager from './components/layout/ScrollManager';
 import AppBootLifecycle from './components/layout/AppBootLifecycle';
 import MotionOrchestrator from './components/layout/MotionOrchestrator';
@@ -44,6 +45,9 @@ const CourseCommerceAdmin = safeLazy(() => import('./pages/CourseCommerceAdmin')
 const NotificationSettings = safeLazy(() => import('./pages/NotificationSettings'));
 const NotificationAdmin = safeLazy(() => import('./pages/NotificationAdmin'));
 const ClassroomPage = safeLazy(() => import('./features/classroom/ClassroomPage'));
+const HelpCenter = safeLazy(() => import('./features/help/HelpCenter'));
+const FlashcardJoin = safeLazy(() => import('./pages/FlashcardJoin'));
+const StudyCheatsheet = safeLazy(() => import('./pages/StudyCheatsheet'));
 const PurchaseTerms = safeLazy(() => import('./pages/PurchaseTerms'));
 import { safeLocalStorage } from './utils/safeStorage';
 import useThemePreference from './hooks/useThemePreference';
@@ -130,10 +134,11 @@ function Layout() {
   const navigate = useNavigate();
   const isStudyPage = location.pathname === '/flashcards';
   const isCommunityPage = location.pathname === '/community' || location.pathname.startsWith('/community/');
-  const [studyHeaderHidden, setStudyHeaderHidden] = useState(false);
+  const isCheatsheetPage = location.pathname === '/flashcards/cheatsheet';
   const isGiftPage = location.pathname === '/20-10';
   const isExamPage = location.pathname.startsWith('/exam/');
   const isClassroomPage = location.pathname === '/classroom' || location.pathname.startsWith('/classroom/');
+  const isHelpPage = location.pathname === '/huong-dan' || location.pathname.startsWith('/huong-dan/');
 
   useEffect(() => {
     const legacyHash = window.location.hash;
@@ -143,48 +148,25 @@ function Layout() {
     navigate(legacyTarget, { replace: true });
   }, [navigate]);
 
-  const showHeaderFooter = !isGiftPage && !isExamPage;
-
-  useEffect(() => {
-    if (!isStudyPage) return;
-    let previousY = window.scrollY;
-    let frame = 0;
-    const handleScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const currentY = Math.max(0, window.scrollY);
-        if (document.querySelector('.header-wrapper')?.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) {
-          setStudyHeaderHidden(false);
-          previousY = currentY;
-          return;
-        }
-        if (currentY < 100) setStudyHeaderHidden(false);
-        else if (Math.abs(currentY - previousY) > 10) setStudyHeaderHidden(currentY > previousY);
-        if (Math.abs(currentY - previousY) > 10 || currentY < 100) previousY = currentY;
-      });
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => { window.removeEventListener('scroll', handleScroll); window.cancelAnimationFrame(frame); };
-  }, [isStudyPage]);
+  const showHeaderFooter = !isGiftPage && !isExamPage && !isCheatsheetPage;
 
   return (
     <CommunityProvider>
-      <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isStudyPage && studyHeaderHidden ? ' study-header-hidden' : ''}`} data-space={routeVisualSpace(location.pathname)}>
-        {!isClassroomPage && <div className="route-night-atmosphere" aria-hidden="true"/>}
+      <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isCheatsheetPage ? ' cheatsheet-route' : ''}`} data-space={routeVisualSpace(location.pathname)}>
+        {!isClassroomPage && !isHelpPage && !isCheatsheetPage && <div className="route-night-atmosphere" aria-hidden="true"/>}
         <ScrollManager />
         <MotionOrchestrator />
-        {showHeaderFooter && <Navbar />}
+        {(showHeaderFooter || isCheatsheetPage) && <Navbar authenticationOnly={isCheatsheetPage} />}
         <main id="main-content" className="main-content" tabIndex="-1">
           <span className="scroll-replay-top" data-scroll-replay-top aria-hidden="true"/>
           <PageTransition />
         </main>
-        <GlobalPlayer />
-        <CheckoutSessionDock />
-        {showHeaderFooter && !isClassroomPage && <ContactLauncher />}
-        {showHeaderFooter && !isClassroomPage && <Footer />}
+        {!isCheatsheetPage && <GlobalPlayer />}
+        {!isCheatsheetPage && <CheckoutSessionDock />}
+        {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <ContactLauncher />}
+        {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <Footer />}
         {showHeaderFooter && <CookieConsent />}
+        {showHeaderFooter && <GuideWelcome />}
       </div>
     </CommunityProvider>
   );
@@ -310,6 +292,9 @@ const router = createBrowserRouter([
       {path:'notifications/settings',element:<Suspense fallback={<BrandLoader label="Đang tải tùy chọn thông báo…"/>}><NotificationSettings/></Suspense>},
       {path:'notifications/admin',element:<Suspense fallback={<BrandLoader label="Đang tải quản trị email…"/>}><NotificationAdmin/></Suspense>},
       {path:'classroom/*',element:<Suspense fallback={<BrandLoader label="Đang mở lớp học riêng…"/>}><ClassroomPage/></Suspense>},
+      {path:'huong-dan/:slug?',element:<Suspense fallback={<BrandLoader label="Đang mở hướng dẫn sử dụng…"/>}><HelpCenter/></Suspense>},
+      {path:'flashcards/join/:token',element:<Suspense fallback={<BrandLoader label="Đang mở lời mời ôn tập…"/>}><FlashcardJoin/></Suspense>},
+      {path:'flashcards/cheatsheet',element:<Suspense fallback={<BrandLoader label="Đang mở sổ công thức…"/>}><StudyCheatsheet/></Suspense>},
       {
         path: 'purchase-terms',
         element: <Suspense fallback={<BrandLoader label="Đang tải điều khoản mua…" />}><PurchaseTerms /></Suspense>

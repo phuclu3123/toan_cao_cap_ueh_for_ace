@@ -1,0 +1,1387 @@
+{
+  "courses-catalog-user": {
+    "src": "/images/help/steps/courses-catalog-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/courses",
+    "capturedAt": "2026-12-04T08:33:45.246Z"
+  },
+  "study-topics": {
+    "src": "/images/help/steps/study-topics.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Tìm tên chuyên đề trong danh mục học tập.",
+        "x": 202.59921264648438,
+        "y": 205.34722900390625,
+        "width": 204.0079345703125,
+        "height": 44.345245361328125
+      },
+      {
+        "number": 2,
+        "label": "Chọn một chuyên đề để mở nội dung và các chế độ ôn tập.",
+        "x": 194.60317993164062,
+        "y": 265.6845397949219,
+        "width": 220,
+        "height": 64.83132934570312
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T10:35:21.917Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exams-overview-user": {
+    "src": "/images/help/steps/exams-overview-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exams",
+    "capturedAt": "2026-12-04T09:40:50.924Z",
+    "captureMethod": "native-document-clip"
+  },
+  "login-user": {
+    "src": "/images/help/steps/login-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:42:23.246Z",
+    "captureMethod": "native-document-clip"
+  },
+  "register-user": {
+    "src": "/images/help/steps/register-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:42:29.923Z",
+    "captureMethod": "native-document-clip"
+  },
+  "navigation-user-menu": {
+    "src": "/images/help/steps/navigation-user-menu.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Các lối vào trong menu tài khoản",
+        "x": 1202.1627197265625,
+        "y": 84.98016357421875,
+        "width": 289.9901123046875,
+        "height": 556.5377197265625
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:48:14.310Z",
+    "captureMethod": "native-document-clip"
+  },
+  "account-profile-user": {
+    "src": "/images/help/steps/account-profile-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/account",
+    "capturedAt": "2026-12-04T09:17:06.163Z",
+    "captureMethod": "native-document-clip"
+  },
+  "account-avatar-editor-user": {
+    "src": "/images/help/steps/account-avatar-editor-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/account",
+    "capturedAt": "2026-12-04T09:17:18.083Z",
+    "captureMethod": "native-document-clip"
+  },
+  "forgot-password-user": {
+    "src": "/images/help/steps/forgot-password-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:42:36.771Z",
+    "captureMethod": "native-document-clip"
+  },
+  "course-free-activation-entry-user": {
+    "src": "/images/help/steps/course-free-activation-entry-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T08:57:34.219Z"
+  },
+  "course-free-activation-form-user": {
+    "src": "/images/help/steps/course-free-activation-form-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T08:58:46.621Z"
+  },
+  "course-free-activation-success-user": {
+    "src": "/images/help/steps/course-free-activation-success-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:00:45.083Z"
+  },
+  "payment-demo-course-entry": {
+    "src": "/images/help/steps/payment-demo-course-entry.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:11:53.234Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "payment-demo-details": {
+    "src": "/images/help/steps/payment-demo-details.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:12:07.798Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "payment-demo-coupon": {
+    "src": "/images/help/steps/payment-demo-coupon.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:12:14.947Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "payment-demo-consent": {
+    "src": "/images/help/steps/payment-demo-consent.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:12:20.771Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "payment-demo-qr": {
+    "src": "/images/help/steps/payment-demo-qr.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Quét QR của đơn đang mở",
+        "x": 935.8829956054688,
+        "y": 318.3035888671875,
+        "width": 217.99603271484375,
+        "height": 217.99603271484375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:13:31.800Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "payment-demo-success-result": {
+    "src": "/images/help/steps/payment-demo-success-result.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/payment/result",
+    "capturedAt": "2026-12-04T09:13:52.049Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "course-activation-key-user": {
+    "src": "/images/help/steps/course-activation-key-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T08:58:41.150Z"
+  },
+  "course-key-demo-input": {
+    "src": "/images/help/steps/course-key-demo-input.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:14:09.072Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "course-key-demo-success": {
+    "src": "/images/help/steps/course-key-demo-success.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:14:14.565Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "account-courses-user": {
+    "src": "/images/help/steps/account-courses-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/account",
+    "capturedAt": "2026-12-04T09:15:15.711Z",
+    "captureMethod": "native-document-clip"
+  },
+  "account-payment-recovery-user": {
+    "src": "/images/help/steps/account-payment-recovery-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/account",
+    "capturedAt": "2026-12-04T09:15:21.857Z",
+    "captureMethod": "native-document-clip"
+  },
+  "course-curriculum-user": {
+    "src": "/images/help/steps/course-curriculum-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T08:33:57.107Z"
+  },
+  "course-player-settings-user": {
+    "src": "/images/help/steps/course-player-settings-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:50:11.702Z",
+    "captureMethod": "native-document-clip"
+  },
+  "course-player-playlist-user": {
+    "src": "/images/help/steps/course-player-playlist-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:50:19.867Z",
+    "captureMethod": "native-document-clip"
+  },
+  "course-player-resume-user": {
+    "src": "/images/help/steps/course-player-resume-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/tu-hoc-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:51:20.614Z",
+    "captureMethod": "native-document-clip"
+  },
+  "payment-demo-pending-result": {
+    "src": "/images/help/steps/payment-demo-pending-result.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/payment/result",
+    "capturedAt": "2026-12-04T09:13:44.792Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "payment-demo-expired": {
+    "src": "/images/help/steps/payment-demo-expired.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/course/thuc-chien-k51",
+    "capturedAt": "2026-12-04T09:13:37.588Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "providerTransaction": false,
+      "courseId": "thuc-chien-k51",
+      "note": "User-authorized mock data; QR is non-payable."
+    }
+  },
+  "study-access-demo-input": {
+    "src": "/images/help/steps/study-access-demo-input.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Nhập mã Flashcard được cấp",
+        "x": 1079.0377197265625,
+        "y": 494.8710632324219,
+        "width": 378.482177734375,
+        "height": 43.978179931640625
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:38:23.694Z",
+    "captureMethod": "native-document-clip",
+    "provenance": {
+      "kind": "local-fixture",
+      "interface": "shipped-app",
+      "note": "Unassigned access state only. No account permissions were changed."
+    }
+  },
+  "study-access-revoked-user": {
+    "src": "/images/help/steps/study-access-revoked-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:19:00.605Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-theory": {
+    "src": "/images/help/steps/study-theory.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Đọc công thức cùng điều kiện áp dụng ở mục đang học.",
+        "x": 475.2281799316406,
+        "y": 384.68255615234375,
+        "width": 767.1230163574219,
+        "height": 144.24603271484375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T10:35:28.442Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-applications": {
+    "src": "/images/help/steps/study-applications.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Mở phần ứng dụng kinh tế khi chuyên đề có nội dung này.",
+        "x": 576.3988037109375,
+        "y": 338.17462158203125,
+        "width": 133.79962158203125,
+        "height": 47.99603271484375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T10:36:50.888Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-card-front": {
+    "src": "/images/help/steps/study-card-front.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Đọc câu hỏi, tự trả lời rồi bấm thẻ để lật xem lời giải.",
+        "x": 664.7916870117188,
+        "y": 358.8095397949219,
+        "width": 740.0000610351562,
+        "height": 309.9900817871094
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:17.753Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-card-back": {
+    "src": "/images/help/steps/study-card-back.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Chọn Cần học lại, Còn phân vân hoặc Đã hiểu và nhớ sau khi đối chiếu lời giải.",
+        "x": 664.7916870117188,
+        "y": 724.9801635742188,
+        "width": 740.0000610351562,
+        "height": 91.984130859375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:23.844Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-card-filters": {
+    "src": "/images/help/steps/study-card-filters.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Lọc thẻ đến lịch ôn, thẻ đã đánh dấu hoặc tìm theo nội dung.",
+        "x": 471.4186706542969,
+        "y": 284.83135986328125,
+        "width": 1126.7461242675781,
+        "height": 76.32937622070312
+      },
+      {
+        "number": 2,
+        "label": "Đánh dấu thẻ để tìm lại trong nhóm Đã đánh dấu.",
+        "x": 1368.7996826171875,
+        "y": 389.1567687988281,
+        "width": 35.9920654296875,
+        "height": 35.9920654296875
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:30.743Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-quiz-question": {
+    "src": "/images/help/steps/study-quiz-question.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:36.714Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-quiz-explanation": {
+    "src": "/images/help/steps/study-quiz-explanation.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:42.702Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-quiz-result": {
+    "src": "/images/help/steps/study-quiz-result.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Kết quả tự kiểm tra của lượt vừa làm.",
+        "x": 471.4186706542969,
+        "y": 259.1567687988281,
+        "width": 1126.7461242675781,
+        "height": 67.20236206054688
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:49.467Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-progress": {
+    "src": "/images/help/steps/study-progress.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:44:54.747Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-personal-editor": {
+    "src": "/images/help/steps/study-personal-editor.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:45:06.379Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-personal-preview": {
+    "src": "/images/help/steps/study-personal-preview.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Kiểm tra câu hỏi, công thức và điều kiện trước khi lưu.",
+        "x": 559.4246215820312,
+        "y": 368.2440490722656,
+        "width": 702.7380981445312,
+        "height": 261.1607360839844
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:45:13.426Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-personal-delete-confirm": {
+    "src": "/images/help/steps/study-personal-delete-confirm.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Xác nhận xóa đúng thẻ, hoặc chọn Giữ lại để hủy.",
+        "x": 492.0436706542969,
+        "y": 426.359130859375,
+        "width": 1085.4961242675781,
+        "height": 60.625
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:45:25.721Z",
+    "captureMethod": "native-document-clip"
+  },
+  "study-personal-list": {
+    "src": "/images/help/steps/study-personal-list.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-04T09:45:19.453Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exams-search-user": {
+    "src": "/images/help/steps/exams-search-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Tìm khóa hoặc mã đề",
+        "x": 1241.9146728515625,
+        "y": 280.7043762207031,
+        "width": 294.2362060546875,
+        "height": 22.172607421875
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exams",
+    "capturedAt": "2026-12-04T09:40:55.758Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exam-practice-start-user": {
+    "src": "/images/help/steps/exam-practice-start-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Thời gian còn lại của lượt luyện",
+        "x": 1315.0496826171875,
+        "y": 29.484127044677734,
+        "width": 101.329345703125,
+        "height": 45.00992202758789
+      },
+      {
+        "number": 2,
+        "label": "Chuyển nhanh giữa các câu",
+        "x": 1259.4246826171875,
+        "y": 368.670654296875,
+        "width": 244.7320556640625,
+        "height": 93.09524536132812
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exam/k51-tonghop",
+    "capturedAt": "2026-12-04T09:41:10.960Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exam-practice-answer-user": {
+    "src": "/images/help/steps/exam-practice-answer-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Chọn đáp án của bạn",
+        "x": 325.41668701171875,
+        "y": 527.8670654296875,
+        "width": 854.7619018554688,
+        "height": 163.72027587890625
+      },
+      {
+        "number": 2,
+        "label": "Đánh dấu câu cần quay lại",
+        "x": 1062.1329345703125,
+        "y": 339.3849182128906,
+        "width": 118.045654296875,
+        "height": 39.990081787109375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exam/k51-tonghop",
+    "capturedAt": "2026-12-04T09:41:16.047Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exam-practice-submit-user": {
+    "src": "/images/help/steps/exam-practice-submit-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Kiểm tra số câu chưa làm rồi xác nhận nộp",
+        "x": 704.6032104492188,
+        "y": 265.97222900390625,
+        "width": 420.00006103515625,
+        "height": 285.19842529296875
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exam/k51-tonghop",
+    "capturedAt": "2026-12-04T09:41:30.805Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exam-practice-result-user": {
+    "src": "/images/help/steps/exam-practice-result-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Đọc thống kê của lượt luyện vừa hoàn tất",
+        "x": 840.2282104492188,
+        "y": 191.06150817871094,
+        "width": 301.98406982421875,
+        "height": 63.99803161621094
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exam/k51-tonghop",
+    "capturedAt": "2026-12-04T09:41:35.731Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exam-practice-review-user": {
+    "src": "/images/help/steps/exam-practice-review-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Bấm một câu để đối chiếu đáp án",
+        "x": 331.23016357421875,
+        "y": 325.4067687988281,
+        "width": 1166.7361450195312,
+        "height": 62.99603271484375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exam/k51-tonghop",
+    "capturedAt": "2026-12-04T09:41:47.762Z",
+    "captureMethod": "native-document-clip"
+  },
+  "exam-practice-explanation-user": {
+    "src": "/images/help/steps/exam-practice-explanation-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Đọc lời giải để hiểu nguyên nhân sai",
+        "x": 329.2261962890625,
+        "y": 611.3294067382812,
+        "width": 854.761962890625,
+        "height": 108.92852783203125
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/exam/k51-tonghop",
+    "capturedAt": "2026-12-04T09:41:41.381Z",
+    "captureMethod": "native-document-clip"
+  },
+  "resources-grid-user": {
+    "src": "/images/help/steps/resources-grid-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/resources",
+    "capturedAt": "2026-12-04T09:21:01.903Z",
+    "captureMethod": "native-document-clip"
+  },
+  "resources-search-user": {
+    "src": "/images/help/steps/resources-search-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/resources",
+    "capturedAt": "2026-12-04T09:21:12.483Z",
+    "captureMethod": "native-document-clip"
+  },
+  "document-collection-user": {
+    "src": "/images/help/steps/document-collection-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/document/ndt",
+    "capturedAt": "2026-12-04T09:21:18.601Z",
+    "captureMethod": "native-document-clip"
+  },
+  "document-reader-user": {
+    "src": "/images/help/steps/document-reader-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/document/ndt",
+    "capturedAt": "2026-12-04T09:21:23.728Z",
+    "captureMethod": "native-document-clip"
+  },
+  "document-reader-layout-user": {
+    "src": "/images/help/steps/document-reader-layout-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/document/ndt",
+    "capturedAt": "2026-12-04T09:21:29.216Z",
+    "captureMethod": "native-document-clip"
+  },
+  "blog-search-user": {
+    "src": "/images/help/steps/blog-search-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Nhập từ khóa để lọc bài viết",
+        "x": 1216.9146728515625,
+        "y": 183.15476989746094,
+        "width": 316.2401123046875,
+        "height": 22.440475463867188
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/blog",
+    "capturedAt": "2026-12-04T09:21:40.816Z",
+    "captureMethod": "native-document-clip"
+  },
+  "blog-article-navigation-user": {
+    "src": "/images/help/steps/blog-article-navigation-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Đi thẳng tới phần cần đọc",
+        "x": 265.8035888671875,
+        "y": 91.99404907226562,
+        "width": 285.9920654296875,
+        "height": 353.02581787109375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/blog/lo-trinh-on-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:21:53.557Z",
+    "captureMethod": "native-document-clip"
+  },
+  "blog-comment-user": {
+    "src": "/images/help/steps/blog-comment-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Viết phản hồi về nội dung bài",
+        "x": 695.0496215820312,
+        "y": 596.8452758789062,
+        "width": 761.4782104492188,
+        "height": 145.01983642578125
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/blog/lo-trinh-on-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:21:59.472Z",
+    "captureMethod": "native-document-clip"
+  },
+  "blog-related-user": {
+    "src": "/images/help/steps/blog-related-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/blog/lo-trinh-on-toan-cao-cap",
+    "capturedAt": "2026-12-04T09:22:06.872Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-filters-user": {
+    "src": "/images/help/steps/community-filters-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Lọc câu hỏi theo nhu cầu",
+        "x": 394.79168701171875,
+        "y": 657.0238037109375,
+        "width": 1031.9940795898438,
+        "height": 67.7877197265625
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:39:00.871Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-create-question-user": {
+    "src": "/images/help/steps/community-create-question-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Viết tiêu đề rõ nội dung cần hỏi",
+        "x": 462.0535888671875,
+        "y": 283.3928527832031,
+        "width": 889.8511962890625,
+        "height": 47.99603271484375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:39:06.509Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-math-tools-user": {
+    "src": "/images/help/steps/community-math-tools-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Chọn công thức và ký hiệu toán",
+        "x": 465.86309814453125,
+        "y": 436.577392578125,
+        "width": 897.4702758789062,
+        "height": 103.234130859375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:39:17.611Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-attachments-tags-user": {
+    "src": "/images/help/steps/community-attachments-tags-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Gắn chủ đề giúp tìm lại bài",
+        "x": 1068.6309814453125,
+        "y": 493.4821472167969,
+        "width": 282.073486328125,
+        "height": 15.873016357421875
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:39:23.906Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-question-detail-user": {
+    "src": "/images/help/steps/community-question-detail-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Lưu bài để ôn lại",
+        "x": 318.4226379394531,
+        "y": 546.5079345703125,
+        "width": 41.994049072265625,
+        "height": 41.99407958984375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community/ueh-algebra-matrix-inverse-cramer",
+    "capturedAt": "2026-12-04T09:39:54.492Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-answer-composer-user": {
+    "src": "/images/help/steps/community-answer-composer-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Kiểm tra nội dung trước khi gửi lời giải",
+        "x": 1379.71240234375,
+        "y": 719.9702758789062,
+        "width": 128.2637939453125,
+        "height": 43.99798583984375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community/ueh-algebra-matrix-inverse-cramer",
+    "capturedAt": "2026-12-04T09:40:04.692Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-saved-list-user": {
+    "src": "/images/help/steps/community-saved-list-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Mở danh sách bài đã lưu",
+        "x": 644.7718505859375,
+        "y": 519.4742431640625,
+        "width": 848.015869140625,
+        "height": 48.63092041015625
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community/saved",
+    "capturedAt": "2026-12-04T09:40:17.973Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-cheatsheet-user": {
+    "src": "/images/help/steps/community-cheatsheet-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:39:34.223Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-cheatsheet-search-user": {
+    "src": "/images/help/steps/community-cheatsheet-search-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Tra nhanh công thức",
+        "x": 522.172607421875,
+        "y": 214.98016357421875,
+        "width": 778.373046875,
+        "height": 16.5079345703125
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:39:39.662Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-report-form-user": {
+    "src": "/images/help/steps/community-report-form-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Chọn lý do và nêu thông tin cụ thể",
+        "x": 671.6270141601562,
+        "y": 48.63095474243164,
+        "width": 470.72418212890625,
+        "height": 730.9722557067871
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community/ueh-algebra-matrix-inverse-cramer",
+    "capturedAt": "2026-12-04T09:40:11.917Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-profile-user": {
+    "src": "/images/help/steps/community-profile-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community/saved",
+    "capturedAt": "2026-12-04T09:40:22.721Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-badges-user": {
+    "src": "/images/help/steps/community-badges-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Theo dõi đóng góp và cột mốc",
+        "x": 644.7718505859375,
+        "y": 215.98214721679688,
+        "width": 848.015869140625,
+        "height": 48.630950927734375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community/saved",
+    "capturedAt": "2026-12-04T09:40:29.809Z",
+    "captureMethod": "native-document-clip"
+  },
+  "community-leaderboard-user": {
+    "src": "/images/help/steps/community-leaderboard-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/community",
+    "capturedAt": "2026-12-04T09:40:43.889Z",
+    "captureMethod": "native-document-clip"
+  },
+  "navigation-search-dialog": {
+    "src": "/images/help/steps/navigation-search-dialog.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:20:09.810Z",
+    "captureMethod": "native-document-clip"
+  },
+  "navigation-search-results": {
+    "src": "/images/help/steps/navigation-search-results.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/resources",
+    "capturedAt": "2026-12-04T09:20:17.795Z",
+    "captureMethod": "native-document-clip"
+  },
+  "navigation-notifications-user": {
+    "src": "/images/help/steps/navigation-notifications-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:19:25.736Z",
+    "captureMethod": "native-document-clip"
+  },
+  "notification-preferences-user": {
+    "src": "/images/help/steps/notification-preferences-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/notifications/settings",
+    "capturedAt": "2026-12-04T09:19:32.698Z",
+    "captureMethod": "native-document-clip"
+  },
+  "notification-preferences-save-user": {
+    "src": "/images/help/steps/notification-preferences-save-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/notifications/settings",
+    "capturedAt": "2026-12-04T09:19:38.283Z",
+    "captureMethod": "native-document-clip"
+  },
+  "navigation-theme-menu": {
+    "src": "/images/help/steps/navigation-theme-menu.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:19:45.272Z",
+    "captureMethod": "native-document-clip"
+  },
+  "navigation-language-menu": {
+    "src": "/images/help/steps/navigation-language-menu.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:19:54.354Z",
+    "captureMethod": "native-document-clip"
+  },
+  "privacy-cookie-options": {
+    "src": "/images/help/steps/privacy-cookie-options.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:20:40.650Z",
+    "captureMethod": "native-document-clip"
+  },
+  "support-launcher-user": {
+    "src": "/images/help/steps/support-launcher-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:20:26.686Z",
+    "captureMethod": "native-document-clip"
+  },
+  "support-consultation-user": {
+    "src": "/images/help/steps/support-consultation-user.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/",
+    "capturedAt": "2026-12-04T09:20:32.883Z",
+    "captureMethod": "native-document-clip"
+  }
+}

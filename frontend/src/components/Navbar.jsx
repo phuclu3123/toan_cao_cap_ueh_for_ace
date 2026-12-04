@@ -2,7 +2,7 @@ import { useCallback, useState, useEffect, useContext, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu, X, User, LogIn, PlusCircle, Loader2, CheckCircle2,
-  Globe, Search, ChevronDown, ChevronRight, BookOpen, LogOut, Bookmark, MessageSquare
+  Globe, Search, ChevronDown, ChevronRight, BookOpen, LogOut, Bookmark, MessageSquare, CircleHelp
 } from 'lucide-react';
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 import { useGoogleOneTapLogin } from '@react-oauth/google';
@@ -37,6 +37,7 @@ import { translations } from '../utils/translations';
 import SearchModal from './modals/SearchModal';
 import UploadModal from './modals/UploadModal';
 import AuthModal from './modals/AuthModal';
+import GuideNavigation from './layout/GuideNavigation';
 
 const PROFESSOR_NAMES = {
   pnta: 'Thầy Phan Ngô Tuấn Anh',
@@ -102,7 +103,7 @@ function GoogleOneTapBridge({ disabled, onSuccess }) {
   return null;
 }
 
-export default function Navbar() {
+export default function Navbar({ authenticationOnly = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const mobileToggleRef = useRef(null);
   const mobileDrawerRef = useRef(null);
@@ -264,8 +265,8 @@ export default function Navbar() {
     setAuthSuccessMsg('Đăng nhập GitHub thành công!');
     setShowLoginModal(false);
     showAuthProgress('success', 'Đăng nhập GitHub thành công');
-    navigate('/', { replace: true });
-  }, [clearGithubPopupWatch, navigate, setLoggedInUser, showAuthProgress]);
+    if (!location.pathname.startsWith('/flashcards')) navigate('/', { replace: true });
+  }, [clearGithubPopupWatch, navigate, setLoggedInUser, showAuthProgress, location.pathname]);
 
   useEffect(() => {
     const handleMessage = (event) => {
@@ -798,7 +799,7 @@ export default function Navbar() {
             setAuthSuccessMsg('Đăng nhập GitHub thành công!');
             setShowLoginModal(false);
             showAuthProgress('success', 'Đăng nhập GitHub thành công');
-            navigate('/', { replace: true });
+            if (!location.pathname.startsWith('/flashcards')) navigate('/', { replace: true });
           } else {
             const errorMsg = data.message || 'Lỗi lấy token từ GitHub.';
             if (notifyGithubOpener({
@@ -1237,7 +1238,7 @@ export default function Navbar() {
         </div>
       )}
 
-      <header className={`header-wrapper ${isScrolled ? 'scrolled' : ''}`}>
+      {!authenticationOnly && <><header className={`header-wrapper ${isScrolled ? 'scrolled' : ''}`}>
         <nav className="navbar" aria-label="Điều hướng chính">
           {/* Reading Progress Bar attached to Navbar Header (Blog Detail Page Only) */}
           {isBlogDetailPage && (
@@ -1270,12 +1271,13 @@ export default function Navbar() {
               <Link to="/exams" className={`nav-link-item ${isActivePath('/exams') ? 'active' : ''}`} aria-current={isActivePath('/exams') ? 'page' : undefined} onClick={handleNavClick}>{t.nav.exams}</Link>
               <Link to="/flashcards" className={`nav-link-item ${isActivePath('/flashcards') ? 'active' : ''}`} aria-current={isActivePath('/flashcards') ? 'page' : undefined} onClick={handleNavClick}>{t.nav.flashcards || 'Thẻ ôn tập'}</Link>
               <Link to="/blog" className={`nav-link-item ${isActivePath('/blog') ? 'active' : ''}`} aria-current={isActivePath('/blog') ? 'page' : undefined} onClick={handleNavClick}>{t.nav.blog}</Link>
-              <Link to="/20-10" className={`nav-link-item rose-link ${location.pathname === '/20-10' ? 'active' : ''}`} aria-current={location.pathname === '/20-10' ? 'page' : undefined} onClick={handleNavClick}>{t.nav.gift}</Link>
+              <GuideNavigation key={location.pathname} language={language} onNavigate={handleNavClick}/>
             </div>
 
             {/* Theme & Language Controls */}
             <div className="nav-controls">
               <NotificationDropdown />
+              <Link to="/huong-dan" className="control-btn" aria-label="Hướng dẫn sử dụng M4A" title="Hướng dẫn sử dụng" onClick={handleNavClick}><CircleHelp size={18}/></Link>
 
               <button
                 type="button"
@@ -1508,7 +1510,7 @@ export default function Navbar() {
               <Link to="/exams" className={`mobile-link-item ${isActivePath('/exams') ? 'active' : ''}`} aria-current={isActivePath('/exams') ? 'page' : undefined} onClick={handleNavClick}>{t.nav.exams}</Link>
               <Link to="/flashcards" className={`mobile-link-item ${isActivePath('/flashcards') ? 'active' : ''}`} aria-current={isActivePath('/flashcards') ? 'page' : undefined} onClick={handleNavClick}>{t.nav.flashcards || 'Thẻ ôn tập'}</Link>
               <Link to="/blog" className={`mobile-link-item ${isActivePath('/blog') ? 'active' : ''}`} aria-current={isActivePath('/blog') ? 'page' : undefined} onClick={handleNavClick}>{t.nav.blog}</Link>
-              <Link to="/20-10" className={`mobile-link-item rose-link ${location.pathname === '/20-10' ? 'active' : ''}`} aria-current={location.pathname === '/20-10' ? 'page' : undefined} onClick={handleNavClick}>{t.nav.gift}</Link>
+              <GuideNavigation key={location.pathname} mobile language={language} onNavigate={handleNavClick}/>
 
               {/* Mobile theme & language controls */}
               <div className="mobile-controls-row">
@@ -1596,6 +1598,7 @@ export default function Navbar() {
         handleUploadSubmit={handleUploadSubmit}
       />
 
+      </>}
       <AuthModal
         showLoginModal={showLoginModal}
         setShowLoginModal={setShowLoginModal}

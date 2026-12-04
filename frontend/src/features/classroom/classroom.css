@@ -1,6 +1,6 @@
 /* Private teaching workspace: warm frame, quiet paper, red correction ink. */
 .cr-workspace, .cr-dialog {
-  --cr-frame:#f3f0ec; --cr-paper:#fffefd; --cr-soft:#f7f5f2; --cr-ink:#242323;
+  --cr-frame:var(--ui-canvas); --cr-paper:var(--ui-paper); --cr-soft:var(--ui-soft); --cr-ink:#242323;
   --cr-muted:#65615e; --cr-line:#dcd7d1; --cr-accent:#a64b32; --cr-wash:#f4f1ed; --cr-highlight:#d97757;
   --cr-red:#b02e43; --cr-green:#336451; --cr-on-primary:#fff; --cr-primary:#262626;
   color:var(--cr-ink); font-family:inherit; font-size:14px; line-height:1.6; color-scheme:light;

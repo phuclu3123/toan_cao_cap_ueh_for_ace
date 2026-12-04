@@ -15,6 +15,7 @@ import StudyCardEditor from '../components/study/StudyCardEditor';
 import '../assets/styles/StudyWorkspace.css';
 import '../assets/styles/StudyCraft.css';
 import '../assets/styles/StudyNight.css';
+import '../assets/styles/StudyDocs.css';
 
 import { loadStudyTopic, loadStudyTopics } from '../services/studyContentService';
 import { useAuth } from '../contexts/AuthContext';
@@ -128,15 +129,15 @@ function LoadedStudyWorkspace({ topic, version, metadata, onSaved }) {
     <label className="study-search"><Search size={16} /><input aria-label="Tìm chuyên đề" placeholder="Tìm chuyên đề…" value={chapterSearch} onChange={event => setChapterSearch(event.target.value)} /></label>
     <nav className="study-chapters" aria-label="Chuyên đề ôn tập">{matchingTopics.map(item => <button key={item.id} className={item.id === topic.id ? 'is-active' : ''} onClick={() => handleNavigate(mode, item.id)} aria-current={item.id === topic.id ? 'page' : undefined}><span className="study-chapter-number">{String(item.order).padStart(2, '0')}</span><span>{item.shortTitle}<small>{item.category}</small></span>{item.id === topic.id && <ChevronRight size={14} />}</button>)}{matchingTopics.length === 0 && <p className="study-muted study-search-empty">Không có chuyên đề phù hợp.</p>}</nav>
   </>;
-  return <div className="study-workspace" data-study-mode={mode}>
-    <div className="study-topline"><Link to="/courses"><ArrowLeft size={15} /> Học tập</Link><span>Không gian ôn tập Toán cao cấp</span></div>
+  return <div className="study-workspace study-docs" data-study-mode={mode}>
     <div className="study-shell"><aside className="study-sidebar" aria-label="Danh sách chuyên đề">
+      <Link className="study-docs-back" to="/courses"><ArrowLeft size={15}/>Học tập trên M4A</Link>
       <div className="study-sidebar-title"><BookOpen size={18} /><h2>Nội dung học tập</h2></div>
       {chapterNavigation}
       <div className="study-sidebar-note"><FileText size={17} /><p>Học từ giả thiết đến kết luận.<br />Ghi nhớ cả điều kiện áp dụng.</p></div>
     </aside><div className="study-sheet">
       <button className="study-chapter-picker mobile-only" onClick={() => setShowChapters(true)} aria-expanded={showChapters} aria-haspopup="dialog"><BookOpen size={16} /><span>Chuyên đề {String(topic.order).padStart(2, '0')} / {metadata.length}</span><ChevronDown size={16} /></button>
-      <header className="study-heading"><div><p className="study-breadcrumb">{topic.category} <span>/</span> Chuyên đề {String(topic.order).padStart(2, '0')}</p><h1>{topic.shortTitle}</h1><p className="study-muted">Hiểu bản chất. Ghi nhớ có điều kiện. Vận dụng chính xác.</p></div><div className="study-heading-actions"><button className="study-button" onClick={() => handleCreateCard()}><Plus size={16} /> Tạo thẻ</button>{currentUser?.role === 'Admin' && <details className="study-admin-tools"><summary><SlidersHorizontal size={16} /><span>Quản trị</span></summary><div><button onClick={() => setContentEditor(true)}>Biên tập học liệu</button><Link to="/admin/flashcards">Quản lý quyền Flashcard</Link></div></details>}</div></header>
+      <header className="study-heading"><div><p className="study-breadcrumb">{topic.category} <span>/</span> Chuyên đề {String(topic.order).padStart(2, '0')}</p><h1>{topic.shortTitle}</h1><p className="study-muted">Hiểu bản chất. Ghi nhớ có điều kiện. Vận dụng chính xác.</p></div><div className="study-heading-actions"><Link className="study-button study-cheatsheet-link" to="/flashcards/cheatsheet" state={{returnTo:`/flashcards?${params.toString()}`}}><FileText size={16}/>Sổ công thức</Link><button className="study-button" onClick={() => handleCreateCard()}><Plus size={16} /> Tạo thẻ</button>{currentUser?.role === 'Admin' && <details className="study-admin-tools"><summary><SlidersHorizontal size={16} /><span>Quản trị</span></summary><div><button onClick={() => setContentEditor(true)}>Biên tập học liệu</button><Link to="/admin/flashcards">Link mời & quyền Flashcard</Link></div></details>}</div></header>
       <div className="study-meta"><span>{topic.lesson.sections.length} mục ôn tập</span><span>{cards.length} thẻ ghi nhớ</span><span>{topic.quiz.length} câu tự kiểm tra</span><span className="study-storage">{savedOnDevice ? 'Lưu trên thiết bị' : 'Đang học trong phiên này'} <button onClick={openCookieSettings} aria-label="Thay đổi cách lưu dữ liệu học tập">Tùy chọn</button></span></div>
       <nav ref={modeTabsRef} className="study-tabs" aria-label="Chế độ học">{availableModes.map(({ id, label, Icon }) => <Link key={id} to={`?topic=${topic.id}&mode=${id}`} aria-current={mode === id ? 'page' : undefined}><Icon size={16} />{label}</Link>)}</nav>
       {storageError && <p className="study-notice" role="alert">Không thể lưu trên thiết bị do giới hạn trình duyệt. Hãy xuất thẻ để giữ lại.</p>}

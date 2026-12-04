@@ -5,10 +5,10 @@
    ======================================================================== */
 
 :root {
-  --bg-primary: #f4f2ec;
-  --bg-secondary: #fffdf8;
-  --bg-tertiary: #e9ede7;
-  --bg-soft: #eef1ec;
+  --bg-primary: #ffffff;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f4f4f4;
+  --bg-soft: #f6f6f6;
   --text-primary: #0b1720;
   --text-secondary: #4f5d63;
   --text-muted: #758187;
@@ -18,7 +18,7 @@
   --accent-gold: #bd8a3d;
   --border-color: rgba(11, 36, 32, 0.13);
   --border-color-hover: rgba(11, 119, 106, 0.36);
-  --glass-bg: rgba(255, 253, 248, 0.86);
+  --glass-bg: rgba(255, 255, 255, 0.94);
   --glass-border: rgba(11, 36, 32, 0.11);
   --glass-blur: blur(18px) saturate(1.12);
   --font-heading: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
@@ -65,10 +65,7 @@ body {
   min-width: 320px;
   overflow-x: clip;
   color: var(--text-primary);
-  background:
-    radial-gradient(circle at 6% 8%, rgba(13, 130, 112, 0.06), transparent 28rem),
-    radial-gradient(circle at 94% 22%, rgba(189, 138, 61, 0.055), transparent 25rem),
-    var(--bg-primary);
+  background: var(--bg-primary);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;

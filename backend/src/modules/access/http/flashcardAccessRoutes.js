@@ -3,6 +3,8 @@ import { requireAuth } from '../../identity/index.js';
 import { hasOwnerRole } from '../../identity/index.js';
 import { accessError, requireAccessDatabase, getFlashcardAccess, grantEmail, revokeAccess,
   issueKeys, redeemKey, disableKey, consumeAccessLimit, listAccessData } from '../application/flashcardAccess.js';
+import { previewFlashcardInvitation, flashcardInvitationState, createFlashcardInvitation, disableFlashcardInvitation,
+  requestFlashcardInvitation, listFlashcardInvitations, listFlashcardRequests, decideFlashcardRequests } from '../application/flashcardInvitations.js';
 
 const router = express.Router();
 router.use('/flashcard-access', requireAuth, (_req, res, next) => {
@@ -34,7 +36,38 @@ router.post('/flashcard-access/redeem', handle(async (req, res) => {
   const result = await redeemKey(req.body?.key, req.authUser);
   res.json({ success: true, ...result, access: await getFlashcardAccess(req.authUser) });
 }));
+router.get('/flashcard-invitations/:token', handle(async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  await consumeAccessLimit('invitation-preview', req.ip, 60);
+  res.json({ success: true, invitation: await previewFlashcardInvitation(req.params.token) });
+}));
+router.get('/flashcard-access/join/:token', handle(async (req, res) => {
+  res.json({ success: true, ...await flashcardInvitationState(req.params.token, req.authUser) });
+}));
+router.post('/flashcard-access/join/:token', handle(async (req, res) => {
+  await consumeAccessLimit('invitation-request', req.authUser.id, 10);
+  await requestFlashcardInvitation(req.params.token, req.authUser);
+  res.json({ success: true, ...await flashcardInvitationState(req.params.token, req.authUser) });
+}));
 router.use('/flashcard-access/admin', owner);
+router.get('/flashcard-access/admin/invitations', handle(async (req, res) => {
+  res.json({ success: true, ...await listFlashcardInvitations(req.query) });
+}));
+router.post('/flashcard-access/admin/invitations', handle(async (req, res) => {
+  await consumeAccessLimit('invitation-create', req.authUser.id, 20);
+  res.status(201).json({ success: true, invitation: await createFlashcardInvitation(req.body || {}, req.authUser) });
+}));
+router.post('/flashcard-access/admin/invitations/:id/disable', handle(async (req, res) => {
+  await consumeAccessLimit('admin-write', req.authUser.id, 60);
+  res.json({ success: true, invitation: await disableFlashcardInvitation(req.params.id, req.authUser) });
+}));
+router.get('/flashcard-access/admin/requests', handle(async (req, res) => {
+  res.json({ success: true, ...await listFlashcardRequests(req.query) });
+}));
+router.post('/flashcard-access/admin/requests/decision', handle(async (req, res) => {
+  await consumeAccessLimit('invitation-decide', req.authUser.id, 30);
+  res.json({ success: true, results: await decideFlashcardRequests(req.body || {}, req.authUser) });
+}));
 router.get('/flashcard-access/admin/:kind', handle(async (req, res) => {
   res.json({ success: true, ...await listAccessData(req.params.kind, req.query) });
 }));

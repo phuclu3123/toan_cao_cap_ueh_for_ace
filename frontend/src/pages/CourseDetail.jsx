@@ -373,7 +373,7 @@ function CourseDetailContent({ course }) {
               </button>
 
               <p className="cd-enrollment__trust">
-                {hasCourseAccess ? 'Quyền học đã được máy chủ xác nhận cho tài khoản này.' : course.isClosed ? 'Tạm đóng thanh toán. Key đã được cấp vẫn có thể kích hoạt.' : 'Mở khóa bằng thanh toán PayOS hoặc key do admin cấp.'}
+                {hasCourseAccess ? 'Quyền học đã được máy chủ xác nhận cho tài khoản này.' : course.isClosed ? 'Tạm đóng thanh toán. Key đã được cấp vẫn có thể kích hoạt.' : course.isFree ? 'Khóa học miễn phí cho cộng đồng. Đăng nhập để nhận quyền học.' : 'Mở khóa bằng thanh toán PayOS hoặc key do admin cấp.'}
               </p>
               {!hasCourseAccess && <button type="button" className="course-unlock-entry" onClick={() => { setUnlockMethod('key'); setShowEnrollment(true); }}><LockKeyhole size={16} /> Tôi có mã kích hoạt</button>}
               {isAdmin && <Link to={`/admin/courses?course=${course.id}`} className="course-unlock-entry"><ShieldCheck size={16} /> Quản trị khóa học</Link>}

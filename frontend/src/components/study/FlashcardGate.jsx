@@ -9,7 +9,7 @@ import MathRenderer from '../MathRenderer';
 import '../../assets/styles/FlashcardAccess.css';
 import '../../assets/styles/EditorialType.css';
 
-export default function FlashcardGate({ children, adminOnly = false }) {
+export default function FlashcardGate({ children, adminOnly = false, backTo = '/', backLabel = 'Trở về trang chủ' }) {
   const { currentUser, loading, sessionError, syncUserFromBackend } = useAuth();
   const identity = currentUser?.id || currentUser?.uid || '';
   const [snapshot, setSnapshot] = useState(null);
@@ -25,8 +25,8 @@ export default function FlashcardGate({ children, adminOnly = false }) {
     let cancelled = false;
     let controller;
     let running = false;
-    const refresh = async () => {
-      if (running || document.visibilityState === 'hidden') return;
+    const refresh = async ({ initial = false } = {}) => {
+      if (running || (!initial && document.visibilityState === 'hidden')) return;
       running = true;
       controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
@@ -45,7 +45,7 @@ export default function FlashcardGate({ children, adminOnly = false }) {
         if (!cancelled) setSnapshot({ identity, error: 'Chưa kiểm tra được quyền truy cập. Vui lòng thử lại.', access: { allowed: false, status: 'ERROR' } });
       } finally { clearTimeout(timeout); running = false; }
     };
-    refresh();
+    refresh({ initial: true });
     const interval = setInterval(refresh, 5000);
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
@@ -96,7 +96,7 @@ export default function FlashcardGate({ children, adminOnly = false }) {
       <span className="fc-lock-mark"><LockKeyhole size={25} strokeWidth={1.5} /></span>
       <p className="fc-eyebrow">α∫M4A / Flashcard</p>
       <h1 id="fc-lock-title">{unavailable ? 'Chưa kiểm tra được quyền' : adminOnly && !login ? 'Khu vực quản trị' : login ? 'Đăng nhập để tiếp tục' : revoked ? 'Quyền truy cập đã thu hồi' : 'Mở không gian ôn tập'}</h1>
-      <p className="fc-muted">{unavailable ? sessionError || snapshot?.error : adminOnly && !login ? 'Tài khoản này không có quyền quản trị Flashcard.' : login ? 'Đăng nhập tài khoản đã được cấp quyền hoặc để sử dụng mã kích hoạt.' : revoked ? 'Vui lòng liên hệ quản trị viên để được khôi phục quyền Flashcard.' : 'Bạn chưa được cấp quyền Flashcard hoặc quyền đã hết hạn. Nhập mã được cung cấp, hoặc liên hệ quản trị viên để cấp qua email đã đăng ký.'}</p>
+      <p className="fc-muted">{unavailable ? sessionError || snapshot?.error : adminOnly && !login ? 'Tài khoản này không có quyền quản trị Flashcard.' : login ? 'Đăng nhập tài khoản đã được cấp quyền hoặc để sử dụng mã kích hoạt.' : revoked ? 'Vui lòng liên hệ quản trị viên để được khôi phục quyền Flashcard.' : 'Bạn chưa có quyền Flashcard hoặc quyền đã hết hạn. Nhập mã được cấp, hoặc mở link mời từ quản trị viên để gửi yêu cầu tham gia.'}</p>
       {login ? <button className="fc-primary" onClick={handleLogin}>Đăng nhập <ArrowRight size={17} /></button> : unavailable ? <button className="fc-primary" onClick={handleRetry}><RefreshCw size={16} /> Thử lại</button> : !revoked && !adminOnly && <form onSubmit={handleRedeem}>
         <label htmlFor="fc-activation">Mã kích hoạt</label><div className="fc-key-input"><KeyRound size={18} /><input id="fc-activation" value={code} onChange={event => setCode(event.target.value)} maxLength={100} placeholder="TCC-…" autoComplete="off" spellCheck={false} required aria-describedby="fc-key-feedback" disabled={busy} /></div>
         <p id="fc-key-feedback" className="fc-error" role="status">{notice}</p>
@@ -104,7 +104,7 @@ export default function FlashcardGate({ children, adminOnly = false }) {
       </form>}
       {!login && !unavailable && !adminOnly && needsGoogleEmail(currentUser) && <div className="fc-email-notice"><p>Để quản trị viên cấp quyền bằng Gmail, hãy hoàn tất liên kết email cho tài khoản này.</p><button className="fc-secondary" onClick={handleLogin}>Đồng bộ email Google</button></div>}
       {!login && !unavailable && !adminOnly && <a className="fc-contact" href="mailto:luphuc321@gmail.com?subject=Yeu%20cau%20cap%20quyen%20Flashcard">Liên hệ quản trị viên</a>}
-      <Link className="fc-back" to="/">Trở về trang chủ</Link>
+      <Link className="fc-back" to={backTo}>{backLabel}</Link>
     </section>
   </main>;
 }

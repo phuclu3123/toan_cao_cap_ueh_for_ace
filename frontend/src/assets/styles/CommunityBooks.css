@@ -1,7 +1,7 @@
 /* A shared study notebook. The list keeps its existing dimensions and controls;
    only the ground, paper header and illustration belong to this treatment. */
 :root .app-container.community-route {
-  --qa-ground: #f7f6f2;
+  --qa-ground: var(--ui-canvas);
   --qa-paper-rule: #595d7810;
   --qa-book-header: #fffefa;
   --qa-book-border: #deddd6;

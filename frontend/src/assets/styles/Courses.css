@@ -1678,7 +1678,7 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
   --cd-accent-deep: #0e4939;
   --cd-accent-soft: #e6f0eb;
   --cd-accent-ink: #103e31;
-  --cd-canvas: #f7f4ed;
+  --cd-canvas: var(--ui-canvas);
   --cd-paper: #fffdf9;
   --cd-paper-strong: #ffffff;
   --cd-ink: #17201c;

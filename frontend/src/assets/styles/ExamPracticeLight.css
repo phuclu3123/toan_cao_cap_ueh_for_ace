@@ -1,5 +1,5 @@
 /* Light exam desk: one reading area, distinct navigation and quiet pastel states. */
-.exam-practice-page.light-practice { padding-top: 112px; background: #faf8f5; color: #191918; }
+.exam-practice-page.light-practice { padding-top: 112px; background: var(--ui-canvas); color: #191918; }
 .light-practice .exam-practice-topbar { inset: 16px 0 auto; width: min(1280px,calc(100% - 48px)); height: 72px; margin: auto; padding: 12px 20px; border: 1px solid #fff !important; border-radius: 999px !important; box-shadow: 0 8px 28px #25211b13; background: #fffefdf2 !important; backdrop-filter: blur(20px); }
 .light-practice .exam-header-kicker { color: #6c6a65; font-size: .6rem; font-weight: 550; letter-spacing: .08em; }
 .light-practice .exam-header-title { font-size: .9rem; color: #191918; font-weight: 600; }

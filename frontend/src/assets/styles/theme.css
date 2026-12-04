@@ -2,26 +2,26 @@
 :root {
   color-scheme: light;
   --ui-grain: url('/textures/paper-grain.webp');
-  --ui-canvas: #faf8f5;
-  --ui-paper: #fffefd;
-  --ui-soft: #f0eeeb;
+  --ui-canvas: #ffffff;
+  --ui-paper: #ffffff;
+  --ui-soft: #f6f6f6;
   --ui-ink: #191918;
-  --ui-muted: #5e5d58;
-  --ui-subtle: #6c6a65;
-  --ui-line: #dedbd5;
+  --ui-muted: #5e5e5e;
+  --ui-subtle: #6c6c6c;
+  --ui-line: #e4e4e4;
   --ui-accent: #191918;
   --ui-accent-hover: #373733;
-  --ui-accent-soft: #eeece8;
+  --ui-accent-soft: #f1f1f1;
   --ui-on-accent: #ffffff;
   --ui-blue: #292a28;
   --ui-blue-soft: #ececf5;
   --ui-copper: #4e4b40;
   --ui-copper-soft: #f6eedb;
   --ui-apricot: #f7e6a9;
-  --ui-hero: #faf8f5;
+  --ui-hero: #ffffff;
   --ui-field: #d3dcf1;
   --ui-grid: #1919180a;
-  --ui-reader-ground: #eae7e2;
+  --ui-reader-ground: #f0f0f0;
   --ui-pastel-sky: #b9deeb;
   --ui-pastel-lavender: #bec9ed;
   --ui-pastel-mint: #acd6af;
@@ -36,13 +36,13 @@
   --ui-danger-soft: #f8e5e7;
   --ui-focus: #19191835;
   --ui-shadow: #25211b16;
-  --ui-footer-bg: #eee9e1;
+  --ui-footer-bg: #fafafa;
   --ui-footer-ink: #191918;
-  --ui-footer-muted: #5e5d58;
+  --ui-footer-muted: #5e5e5e;
   --ui-footer-accent: #191918;
-  --ui-footer-line: #d9d4ca;
-  --ui-footer-surface: #faf8f5;
-  --ui-footer-bottom: #e7e1d7;
+  --ui-footer-line: #e4e4e4;
+  --ui-footer-surface: #ffffff;
+  --ui-footer-bottom: #f4f4f4;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;

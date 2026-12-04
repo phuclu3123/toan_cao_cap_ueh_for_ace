@@ -5,17 +5,17 @@ const catalogCourses = [
   {
     id: 'tu-hoc-toan-cao-cap',
     title: 'Tự học Toán cao cấp',
-    badge: 'ĐANG DIỄN RA',
+    badge: 'HỌC MIỄN PHÍ',
     tag: 'Khóa e-learning',
     instructor: 'Đội ngũ Giảng viên UEH TCC',
     image: '/images/courses/calculus.svg',
     artFormula: '∫ · ∇ · det(A)',
     artSvg: `<svg width="400" height="400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 L61 35 L93 35 L67 54 L77 84 L50 65 L23 84 L33 54 L7 35 L39 35 Z" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/><circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><path d="M 20 80 Q 50 20 80 80" stroke="rgba(255,255,255,0.12)" stroke-width="2" fill="none"/></svg>`,
     bannerBg: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-    originalPrice: '799.000đ',
-    discountPrice: '349.000đ',
-    priceNote: 'GIÁ SAU KHUYẾN MÃI',
-    isFree: false,
+    originalPrice: '',
+    discountPrice: 'Miễn phí',
+    priceNote: 'DÀNH CHO CỘNG ĐỒNG',
+    isFree: true,
     duration: 'Tự do 24/7',
     desc: 'Lộ trình bài giảng video chuẩn hóa 100% chương trình Toán Cao Cấp UEH: Ma trận, Hệ phương trình, Đạo hàm nhiều biến và Tích phân ứng dụng kinh tế.',
     highlights: [
@@ -318,7 +318,8 @@ const catalogCourses = [
   }
 ];
 
-// Zero-priced courses are closed offerings, not free checkout products.
+// The self-study course is free for the community. The live commerce catalog
+// remains authoritative; the other zero-priced draft offerings stay closed.
 export const coursesData = catalogCourses.map((course, index) => index === 0 ? {
   ...course,
   studentsCount: null,
@@ -328,7 +329,7 @@ export const coursesData = catalogCourses.map((course, index) => index === 0 ? {
   highlights: [
     `${coursePreviewLessons.length} bài giảng Toán cao cấp trong lộ trình hiện tại`,
     'Xem thử các bài đang mở trước khi đăng ký',
-    'Mở bài có khóa bằng PayOS hoặc key do admin cấp',
+    'Mở bài có khóa sau khi kích hoạt quyền học',
     'Lưu vị trí và xem tiếp trên trình duyệt của bạn'
   ],
   chapters: [{
