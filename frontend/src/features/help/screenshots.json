@@ -1383,5 +1383,84 @@
     "source": "http://localhost:5173/",
     "capturedAt": "2026-12-04T09:20:32.883Z",
     "captureMethod": "native-document-clip"
+  },
+  "cheatsheet-open-study": {
+    "src": "/images/help/steps/cheatsheet-open-study.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Mở Thẻ ôn tập trên thanh menu.",
+        "x": 850.4960327148438,
+        "y": 31.091270446777344,
+        "width": 84.46429443359375,
+        "height": 41.78571319580078
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-05T13:08:30.298Z",
+    "captureMethod": "native-document-clip"
+  },
+  "cheatsheet-entry-button": {
+    "src": "/images/help/steps/cheatsheet-entry-button.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Chọn Sổ công thức ở góc phải của chuyên đề.",
+        "x": 1450.52587890625,
+        "y": 120.97222900390625,
+        "width": 125.3074951171875,
+        "height": 37.99603271484375
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards",
+    "capturedAt": "2026-12-05T13:08:33.950Z",
+    "captureMethod": "native-document-clip"
+  },
+  "cheatsheet-lookup-return": {
+    "src": "/images/help/steps/cheatsheet-lookup-return.png",
+    "width": 1829,
+    "height": 817,
+    "targets": [
+      {
+        "number": 1,
+        "label": "Nhập từ khóa để lọc công thức.",
+        "x": 416.6468505859375,
+        "y": 326.4583435058594,
+        "width": 559.9901123046875,
+        "height": 48.700408935546875
+      },
+      {
+        "number": 2,
+        "label": "Chọn chuyên đề cần tra cứu.",
+        "x": 31.994049072265625,
+        "y": 148.48214721679688,
+        "width": 211.36904907226562,
+        "height": 493.5317687988281
+      },
+      {
+        "number": 3,
+        "label": "Quay lại khu ôn tập.",
+        "x": 31.994049072265625,
+        "y": 15.684524536132812,
+        "width": 110.98214721679688,
+        "height": 35.9920654296875
+      }
+    ],
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "devicePixelRatio": 1.5749999284744263,
+    "source": "http://localhost:5173/flashcards/cheatsheet",
+    "capturedAt": "2026-12-05T13:10:22.661Z",
+    "captureMethod": "native-document-clip"
   }
 }

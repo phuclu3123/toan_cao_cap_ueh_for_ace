@@ -477,7 +477,8 @@ export const guides = [
       },
       {
         "title": "Mở Sổ công thức để tra nhanh",
-        "body": "Bấm Sổ công thức ở góc phải phần đầu chuyên đề. Sổ mở thành trang riêng; chọn chuyên đề bên trái hoặc dùng ô Tìm công thức. Bấm Về khu ôn tập để trở lại phần đang học."
+        "body": "Bấm Sổ công thức ở góc phải phần đầu chuyên đề. Sổ mở thành trang riêng; chọn chuyên đề bên trái hoặc dùng ô Tìm công thức. Bấm Về khu ôn tập để trở lại phần đang học.",
+        "image": "cheatsheet-entry-button"
       }
     ],
     "related": [
@@ -499,15 +500,18 @@ export const guides = [
     "steps": [
       {
         "title": "Vào Thẻ ôn tập",
-        "body": "Chọn Thẻ ôn tập trên thanh menu và đăng nhập tài khoản có quyền Flashcard. Nếu chưa có quyền, làm theo hướng dẫn Mở quyền Flashcard trước."
+        "body": "Chọn Thẻ ôn tập trên thanh menu và đăng nhập tài khoản có quyền Flashcard. Nếu chưa có quyền, làm theo hướng dẫn Mở quyền Flashcard trước.",
+        "image": "cheatsheet-open-study"
       },
       {
         "title": "Chọn Sổ công thức ở góc phải",
-        "body": "Trong phần đầu chuyên đề, bấm Sổ công thức ở góc phải. Sổ dùng cùng quyền Flashcard và mở thành trang đọc riêng. Bạn cũng có thể dùng nút Mở Sổ công thức ở đầu hướng dẫn này."
+        "body": "Trong phần đầu chuyên đề, bấm Sổ công thức ở góc phải. Sổ dùng cùng quyền Flashcard và mở thành trang đọc riêng. Bạn cũng có thể dùng nút Mở Sổ công thức ở đầu hướng dẫn này.",
+        "image": "cheatsheet-entry-button"
       },
       {
         "title": "Tra cứu và quay lại khu ôn tập",
-        "body": "Chọn chuyên đề ở mục lục bên trái hoặc nhập từ khóa vào ô Tìm công thức. Đọc công thức cùng điều kiện áp dụng. Khi cần trở lại bài học, bấm Về khu ôn tập ở góc trên bên trái."
+        "body": "Chọn chuyên đề ở mục lục bên trái hoặc nhập từ khóa vào ô Tìm công thức. Đọc công thức cùng điều kiện áp dụng. Khi cần trở lại bài học, bấm Về khu ôn tập ở góc trên bên trái.",
+        "image": "cheatsheet-lookup-return"
       }
     ],
     "related": ["doc-ly-thuyet", "mo-quyen-on-tap", "on-the-ghi-nho"]

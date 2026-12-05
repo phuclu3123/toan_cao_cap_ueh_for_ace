@@ -337,7 +337,8 @@ Nếu đổi biến đã tạo ngay mẫu $g'(x)F(g(x))$, dùng đổi biến tr
 | Tốc độ tỷ lệ khoảng cách tới mục tiêu | $N'=a(M-N)$ | Tăng trưởng theo mức giới hạn |
 | Tốc độ tỷ lệ cả quy mô và phần sức chứa còn lại | $N'=rN(1-N/M)$ | Logistic |
 | Log tỷ giá điều chỉnh theo sai lệch PPP | $s'=-\gamma(s-s^e)+U$ | PPP, có hoặc không can thiệp |
-| Vốn bình quân chịu tiết kiệm, tăng lao động và khấu hao | $k'=sf(k)-(n+\delta)k$ | Solow |
+| Vốn trên một lao động: $k=K/L$, $Q=F(L,K)$ | $k'=sf(k)-(\eta+\delta)k$ | Solow cơ bản |
+| Vốn trên lao động hiệu quả: $k=K/(AL)$, $Q=F(AL,K)$ | $k'=sf(k)-(\eta+\delta+\gamma)k$ | Solow có công nghệ, $A'=\gamma A$ |
 | Quỹ sinh lãi và có dòng gửi/rút | $F'=rF+a(t)$ | Quỹ tuyến tính |
 
 Điều kiện đầu $y(x_0)=y_0$ dùng để xác định hằng số sau khi tìm nghiệm tổng quát. Không chọn mô hình chỉ theo chữ “tăng trưởng”: xác định chính xác **tốc độ tỷ lệ với đại lượng nào**.`,

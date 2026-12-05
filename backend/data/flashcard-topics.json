@@ -6829,76 +6829,126 @@
           "explanation": "Với đường cân bằng log $s^e=a+\\pi t$ và điều chỉnh $s'=\\gamma(s^e-s)+U$, đặt $E=s-s^e$. Khi đó\n$$E'+\\gamma E=U-\\pi.$$\nNghiệm là\n$$E(t)=\\dfrac{U-\\pi}{\\gamma}+\\left(E(0)-\\dfrac{U-\\pi}{\\gamma}\\right)e^{-\\gamma t}.$$\n\n### Sai lệch phải trừ tốc độ đường cân bằng\nVới $s^e=a+\\pi t$, đặt $E=s-s^e$. Từ $s'=\\gamma(s^e-s)+U$:\n$$E'=s'-\\pi=-\\gamma E+U-\\pi.$$\nGiải phương trình tuyến tính cho\n$$E(t)=\\dfrac{U-\\pi}{\\gamma}+\\left(E(0)-\\dfrac{U-\\pi}{\\gamma}\\right)e^{-\\gamma t}.$$\n\n### Điều kiện bám theo xu hướng\nKhi $t\\to\\infty$, $E\\to(U-\\pi)/\\gamma$. Muốn sai lệch log về $0$ cần $U=\\pi$; mô hình gốc $U=0$ chỉ có sai lệch về $0$ khi $\\pi=0$. Không cần cả hai đường log có giới hạn hữu hạn: chúng có thể cùng tăng/giảm theo xu hướng.\n\n### Trả về tỷ giá mức\n$$\\dfrac S{S^e}=e^E\\longrightarrow e^{(U-\\pi)/\\gamma}.$$\nNếu $U=\\pi$ thì tỷ số mức tiến về $1$. Điều đó chưa tự khẳng định chênh lệch tuyệt đối $S-S^e$ tiến về $0$, vì quy mô $S^e$ cũng có thể tăng. Tách rõ sai lệch log, tỷ số và hiệu khi đọc kết luận.\n\n### Tách thành phần dài hạn và chuyển tiếp\nNghiệm sai lệch có hai phần: mức dài hạn $(U-\\pi)/\\gamma$ và phần chuyển tiếp giảm mũ. Điều kiện đầu chỉ quyết định hệ số phần chuyển tiếp, không đổi mức dài hạn khi các tham số cố định. Hệ số hiệu chỉnh $\\gamma$ lớn làm phần chuyển tiếp mất nhanh hơn và giảm độ lớn sai lệch dài hạn khi $U-\\pi$ được giữ cố định.\n\n### Sai lệch log về 0 chưa đủ cho hiệu mức về 0\nKhi $U=\\pi$, có $E(t)=E(0)e^{-\\gamma t}$ và $S^e(t)=e^ae^{\\pi t}$. Do\n$$S-S^e=S^e(e^E-1),$$\nnếu $E(0)\\ne0$, tương đương $e^E-1\\sim E$ cho\n$$S-S^e\\sim e^aE(0)e^{(\\pi-\\gamma)t}.$$\nVì vậy trong mô hình này hiệu mức tiến về $0$ nếu $\\pi<\\gamma$; nếu hai tốc độ bằng nhau nó có thể tiến về một hằng khác $0$; nếu $\\pi>\\gamma$ độ lớn có thể tăng. Nếu $E(0)=0$, hai mức trùng ngay từ đầu. Đây là lý do phải nói rõ đang yêu cầu bám theo logarit, tỷ số mức hay hiệu tuyệt đối, thay vì dùng chung chữ “hội tụ” cho mọi đại lượng."
         },
         {
-          "id": "section-5",
-          "title": "Mô hình Solow: vốn bình quân lao động",
-          "scene": "solow",
-          "conditions": "Với sản xuất Cobb–Douglas, giả sử $A>0$, $0<\\alpha<1$, tiết kiệm $0<s<1$, tăng lao động $n\\ge0$, khấu hao $\\delta\\ge0$; xét trạng thái vốn bình quân dương.",
-          "definition": "$$L'=nL,\\quad K'=sF(L,K)-\\delta K,\\quad k=K/L,\\quad f(k)=F(1,k).$$\nVới $F$ thuần nhất bậc $1$: $F(L,K)=Lf(k)$ và\n$$\\boxed{k'=sf(k)-(n+\\delta)k}.$$\nNếu $F=AL^{1-\\alpha}K^\\alpha$, $0<\\alpha<1$, đặt $c=n+\\delta>0$:\n$$k'=sAk^\\alpha-ck,\\qquad k^*=\\left(\\dfrac{sA}{c}\\right)^{1/(1-\\alpha)}\\quad(sA>0).$$",
-          "content": "### Cách xử lý\n1. Kiểm tra tổng số mũ của $L,K$ bằng $1$; tính $f(k)$ bằng cách thay $L=1,K=k$.\n2. Ghi $c=n+\\delta$, lập phương trình cho $k$, không dùng phương trình của $K$ thay thế.\n3. Tìm mức dừng bằng $k'=0$; xét riêng $k=0$ và mức dương $k^*$.\n4. Với $k>0$, so dấu $k'$ hai phía $k^*$ để đọc chiều tăng/giảm.\n\n### Kiểm tra trước khi kết luận\n$\\alpha$ ở đây là số mũ của **vốn**; đọc đúng số mũ trong đề. Mức dừng của $k=K/L$ không có nghĩa tổng vốn $K$ đứng yên khi lao động còn tăng.",
+          "conditions": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng.",
           "references": [
-            "Slide PNTA · Chương 7 · trang PDF 35–38"
+            "Chương 7 - Phương trình vi phân (cập nhật).pdf · trang 38–48 · mô hình Solow cấp một"
           ],
-          "workedExample": {
-            "question": "Xét $Y=K^{1/2}L^{1/2}$, $s=0{,}3$, $n=0{,}05$, $\\delta=0$. Tìm trạng thái dừng của vốn và sản lượng trên lao động.",
-            "steps": [
-              "Ở đây $A=1$, $\\alpha=\\dfrac12$, $k=K/L$, nên $y=Y/L=\\sqrt{k}$.",
-              "Phương trình động là $k'=0{,}3\\sqrt{k}-0{,}05k$.",
-              "Trạng thái dừng dương thỏa $0{,}3\\sqrt{k}=0{,}05k$. Chia cho $\\sqrt{k}>0$: $\\sqrt{k}=6$, nên $k^*=36$.",
-              "Sản lượng trên lao động tại trạng thái dừng là $y^*=\\sqrt{36}=6$.",
-              "Với $0<k<36$, $k'>0$; với $k>36$, $k'<0$. Dấu này xác nhận trạng thái dừng hút các mức vốn bình quân dương."
-            ],
-            "casioTip": "Kiểm tra riêng k = 0 trước khi chia cho $\\sqrt{k}$; đề bài yêu cầu trạng thái dừng dương."
-          },
           "recall": {
-            "front": "Điều kiện trạng thái dừng trong Solow cấp một là gì?",
-            "back": "$k'=0$, tức đầu tư bình quân $s f(k)$ bằng lượng vốn phải bù cho tăng lao động và khấu hao: $(n+\\delta)k$."
+            "front": "Mức vốn dừng dương trong Solow cơ bản được xác định thế nào?",
+            "back": "Cho $k'=0$: $sf(k)=(\\eta+\\delta)k$. Với $f(k)=k^\\alpha$, mức dừng dương là $\\overline k=[s/(\\eta+\\delta)]^{1/(1-\\alpha)}$ khi $\\eta+\\delta>0$."
           },
           "trap": {
-            "title": "Đồng nhất k không đổi với K không đổi",
-            "wrong": "$k'=0$ nên tổng vốn K không tăng.",
-            "right": "$k'=0$ chỉ nói $K/L$ không đổi; khi $L$ tăng, $K$ vẫn có thể tăng cùng tốc độ.",
-            "explanation": "Cần phân biệt một đại lượng bình quân với tổng lượng."
+            "title": "Đọc nhầm đại lượng vốn đang xét",
+            "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+            "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+            "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
           },
-          "recognition": "Đề cho vốn $K$, lao động $L$, tiết kiệm và khấu hao; hỏi phương trình vốn trên một lao động hoặc mức vốn dừng.",
-          "explanation": "Đặt $k=K/L$ là vốn trên một lao động. Với sản xuất $Y=AK^{\\alpha}L^{1-\\alpha}$, sản lượng trên lao động là $y=Y/L=Ak^{\\alpha}$. Nếu vốn tích lũy theo $K'=sY-\\delta K$ và lao động theo $L'=nL$, quy tắc đạo hàm thương cho\n$$k'=sAk^{\\alpha}-(n+\\delta)k.$$\nTrạng thái dừng dương $k^*$ thỏa\n$$sA(k^*)^{\\alpha}=(n+\\delta)k^*.$$\nKhi $n+\\delta>0$:\n$$k^*=\\left(\\dfrac{sA}{n+\\delta}\\right)^{\\dfrac{1}{1-\\alpha}}.$$\nNếu bỏ khấu hao, đặt $\\delta=0$; không tự xóa $\\delta$ khi đề bài có cho.\n\n### Vì sao phải chuyển từ tổng lượng sang bình quân?\n\nPhương trình vốn tổng mô tả cả thay đổi vốn lẫn thay đổi quy mô lao động. Chia cho $L$ và lấy đạo hàm thương:\n$$k'=\\left(\\dfrac{K}{L}\\right)'\n=\\dfrac{K'}{L}-\\dfrac{K}{L}\\dfrac{L'}{L}\n=sAk^{\\alpha}-\\delta k-nk.$$\nĐầu tư làm tăng vốn bình quân; khấu hao và tăng lao động làm giảm lượng vốn bình quân còn lại trên mỗi lao động.\n\n### Trạng thái dừng là cân bằng dòng, không phải nền kinh tế ngừng sản xuất\n\nTại $k^*$, đầu tư bình quân vừa đủ bù khấu hao và phần vốn cần để trang bị cho lao động tăng thêm:\n$$sAk^\\alpha=(n+\\delta)k.$$\nVới $0<\\alpha<1$, vế trái tăng chậm hơn theo $k$ so với đường chi phí thay thế tuyến tính. Vì thế $k'<0$ khi $k>k^*$ và $k'>0$ khi $0<k<k^*$. Trạng thái dừng của $k$ không kéo theo $K'=0$; nếu lao động tăng, vốn tổng vẫn có thể tăng để giữ nguyên vốn trên mỗi lao động.\n\n### Liên hệ trở lại phương trình tuyến tính\n\nTrên nhánh $k>0$, đặt $v=k^{1-\\alpha}$ và viết $c=n+\\delta>0$. Khi đó\n$$v'+(1-\\alpha)c\\,v=(1-\\alpha)sA.$$\nĐây là phương trình tuyến tính cấp một. Nghiệm tiến về $v^*=\\dfrac{sA}{c}$, tương ứng $k^*=(v^*)^{1/(1-\\alpha)}$. Phép đặt biến cho thấy vì sao công cụ của chương có ích trong mô hình tăng trưởng.\n\n### Theo dõi vị trí số mũ trong nguồn\nBài ôn dùng $\\alpha$ là số mũ của **vốn** trong $Y=AK^\\alpha L^{1-\\alpha}$. Nếu tài liệu viết $AL^\\beta K^{1-\\beta}$ thì số mũ vốn tương ứng là $1-\\beta$. Nhìn đúng biến đi với số mũ, không thế cùng một chữ cái qua hai quy ước khác nhau.\n\nNếu $n+\\delta=0$, không dùng công thức chia cho $n+\\delta$: trên nhánh dương, $k'=sAk^\\alpha>0$ nên không có trạng thái dừng dương hữu hạn trong mô hình này.\n\n### Phân biệt trạng thái dừng bình quân và tăng trưởng tổng\nTại $k=k^*$, sản lượng trên lao động $y^*=A(k^*)^\\alpha$ cố định. Nếu $L'=nL$, tổng vốn $K=k^*L$ và tổng sản lượng $Y=y^*L$ vẫn tăng với tốc độ $n$ khi $n>0$. “Trạng thái dừng” ở đây nói về đại lượng trên một lao động, không có nghĩa mọi tổng lượng đứng yên.\n\n### Đọc tác động tham số qua công thức cân bằng\nVới $c=n+\\delta>0$:\n$$k^*=\\left(\\dfrac{sA}{c}\\right)^{1/(1-\\alpha)},\\qquad\ny^*=A(k^*)^\\alpha.$$\nGiữ các tham số khác cố định, tăng tiết kiệm $s$ hoặc năng suất $A$ làm mức vốn dừng tăng; tăng $n$ hoặc $\\delta$ làm mức vốn dừng giảm. Đây là so sánh các **mức cân bằng** của những mô hình tham số khác nhau, không nói vốn nhảy ngay đến mức mới tại lúc thay tham số.\n\nSản lượng trên lao động khác tiêu dùng trên lao động: khi mô hình phân bổ tỷ lệ $s$ cho tiết kiệm, tiêu dùng là $(1-s)y$. Vì vậy không suy rằng tăng $s$ luôn tăng tiêu dùng chỉ từ việc $k^*$ và $y^*$ tăng. Cần xác định đúng mục tiêu trước khi diễn giải."
+          "id": "section-5",
+          "title": "Solow: từ vốn tổng đến vốn bình quân",
+          "recognition": "Đề cho hàm sản xuất, lao động, tỷ lệ tiết kiệm và khấu hao; cần lập phương trình cho vốn trên một lao động hoặc tìm mức vốn dừng.",
+          "definition": "| Ký hiệu | Đại lượng |\n|---|---|\n| $L(t),K(t),Q(t)$ | Lao động, tổng vốn, tổng sản lượng |\n| $s,\\delta$ | Tỷ lệ tiết kiệm và tỷ lệ khấu hao vốn |\n| $\\eta$ | Tốc độ tăng lao động: $L'=\\eta L$ (cũng thường ký hiệu $n$) |\n| $k=K/L$ | Vốn trên một lao động |\n| $f(k)=F(1,k)$ | Sản lượng trên một lao động, với $F$ thuần nhất bậc $1$ |\n\n$$Q=F(L,K)=Lf(k),\\qquad S=sQ,\\qquad K'=sQ-\\delta K.$$\n$$k'=\\dfrac{K'}L-\\dfrac KL\\dfrac{L'}L=sf(k)-(\\eta+\\delta)k.$$\nTheo dạng Cobb–Douglas dùng ở trang 40: $F(L,K)=L^{1-\\alpha}K^\\alpha$, nên $f(k)=k^\\alpha$. Đặt $c=\\eta+\\delta$:\n$$\\boxed{k'=sk^\\alpha-ck},\\qquad \\boxed{\\overline k=\\left(\\dfrac{s}{c}\\right)^{1/(1-\\alpha)}}\\quad(c>0).$$\n\n| So sánh dòng vốn | Dấu của $k'$ | Chiều chuyển động |\n|---|---|---|\n| $sf(k)>ck$ | $k'>0$ | Vốn bình quân tăng |\n| $sf(k)=ck$ | $k'=0$ | Mức vốn dừng |\n| $sf(k)<ck$ | $k'<0$ | Vốn bình quân giảm |",
+          "content": "### Lập phương trình theo đúng dòng vốn\n1. Dùng tính thuần nhất bậc $1$: $F(L,K)=LF(1,K/L)=Lf(k)$.\n2. Viết $L'=\\eta L$, $K'=sLf(k)-\\delta K$.\n3. Lấy đạo hàm thương $k=K/L$, rồi thay hai phương trình trên.\n4. Gom được $k'=sf(k)-(\\eta+\\delta)k$.\n\n### Đọc mức dừng\n$sf(k)$ là đầu tư bình quân; $\\delta k$ bù khấu hao và $\\eta k$ trang bị cho lao động tăng thêm. Khi $c>0$ và $0<\\alpha<1$, $0<k<\\overline k$ thì $k$ tăng, còn $k>\\overline k$ thì $k$ giảm. $k$ đứng yên không có nghĩa $K$ đứng yên: $K=kL$ vẫn tăng cùng lao động. Xét $k=0$ riêng trước khi chia cho $k^\\alpha$.\n\n### Nếu đề cho thêm hệ số sản xuất hằng\nTrang 38 nêu dạng tổng quát $F(L,K)=aL^{1-\\alpha}K^\\alpha$, $a>0$. Khi đó $f(k)=ak^\\alpha$: thay $s$ bằng $sa$ trong các công thức Cobb–Douglas. Hệ số hằng $a$ khác công nghệ biến thiên $A(t)$ ở phần sau.",
+          "workedExample": {
+            "question": "Cho $F(L,K)=L^{1/2}K^{1/2}$, $\\eta=\\delta=0{,}1$, $s=0{,}4$. Lập phương trình và tìm mức dừng dương.",
+            "steps": [
+              "$f(k)=k^{1/2}$ và $c=\\eta+\\delta=0{,}2$.",
+              "$k'+0{,}2k=0{,}4\\sqrt{k}$.",
+              "$0{,}4\\sqrt{k}=0{,}2k$ trên nhánh dương cho $\\sqrt{k}=2$, nên $\\overline k=4$."
+            ],
+            "casioTip": "Cộng tăng lao động và khấu hao trước khi thay vào phương trình."
+          }
         },
         {
-          "id": "solow-initial-value",
-          "title": "Solow: giải theo điều kiện đầu",
+          "conditions": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng.",
           "references": [
-            "Slide PNTA · Chương 7 · trang PDF 36–38"
+            "Chương 7 - Phương trình vi phân (cập nhật).pdf · trang 38–48 · mô hình Solow cấp một"
           ],
-          "conditions": "$A>0$, $0<s<1$, $0<\\alpha<1$, $c=n+\\delta\\ge0$, $k(t_0)=k_0>0$. Phép đổi biến dùng nhánh vốn dương. Công thức có mẫu $c$ dành cho $c>0$; nhánh $c=0$ xét riêng.",
-          "definition": "$$k'=sAk^\\alpha-ck.$$\n$$c=n+\\delta>0,\\quad 0<\\alpha<1,\\quad k_0>0.$$\nĐặt $v=k^{1-\\alpha}$:\n$$v'+(1-\\alpha)cv=(1-\\alpha)sA.$$\nĐặt $v_*=sA/c$, $v_0=k_0^{1-\\alpha}$:\n$$v(t)=v_*+(v_0-v_*)e^{-(1-\\alpha)c(t-t_0)},$$\n$$\\boxed{k(t)=[v(t)]^{1/(1-\\alpha)}}.$$\nTrường hợp riêng $c=0$ (không dùng mẫu $c$): $v(t)=v_0+(1-\\alpha)sA(t-t_0)$, rồi trả về $k=v^{1/(1-\\alpha)}$.",
-          "content": "### Cách xử lý\n1. Đọc **số mũ vốn** $\\alpha$ rồi chọn $v=k^{1-\\alpha}$: vốn mũ $1/2$ dùng $\\sqrt{k}$; vốn mũ $2/3$ dùng $\\sqrt[3]{k}$.\n2. Tính $v'=(1-\\alpha)k^{-\\alpha}k'$ và đưa về phương trình tuyến tính trên.\n3. Giải $v$, dùng $v(t_0)=k_0^{1-\\alpha}$; trả về $k=v^{1/(1-\\alpha)}$ trên nhánh $v>0$.\n4. Nếu hỏi tổng vốn/sản lượng: $L=L_0e^{n(t-t_0)}$ với $L_0=L(t_0)$, $K=kL$, $Q=ALk^\\alpha$.\n\n### Kiểm tra trước khi kết luận\nKhông bỏ hệ số $1-\\alpha$. Công thức này dành cho $k_0>0$; tại $k_0=0$ phải xét riêng, không khẳng định nghiệm duy nhất sau phép chia cho $k^\\alpha$.",
-          "workedExample": {
-            "question": "Cho k′=0,4k^(2/3)−0,2k và k(0)=1. Tìm k(t).",
-            "steps": [
-              "Đặt v=k^(1/3); v′+(0,2/3)v=0,4/3.",
-              "v(t)=2+(1−2)e^(−t/15)=2−e^(−t/15).",
-              "k(t)=[2−e^(−t/15)]³. Tại 0 bằng 1; giới hạn bằng 8.",
-              "Hệ số 0,2 ở đây là tổng tăng lao động và khấu hao, không tự thay bằng từng thành phần."
-            ],
-            "casioTip": "Đổi biến xong cần trả về k bằng đúng lũy thừa nghịch đảo."
-          },
-          "recalls": [
-            {
-              "front": "Đặt biến nào trong Solow với α=1/2 hoặc 2/3?",
-              "back": "Lần lượt v=√k hoặc v=k^(1/3); cả hai biến phương trình thành tuyến tính cấp một."
-            }
-          ],
-          "trap": {
-            "title": "Quên đổi ngược biến",
-            "wrong": "Giải ra v(t) rồi dùng v làm đáp số vốn k.",
-            "right": "Trả về k=v^(1/(1−α)).",
-            "explanation": "v là biến phụ, không có cùng ý nghĩa kinh tế với k."
-          },
           "recall": {
-            "front": "Đặt biến nào trong Solow với α=1/2 hoặc 2/3?",
-            "back": "Lần lượt v=√k hoặc v=k^(1/3); cả hai biến phương trình thành tuyến tính cấp một."
+            "front": "Đặt biến gì để tuyến tính hóa $k'+ck=sk^\\alpha$?",
+            "back": "Trên nhánh $k>0$, đặt $u=k^{1-\\alpha}$. Khi đó $u'+(1-\\alpha)cu=(1-\\alpha)s$. Điều kiện đầu đổi thành $u(t_0)=k_0^{1-\\alpha}$."
           },
-          "recognition": "Sau khi lập Solow, đề yêu cầu công thức vốn bình quân theo thời gian hoặc dùng trạng thái đầu để tìm nghiệm.",
-          "explanation": "Từ $k'=sAk^\\alpha-ck$, đặt $v=k^{1-\\alpha}$ thì\n$$v'+(1-\\alpha)cv=(1-\\alpha)sA.$$\nVới $k(0)=k_0>0$, nghiệm trên nhánh thích hợp là\n$$k(t)=\\left[\\dfrac{sA}{c}+\\left(k_0^{1-\\alpha}-\\dfrac{sA}{c}\\right)e^{-(1-\\alpha)ct}\\right]^{1/(1-\\alpha)}.$$\n\n### Đổi biến trên nhánh dương\nTừ $k'=sAk^\\alpha-ck$ với $c=n+\\delta>0$ và $0<\\alpha<1$, đặt $v=k^{1-\\alpha}$:\n$$v'=(1-\\alpha)k^{-\\alpha}k',\\qquad v'+(1-\\alpha)cv=(1-\\alpha)sA.$$\nGiải tuyến tính rồi trả về $k=v^{1/(1-\\alpha)}$. Khi $\\alpha=1/2$, biến phụ là $\\sqrt{k}$; khi $\\alpha=2/3$, biến phụ là $\\sqrt[3]{k}$.\n\n### Điều kiện đầu và miền\nVới $k(0)=k_0>0$:\n$$v(t)=\\dfrac{sA}{c}+\\left(k_0^{1-\\alpha}-\\dfrac{sA}{c}\\right)e^{-(1-\\alpha)ct}.$$\nVới $t\\ge0$, đây là tổ hợp hai mức dương nên trả về nhánh vốn dương. Nghiệm tiến về $k^*=(sA/c)^{1/(1-\\alpha)}$. Nếu kéo thời gian về quá khứ, phải kiểm tra lại dấu biểu thức, không bình phương/lập phương máy móc một nhánh không phù hợp.\n\n### Nghiệm bằng không được xét riêng\n$k=0$ thỏa phương trình gốc nhưng bị loại khỏi phép chia cho $k^\\alpha$. Công thức ở trên dành cho $k_0>0$. Ở mức $0$, giả thiết duy nhất thông thường không còn tự động thỏa do đạo hàm của $k^\\alpha$; không dùng công thức nhánh dương để tuyên bố toàn bộ nghiệm với điều kiện đầu bằng $0$.\n\n### Giữ đúng nhánh khi trả về vốn\nBiến phụ $v=k^{1-\\alpha}$ được chọn trên $k>0$, nên bắt buộc $v>0$. Nếu $\\alpha=1/2$, viết $k=v^2$ với một nghiệm tuyến tính $v<0$ sẽ không đảo đúng phép đặt $v=\\sqrt{k}$. Với $\\alpha=2/3$, nhánh vốn kinh tế vẫn phải không âm dù phép căn bậc ba còn có nghĩa cho số âm. Luôn kiểm tra dấu biến phụ trước khi nâng lũy thừa.\n\n### Kiểm nghiệm cả phương trình lẫn trạng thái đầu\nThế $t=0$ vào biểu thức trong ngoặc phải cho $k_0^{1-\\alpha}$; sau lũy thừa phải trở về $k_0$. Lấy đạo hàm bằng dây chuyền và thế vào $k'=sAk^\\alpha-ck$ kiểm tra hệ số $(1-\\alpha)c$. Không nhầm tốc độ hội tụ của biến phụ với riêng hệ số $c$.\n\nTại $k_0=0$, phương trình trên miền không âm có nghiệm hằng $0$ và có thể có nghiệm chờ tại $0$ rồi rời đi. Đây là hiện tượng do hàm $k^\\alpha$ với $0<\\alpha<1$ không có đạo hàm hữu hạn ở $0$. Phần công thức cho $k_0>0$ không được dùng để khẳng định tính duy nhất tại biên ấy."
+          "trap": {
+            "title": "Đọc nhầm đại lượng vốn đang xét",
+            "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+            "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+            "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
+          },
+          "id": "solow-initial-value",
+          "title": "Solow: đổi biến Bernoulli và điều kiện đầu",
+          "recognition": "Đề yêu cầu nghiệm k(t), giới hạn dài hạn hoặc dùng dữ kiện đầu để tìm hằng số. Đọc số mũ của vốn để chọn biến phụ.",
+          "definition": "Với $k'+ck=sk^\\alpha$, $c=\\eta+\\delta$, đặt $u=k^{1-\\alpha}$ trên nhánh $k>0$:\n$$u'=(1-\\alpha)k^{-\\alpha}k',\\qquad \\boxed{u'+(1-\\alpha)cu=(1-\\alpha)s}.$$\nNhân tử tích phân: $\\mu(t)=e^{(1-\\alpha)ct}$. Khi $c>0$:\n$$u(t)=\\dfrac{s}{c}+Ce^{-(1-\\alpha)c(t-t_0)},\\qquad C=k_0^{1-\\alpha}-\\dfrac{s}{c}.$$\n$$\\boxed{k(t)=\\left[\\dfrac{s}{c}+\\left(k_0^{1-\\alpha}-\\dfrac{s}{c}\\right)e^{-(1-\\alpha)c(t-t_0)}\\right]^{1/(1-\\alpha)}}.$$\n$$\\displaystyle \\lim_{t\\to\\infty}k(t)=\\overline k=\\left(\\dfrac{s}{c}\\right)^{1/(1-\\alpha)}.$$\n\n| Số mũ vốn $\\alpha$ | Biến phụ | Trả về vốn |\n|---|---|---|\n| $1/2$ | $u=\\sqrt{k}$ | $k=u^2$ |\n| $2/3$ | $u=\\sqrt[3]{k}$ | $k=u^3$ |\n| $\\alpha\\in(0,1)$ | $u=k^{1-\\alpha}$ | $k=u^{1/(1-\\alpha)}$ |\n\nNếu $c=0$: $u(t)=k_0^{1-\\alpha}+(1-\\alpha)s(t-t_0)$, rồi trả về $k=u^{1/(1-\\alpha)}$. Khi đó không có mức dừng dương hữu hạn.",
+          "content": "### Quy trình giải\n1. Chia phương trình cho $k^\\alpha$ trên nhánh $k>0$.\n2. Đặt $u=k^{1-\\alpha}$; thay $k^{-\\alpha}k'=u'/(1-\\alpha)$.\n3. Giải tuyến tính theo $u$ bằng nhân tử tích phân.\n4. Dùng $u(t_0)=k_0^{1-\\alpha}$ tìm $C$, rồi trả về $k$.\n5. Kiểm tra điều kiện đầu, dấu nhánh và giới hạn dài hạn.\n\n### Hai mẫu trong tài liệu\n| Dữ kiện | Phương trình tuyến tính | Nghiệm vốn, mốc $t_0=0$ | Mức dừng |\n|---|---|---|---|\n| $\\alpha=1/2$, $s=0{,}4$, $\\eta=\\delta=0{,}1$ | $u'+0{,}1u=0{,}2$ | $k=(2+Ce^{-0{,}1t})^2$ | $4$ |\n| $\\alpha=2/3$, $s=0{,}3$, $\\eta=\\delta=0{,}15$ | $u'+0{,}1u=0{,}1$ | $k=(1+Ce^{-0{,}1t})^3$ | $1$ |\n\nCác công thức dùng trên khoảng $u>0$. Không bỏ hệ số $1-\\alpha$; nghiệm $k=0$ xét riêng trong phương trình gốc.",
+          "workedExample": {
+            "question": "Theo trang 43–44: $F(L,K)=L^{1/3}K^{2/3}$, $\\eta=\\delta=0{,}15$, $s=0{,}3$. Giải phương trình của $k$ và tìm mức dừng.",
+            "steps": [
+              "$f(k)=k^{2/3}$, $c=0{,}3$, nên $k'+0{,}3k=0{,}3k^{2/3}$.",
+              "Đặt $u=k^{1/3}$: $3u'+0{,}3u=0{,}3$, hay $u'+0{,}1u=0{,}1$.",
+              "Nhân $e^{0{,}1t}$: $(ue^{0{,}1t})'=0{,}1e^{0{,}1t}$, nên $u=1+Ce^{-0{,}1t}$.",
+              "$k(t)=(1+Ce^{-0{,}1t})^3$ trên nhánh $u>0$; khi $t\\to\\infty$, $k\\to1$."
+            ],
+            "casioTip": "Giữ C vì ví dụ này không cho điều kiện đầu. Nếu đề bổ sung k(0)=k₀>0 thì C=k₀^(1/3)−1."
+          }
+        },
+        {
+          "conditions": "$A,L>0$, $A'=\\gamma A$, $L'=\\eta L$, $Q=F(AL,K)$ với $F$ thuần nhất bậc $1$. $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta,\\gamma\\ge0$; xét $k_0>0$, $t\\ge t_0$. Công thức chia cho $c=\\eta+\\delta+\\gamma$ dùng khi $c>0$.",
+          "references": [
+            "Chương 7 - Phương trình vi phân (cập nhật).pdf · trang 38–48 · mô hình Solow cấp một"
+          ],
+          "recall": {
+            "front": "Vốn bình quân lao động và vốn bình quân lao động hiệu quả khác nhau thế nào?",
+            "back": "Không có công nghệ: $k=K/L$. Có công nghệ tăng lao động hiệu quả: $k=K/(AL)$; vốn trên một lao động khi đó là $\\widetilde k=K/L=Ak$."
+          },
+          "trap": {
+            "title": "Đọc nhầm đại lượng vốn đang xét",
+            "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+            "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+            "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
+          },
+          "id": "solow-technology",
+          "title": "Solow có công nghệ: vốn trên lao động hiệu quả",
+          "recognition": "Đề có A(t), lao động hiệu quả AL hoặc yêu cầu phân biệt K/L với K/(AL). Đây vẫn là phương trình vi phân cấp một.",
+          "definition": "Theo tài liệu, công nghệ làm tăng lao động hiệu quả:\n$$A'=\\gamma A,\\quad L'=\\eta L,\\quad Q=F(AL,K),\\quad K'=sQ-\\delta K.$$\n$$k=\\dfrac{K}{AL},\\quad f(k)=F(1,k),\\quad Q=ALf(k),\\quad \\dfrac{(AL)'}{AL}=\\gamma+\\eta.$$\n$$k'=\\dfrac{K'}{AL}-k\\left(\\dfrac{A'}A+\\dfrac{L'}L\\right)=sf(k)-(\\delta+\\eta+\\gamma)k.$$\n\n| Mô hình | Vốn đang xét | Hệ số $c$ |\n|---|---|---|\n| Không có công nghệ tăng theo thời gian | $k=K/L$ | $\\eta+\\delta$ |\n| Có lao động hiệu quả $AL$ | $k=K/(AL)$ | $\\eta+\\delta+\\gamma$ |\n\nTheo dạng chuẩn ở trang 45, $F(AL,K)=(AL)^{1-\\alpha}K^\\alpha$, nên $f(k)=k^\\alpha$. Đặt $c=\\eta+\\delta+\\gamma$:\n$$k'+ck=sk^\\alpha,\\quad u=k^{1-\\alpha},\\quad \\overline k=\\left(\\dfrac{s}{c}\\right)^{1/(1-\\alpha)}.$$\n$$\\boxed{k(t)=\\left[\\dfrac{s}{c}+\\left(k_0^{1-\\alpha}-\\dfrac{s}{c}\\right)e^{-(1-\\alpha)c(t-t_0)}\\right]^{1/(1-\\alpha)}}.$$\nĐây là nghiệm Bernoulli với hệ số mới $c=\\eta+\\delta+\\gamma$, trên nhánh vốn hiệu quả dương.\n\n$$A(t)=A_0e^{\\gamma(t-t_0)},\\quad L(t)=L_0e^{\\eta(t-t_0)}.$$\n$$\\boxed{\\widetilde k=\\dfrac KL=Ak},\\qquad K=ALk,\\qquad \\dfrac QL=Af(k),\\qquad Q=ALf(k).$$\nỞ trạng thái dừng dương của $k$, vốn và sản lượng trên mỗi lao động tăng với tốc độ $\\gamma$; tổng vốn và tổng sản lượng tăng với tốc độ $\\eta+\\gamma$.",
+          "content": "### Đọc đề trước khi chọn hệ số\n1. Đọc cả hàm sản xuất lẫn đại lượng vốn. Mô hình cơ bản $Q=F(L,K)$, $k=K/L$ cho $c=\\eta+\\delta$.\n2. Mô hình công nghệ $Q=F(AL,K)$, $k=K/(AL)$ và $A'=\\gamma A$ cho $c=\\eta+\\delta+\\gamma$.\n3. Tính $f(k)$ bằng tính thuần nhất, rồi giải phương trình Bernoulli.\n4. Muốn vốn trên một lao động, nhân nghiệm $k$ với $A(t)$; muốn tổng vốn, nhân tiếp với $L(t)$.\n\n### Ý nghĩa mức dừng\n$\\overline k$ là vốn dừng trên **một đơn vị lao động hiệu quả**. Không suy ra $K/L$ đứng yên khi $A$ còn tăng. Với $f(k)=k^\\alpha$ và $c>0$, tăng $s$ làm tăng $\\overline k$; tăng $\\delta,\\eta,\\gamma$ làm giảm $\\overline k$ khi giữ các hệ số khác cố định. Điều này nói về đại lượng bình quân hiệu quả, không kết luận công nghệ làm giảm sản lượng trên mỗi người.\n\n### Nếu vẫn dùng vốn trên một lao động khi có công nghệ\nVới cùng mô hình $Q=F(AL,K)$, đặt $\\widetilde k=K/L=Ak$. Khi đó\n$$\\widetilde k'=sA(t)f\\!\\left(\\dfrac{\\widetilde k}{A(t)}\\right)-(\\eta+\\delta)\\widetilde k.$$\nKhông được viết ngay $\\widetilde k'=sf(\\widetilde k)-(\\eta+\\delta)\\widetilde k$: phần sản xuất còn phụ thuộc $A(t)$. Công thức trong PDF được đơn giản hóa nhờ dùng $k=K/(AL)$.",
+          "workedExample": {
+            "question": "Đề có $A'=0{,}15A$, $L'=0{,}1L$, khấu hao $5\\%$. Cần dùng hệ số nào?",
+            "steps": [
+              "$\\gamma=0{,}15$, $\\eta=0{,}1$, $\\delta=0{,}05$.",
+              "Với $k=K/(AL)$: $c=0{,}15+0{,}1+0{,}05=0{,}3$.",
+              "Với $\\widetilde k=K/L$, ta có $\\widetilde k=Ak$; không đồng nhất hai đại lượng."
+            ],
+            "casioTip": "Trang 46 có một dòng nhầm ký hiệu γ cho tỷ lệ khấu hao 5%; đọc theo định nghĩa δ là khấu hao, γ là tăng công nghệ."
+          }
+        },
+        {
+          "conditions": "Dữ kiện của bài ở trang 46–48: $k=K/(AL)$, $\\eta=0{,}1$, $\\gamma=0{,}15$, $\\delta=0{,}05$, $s=0{,}6$, $\\alpha=2/3$, $k(0)=A(0)=1$. Xét $t\\ge0$.",
+          "references": [
+            "Chương 7 - Phương trình vi phân (cập nhật).pdf · trang 38–48 · mô hình Solow cấp một"
+          ],
+          "recall": {
+            "front": "Với $k'+0{,}3k=0{,}6k^{2/3}$, $k(0)=1$, nghiệm và mức dừng là gì?",
+            "back": "$u=\\sqrt[3]{k}$ cho $u'+0{,}1u=0{,}2$. Do $u(0)=1$, suy ra $k(t)=(2-e^{-0{,}1t})^3$ và $\\overline k=8$."
+          },
+          "trap": {
+            "title": "Đọc nhầm đại lượng vốn đang xét",
+            "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+            "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+            "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
+          },
+          "id": "solow-technology-example",
+          "scene": "solow",
+          "title": "Solow có công nghệ: mẫu bài đầy đủ",
+          "recognition": "Mẫu từ trang 46–48: lập phương trình, tìm nghiệm có điều kiện đầu, mức vốn dài hạn và vốn trên một lao động.",
+          "definition": "Cho $F(L,K)=L^{1/3}K^{2/3}$; có công nghệ thì $Q=F(AL,K)$. Dữ kiện:\n$$\\eta=0{,}1,\\quad\\gamma=0{,}15,\\quad s=0{,}6,\\quad\\delta=0{,}05,\\quad k(0)=1,\\quad A(0)=1.$$\n$$\\alpha=\\dfrac23,\\quad c=0{,}3,\\quad k'+0{,}3k=0{,}6k^{2/3}.$$\n$$u=k^{1/3}\\quad\\Longrightarrow\\quad u'+0{,}1u=0{,}2\\quad\\Longrightarrow\\quad u=2+Ce^{-0{,}1t}.$$\n$$u(0)=1\\Rightarrow C=-1,\\qquad \\boxed{k(t)=(2-e^{-0{,}1t})^3},\\qquad \\boxed{\\overline k=8}.$$\n$$A(t)=e^{0{,}15t},\\qquad \\boxed{\\widetilde k(t)=\\dfrac{K}{L}=e^{0{,}15t}(2-e^{-0{,}1t})^3}.$$\nVới $t\\ge0$, $k$ tăng từ $1$ về $8$; $A$ và $k$ đều dương, tăng nên $\\widetilde k=Ak$ cũng tăng. Mức dừng $8$ thuộc $K/(AL)$, không thuộc $K/L$.",
+          "content": "### Trình tự làm bài\n1. Nhận $\\alpha=2/3$ từ số mũ của vốn, đổi $60\\%=0{,}6$, $5\\%=0{,}05$.\n2. Cộng $c=\\eta+\\gamma+\\delta=0{,}3$.\n3. Chia phương trình cho $k^{2/3}$; đặt $u=\\sqrt[3]{k}$ nên $k^{-2/3}k'=3u'$.\n4. Giải $u'+0{,}1u=0{,}2$, áp dụng điều kiện đầu, rồi lập phương trở lại.\n5. Tính giới hạn $k\\to8$, giải $A'=0{,}15A$ và nhân $A$ để có vốn trên mỗi lao động.\n\n### Kiểm tra nhanh\nĐặt $u=2-e^{-0{,}1t}$: $u'=0{,}1e^{-0{,}1t}$, nên\n$$k'=3u^2u'=0{,}3u^2e^{-0{,}1t}=0{,}6u^2-0{,}3u^3=0{,}6k^{2/3}-0{,}3k.$$\nĐồng thời $k(0)=1$. Hai phép kiểm tra xác nhận đúng phương trình và đúng điều kiện đầu.",
+          "workedExample": {
+            "question": "Tóm tắt ba câu hỏi của bài Solow có công nghệ trong tài liệu.",
+            "steps": [
+              "Nghiệm vốn hiệu quả: $k(t)=(2-e^{-0{,}1t})^3$.",
+              "Mức vốn dừng: $\\overline k=(0{,}6/0{,}3)^3=8$.",
+              "Vốn mỗi lao động: $\\widetilde k=e^{0{,}15t}(2-e^{-0{,}1t})^3$, tăng với $t\\ge0$."
+            ],
+            "casioTip": "Tính mức dừng trực tiếp từ k′=0 để đối chiếu giới hạn của nghiệm."
+          }
         },
         {
           "id": "linear-fund",
@@ -7102,16 +7152,28 @@
           "explanation": "Đường cân bằng sᵉ phụ thuộc thời gian."
         },
         {
-          "title": "Đồng nhất k không đổi với K không đổi",
-          "wrong": "$k'=0$ nên tổng vốn K không tăng.",
-          "right": "$k'=0$ chỉ nói $K/L$ không đổi; khi $L$ tăng, $K$ vẫn có thể tăng cùng tốc độ.",
-          "explanation": "Cần phân biệt một đại lượng bình quân với tổng lượng."
+          "title": "Đọc nhầm đại lượng vốn đang xét",
+          "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+          "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+          "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
         },
         {
-          "title": "Quên đổi ngược biến",
-          "wrong": "Giải ra v(t) rồi dùng v làm đáp số vốn k.",
-          "right": "Trả về k=v^(1/(1−α)).",
-          "explanation": "v là biến phụ, không có cùng ý nghĩa kinh tế với k."
+          "title": "Đọc nhầm đại lượng vốn đang xét",
+          "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+          "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+          "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
+        },
+        {
+          "title": "Đọc nhầm đại lượng vốn đang xét",
+          "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+          "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+          "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
+        },
+        {
+          "title": "Đọc nhầm đại lượng vốn đang xét",
+          "wrong": "Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+          "right": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.",
+          "explanation": "Đạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động."
         },
         {
           "title": "Cộng tiền gửi mà bỏ lãi của tiền gửi",
@@ -7370,49 +7432,97 @@
         "id": "chuyen-de-10-section-5-recall",
         "sectionId": "section-5",
         "type": "formula",
-        "front": "Điều kiện trạng thái dừng trong Solow cấp một là gì?",
-        "back": "$k'=0$, tức đầu tư bình quân $s f(k)$ bằng lượng vốn phải bù cho tăng lao động và khấu hao: $(n+\\delta)k$.",
-        "conditions": "Với sản xuất Cobb–Douglas, giả sử $A>0$, $0<\\alpha<1$, tiết kiệm $0<s<1$, tăng lao động $n\\ge0$, khấu hao $\\delta\\ge0$; xét trạng thái vốn bình quân dương."
+        "front": "Mức vốn dừng dương trong Solow cơ bản được xác định thế nào?",
+        "back": "Cho $k'=0$: $sf(k)=(\\eta+\\delta)k$. Với $f(k)=k^\\alpha$, mức dừng dương là $\\overline k=[s/(\\eta+\\delta)]^{1/(1-\\alpha)}$ khi $\\eta+\\delta>0$.",
+        "conditions": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng."
       },
       {
         "id": "chuyen-de-10-section-5-error",
         "sectionId": "section-5",
         "type": "trap",
-        "front": "Phân tích lập luận sau: $k'=0$ nên tổng vốn K không tăng.",
-        "back": "$k'=0$ chỉ nói $K/L$ không đổi; khi $L$ tăng, $K$ vẫn có thể tăng cùng tốc độ.\n\nCần phân biệt một đại lượng bình quân với tổng lượng.",
-        "keyTakeaway": "$k'=0$, tức đầu tư bình quân $s f(k)$ bằng lượng vốn phải bù cho tăng lao động và khấu hao: $(n+\\delta)k$."
+        "front": "Phân tích lập luận sau: Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+        "back": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.\n\nĐạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động.",
+        "keyTakeaway": "Cho $k'=0$: $sf(k)=(\\eta+\\delta)k$. Với $f(k)=k^\\alpha$, mức dừng dương là $\\overline k=[s/(\\eta+\\delta)]^{1/(1-\\alpha)}$ khi $\\eta+\\delta>0$."
       },
       {
         "id": "chuyen-de-10-section-5-application",
         "sectionId": "section-5",
         "type": "quick-calc",
-        "front": "Nêu điều kiện và quy tắc cốt lõi của mục: Mô hình Solow: vốn bình quân lao động.",
-        "back": "Với sản xuất Cobb–Douglas, giả sử $A>0$, $0<\\alpha<1$, tiết kiệm $0<s<1$, tăng lao động $n\\ge0$, khấu hao $\\delta\\ge0$; xét trạng thái vốn bình quân dương.\n\n$$L'=nL,\\quad K'=sF(L,K)-\\delta K,\\quad k=K/L,\\quad f(k)=F(1,k).$$\nVới $F$ thuần nhất bậc $1$: $F(L,K)=Lf(k)$ và\n$$\\boxed{k'=sf(k)-(n+\\delta)k}.$$\nNếu $F=AL^{1-\\alpha}K^\\alpha$, $0<\\alpha<1$, đặt $c=n+\\delta>0$:\n$$k'=sAk^\\alpha-ck,\\qquad k^*=\\left(\\dfrac{sA}{c}\\right)^{1/(1-\\alpha)}\\quad(sA>0).$$",
-        "conditions": "Với sản xuất Cobb–Douglas, giả sử $A>0$, $0<\\alpha<1$, tiết kiệm $0<s<1$, tăng lao động $n\\ge0$, khấu hao $\\delta\\ge0$; xét trạng thái vốn bình quân dương."
+        "front": "Nêu điều kiện và quy tắc cốt lõi của mục: Solow: từ vốn tổng đến vốn bình quân.",
+        "back": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng.\n\n| Ký hiệu | Đại lượng |\n|---|---|\n| $L(t),K(t),Q(t)$ | Lao động, tổng vốn, tổng sản lượng |\n| $s,\\delta$ | Tỷ lệ tiết kiệm và tỷ lệ khấu hao vốn |\n| $\\eta$ | Tốc độ tăng lao động: $L'=\\eta L$ (cũng thường ký hiệu $n$) |\n| $k=K/L$ | Vốn trên một lao động |\n| $f(k)=F(1,k)$ | Sản lượng trên một lao động, với $F$ thuần nhất bậc $1$ |\n\n$$Q=F(L,K)=Lf(k),\\qquad S=sQ,\\qquad K'=sQ-\\delta K.$$\n$$k'=\\dfrac{K'}L-\\dfrac KL\\dfrac{L'}L=sf(k)-(\\eta+\\delta)k.$$\nTheo dạng Cobb–Douglas dùng ở trang 40: $F(L,K)=L^{1-\\alpha}K^\\alpha$, nên $f(k)=k^\\alpha$. Đặt $c=\\eta+\\delta$:\n$$\\boxed{k'=sk^\\alpha-ck},\\qquad \\boxed{\\overline k=\\left(\\dfrac{s}{c}\\right)^{1/(1-\\alpha)}}\\quad(c>0).$$\n\n| So sánh dòng vốn | Dấu của $k'$ | Chiều chuyển động |\n|---|---|---|\n| $sf(k)>ck$ | $k'>0$ | Vốn bình quân tăng |\n| $sf(k)=ck$ | $k'=0$ | Mức vốn dừng |\n| $sf(k)<ck$ | $k'<0$ | Vốn bình quân giảm |",
+        "conditions": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng."
       },
       {
         "id": "chuyen-de-10-solow-initial-value-recall",
         "sectionId": "solow-initial-value",
         "type": "formula",
-        "front": "Đặt biến nào trong Solow với α=1/2 hoặc 2/3?",
-        "back": "Lần lượt v=√k hoặc v=k^(1/3); cả hai biến phương trình thành tuyến tính cấp một.",
-        "conditions": "$A>0$, $0<s<1$, $0<\\alpha<1$, $c=n+\\delta\\ge0$, $k(t_0)=k_0>0$. Phép đổi biến dùng nhánh vốn dương. Công thức có mẫu $c$ dành cho $c>0$; nhánh $c=0$ xét riêng."
+        "front": "Đặt biến gì để tuyến tính hóa $k'+ck=sk^\\alpha$?",
+        "back": "Trên nhánh $k>0$, đặt $u=k^{1-\\alpha}$. Khi đó $u'+(1-\\alpha)cu=(1-\\alpha)s$. Điều kiện đầu đổi thành $u(t_0)=k_0^{1-\\alpha}$.",
+        "conditions": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng."
       },
       {
         "id": "chuyen-de-10-solow-initial-value-error",
         "sectionId": "solow-initial-value",
         "type": "trap",
-        "front": "Phân tích lập luận sau: Giải ra v(t) rồi dùng v làm đáp số vốn k.",
-        "back": "Trả về k=v^(1/(1−α)).\n\nv là biến phụ, không có cùng ý nghĩa kinh tế với k.",
-        "keyTakeaway": "Lần lượt v=√k hoặc v=k^(1/3); cả hai biến phương trình thành tuyến tính cấp một."
+        "front": "Phân tích lập luận sau: Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+        "back": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.\n\nĐạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động.",
+        "keyTakeaway": "Trên nhánh $k>0$, đặt $u=k^{1-\\alpha}$. Khi đó $u'+(1-\\alpha)cu=(1-\\alpha)s$. Điều kiện đầu đổi thành $u(t_0)=k_0^{1-\\alpha}$."
       },
       {
         "id": "chuyen-de-10-solow-initial-value-application",
         "sectionId": "solow-initial-value",
         "type": "quick-calc",
-        "front": "Nêu điều kiện và quy tắc cốt lõi của mục: Solow: giải theo điều kiện đầu.",
-        "back": "$A>0$, $0<s<1$, $0<\\alpha<1$, $c=n+\\delta\\ge0$, $k(t_0)=k_0>0$. Phép đổi biến dùng nhánh vốn dương. Công thức có mẫu $c$ dành cho $c>0$; nhánh $c=0$ xét riêng.\n\n$$k'=sAk^\\alpha-ck.$$\n$$c=n+\\delta>0,\\quad 0<\\alpha<1,\\quad k_0>0.$$\nĐặt $v=k^{1-\\alpha}$:\n$$v'+(1-\\alpha)cv=(1-\\alpha)sA.$$\nĐặt $v_*=sA/c$, $v_0=k_0^{1-\\alpha}$:\n$$v(t)=v_*+(v_0-v_*)e^{-(1-\\alpha)c(t-t_0)},$$\n$$\\boxed{k(t)=[v(t)]^{1/(1-\\alpha)}}.$$\nTrường hợp riêng $c=0$ (không dùng mẫu $c$): $v(t)=v_0+(1-\\alpha)sA(t-t_0)$, rồi trả về $k=v^{1/(1-\\alpha)}$.",
-        "conditions": "$A>0$, $0<s<1$, $0<\\alpha<1$, $c=n+\\delta\\ge0$, $k(t_0)=k_0>0$. Phép đổi biến dùng nhánh vốn dương. Công thức có mẫu $c$ dành cho $c>0$; nhánh $c=0$ xét riêng."
+        "front": "Nêu điều kiện và quy tắc cốt lõi của mục: Solow: đổi biến Bernoulli và điều kiện đầu.",
+        "back": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng.\n\nVới $k'+ck=sk^\\alpha$, $c=\\eta+\\delta$, đặt $u=k^{1-\\alpha}$ trên nhánh $k>0$:\n$$u'=(1-\\alpha)k^{-\\alpha}k',\\qquad \\boxed{u'+(1-\\alpha)cu=(1-\\alpha)s}.$$\nNhân tử tích phân: $\\mu(t)=e^{(1-\\alpha)ct}$. Khi $c>0$:\n$$u(t)=\\dfrac{s}{c}+Ce^{-(1-\\alpha)c(t-t_0)},\\qquad C=k_0^{1-\\alpha}-\\dfrac{s}{c}.$$\n$$\\boxed{k(t)=\\left[\\dfrac{s}{c}+\\left(k_0^{1-\\alpha}-\\dfrac{s}{c}\\right)e^{-(1-\\alpha)c(t-t_0)}\\right]^{1/(1-\\alpha)}}.$$\n$$\\displaystyle \\lim_{t\\to\\infty}k(t)=\\overline k=\\left(\\dfrac{s}{c}\\right)^{1/(1-\\alpha)}.$$\n\n| Số mũ vốn $\\alpha$ | Biến phụ | Trả về vốn |\n|---|---|---|\n| $1/2$ | $u=\\sqrt{k}$ | $k=u^2$ |\n| $2/3$ | $u=\\sqrt[3]{k}$ | $k=u^3$ |\n| $\\alpha\\in(0,1)$ | $u=k^{1-\\alpha}$ | $k=u^{1/(1-\\alpha)}$ |\n\nNếu $c=0$: $u(t)=k_0^{1-\\alpha}+(1-\\alpha)s(t-t_0)$, rồi trả về $k=u^{1/(1-\\alpha)}$. Khi đó không có mức dừng dương hữu hạn.",
+        "conditions": "$F$ thuần nhất bậc $1$, $L>0$, $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta\\ge0$. Xét $k(t_0)=k_0>0$, $t\\ge t_0$. Công thức có mẫu $c$ dùng khi $c>0$; nếu $c=0$ phải giải riêng."
+      },
+      {
+        "id": "chuyen-de-10-solow-technology-recall",
+        "sectionId": "solow-technology",
+        "type": "formula",
+        "front": "Vốn bình quân lao động và vốn bình quân lao động hiệu quả khác nhau thế nào?",
+        "back": "Không có công nghệ: $k=K/L$. Có công nghệ tăng lao động hiệu quả: $k=K/(AL)$; vốn trên một lao động khi đó là $\\widetilde k=K/L=Ak$.",
+        "conditions": "$A,L>0$, $A'=\\gamma A$, $L'=\\eta L$, $Q=F(AL,K)$ với $F$ thuần nhất bậc $1$. $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta,\\gamma\\ge0$; xét $k_0>0$, $t\\ge t_0$. Công thức chia cho $c=\\eta+\\delta+\\gamma$ dùng khi $c>0$."
+      },
+      {
+        "id": "chuyen-de-10-solow-technology-error",
+        "sectionId": "solow-technology",
+        "type": "trap",
+        "front": "Phân tích lập luận sau: Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+        "back": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.\n\nĐạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động.",
+        "keyTakeaway": "Không có công nghệ: $k=K/L$. Có công nghệ tăng lao động hiệu quả: $k=K/(AL)$; vốn trên một lao động khi đó là $\\widetilde k=K/L=Ak$."
+      },
+      {
+        "id": "chuyen-de-10-solow-technology-application",
+        "sectionId": "solow-technology",
+        "type": "quick-calc",
+        "front": "Nêu điều kiện và quy tắc cốt lõi của mục: Solow có công nghệ: vốn trên lao động hiệu quả.",
+        "back": "$A,L>0$, $A'=\\gamma A$, $L'=\\eta L$, $Q=F(AL,K)$ với $F$ thuần nhất bậc $1$. $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta,\\gamma\\ge0$; xét $k_0>0$, $t\\ge t_0$. Công thức chia cho $c=\\eta+\\delta+\\gamma$ dùng khi $c>0$.\n\nTheo tài liệu, công nghệ làm tăng lao động hiệu quả:\n$$A'=\\gamma A,\\quad L'=\\eta L,\\quad Q=F(AL,K),\\quad K'=sQ-\\delta K.$$\n$$k=\\dfrac{K}{AL},\\quad f(k)=F(1,k),\\quad Q=ALf(k),\\quad \\dfrac{(AL)'}{AL}=\\gamma+\\eta.$$\n$$k'=\\dfrac{K'}{AL}-k\\left(\\dfrac{A'}A+\\dfrac{L'}L\\right)=sf(k)-(\\delta+\\eta+\\gamma)k.$$\n\n| Mô hình | Vốn đang xét | Hệ số $c$ |\n|---|---|---|\n| Không có công nghệ tăng theo thời gian | $k=K/L$ | $\\eta+\\delta$ |\n| Có lao động hiệu quả $AL$ | $k=K/(AL)$ | $\\eta+\\delta+\\gamma$ |\n\nTheo dạng chuẩn ở trang 45, $F(AL,K)=(AL)^{1-\\alpha}K^\\alpha$, nên $f(k)=k^\\alpha$. Đặt $c=\\eta+\\delta+\\gamma$:\n$$k'+ck=sk^\\alpha,\\quad u=k^{1-\\alpha},\\quad \\overline k=\\left(\\dfrac{s}{c}\\right)^{1/(1-\\alpha)}.$$\n$$\\boxed{k(t)=\\left[\\dfrac{s}{c}+\\left(k_0^{1-\\alpha}-\\dfrac{s}{c}\\right)e^{-(1-\\alpha)c(t-t_0)}\\right]^{1/(1-\\alpha)}}.$$\nĐây là nghiệm Bernoulli với hệ số mới $c=\\eta+\\delta+\\gamma$, trên nhánh vốn hiệu quả dương.\n\n$$A(t)=A_0e^{\\gamma(t-t_0)},\\quad L(t)=L_0e^{\\eta(t-t_0)}.$$\n$$\\boxed{\\widetilde k=\\dfrac KL=Ak},\\qquad K=ALk,\\qquad \\dfrac QL=Af(k),\\qquad Q=ALf(k).$$\nỞ trạng thái dừng dương của $k$, vốn và sản lượng trên mỗi lao động tăng với tốc độ $\\gamma$; tổng vốn và tổng sản lượng tăng với tốc độ $\\eta+\\gamma$.",
+        "conditions": "$A,L>0$, $A'=\\gamma A$, $L'=\\eta L$, $Q=F(AL,K)$ với $F$ thuần nhất bậc $1$. $0<s<1$, $0<\\alpha<1$, $\\eta,\\delta,\\gamma\\ge0$; xét $k_0>0$, $t\\ge t_0$. Công thức chia cho $c=\\eta+\\delta+\\gamma$ dùng khi $c>0$."
+      },
+      {
+        "id": "chuyen-de-10-solow-technology-example-recall",
+        "sectionId": "solow-technology-example",
+        "type": "formula",
+        "front": "Với $k'+0{,}3k=0{,}6k^{2/3}$, $k(0)=1$, nghiệm và mức dừng là gì?",
+        "back": "$u=\\sqrt[3]{k}$ cho $u'+0{,}1u=0{,}2$. Do $u(0)=1$, suy ra $k(t)=(2-e^{-0{,}1t})^3$ và $\\overline k=8$.",
+        "conditions": "Dữ kiện của bài ở trang 46–48: $k=K/(AL)$, $\\eta=0{,}1$, $\\gamma=0{,}15$, $\\delta=0{,}05$, $s=0{,}6$, $\\alpha=2/3$, $k(0)=A(0)=1$. Xét $t\\ge0$."
+      },
+      {
+        "id": "chuyen-de-10-solow-technology-example-error",
+        "sectionId": "solow-technology-example",
+        "type": "trap",
+        "front": "Phân tích lập luận sau: Cứ thấy Solow là đặt $k=K/L$ và $c=\\eta+\\delta$.",
+        "back": "Nếu $Q=F(AL,K)$, phải đặt $k=K/(AL)$ và $c=\\eta+\\delta+\\gamma$.\n\nĐạo hàm mẫu AL mang cả tốc độ công nghệ lẫn tốc độ lao động.",
+        "keyTakeaway": "$u=\\sqrt[3]{k}$ cho $u'+0{,}1u=0{,}2$. Do $u(0)=1$, suy ra $k(t)=(2-e^{-0{,}1t})^3$ và $\\overline k=8$."
+      },
+      {
+        "id": "chuyen-de-10-solow-technology-example-application",
+        "sectionId": "solow-technology-example",
+        "type": "quick-calc",
+        "front": "Nêu điều kiện và quy tắc cốt lõi của mục: Solow có công nghệ: mẫu bài đầy đủ.",
+        "back": "Dữ kiện của bài ở trang 46–48: $k=K/(AL)$, $\\eta=0{,}1$, $\\gamma=0{,}15$, $\\delta=0{,}05$, $s=0{,}6$, $\\alpha=2/3$, $k(0)=A(0)=1$. Xét $t\\ge0$.\n\nCho $F(L,K)=L^{1/3}K^{2/3}$; có công nghệ thì $Q=F(AL,K)$. Dữ kiện:\n$$\\eta=0{,}1,\\quad\\gamma=0{,}15,\\quad s=0{,}6,\\quad\\delta=0{,}05,\\quad k(0)=1,\\quad A(0)=1.$$\n$$\\alpha=\\dfrac23,\\quad c=0{,}3,\\quad k'+0{,}3k=0{,}6k^{2/3}.$$\n$$u=k^{1/3}\\quad\\Longrightarrow\\quad u'+0{,}1u=0{,}2\\quad\\Longrightarrow\\quad u=2+Ce^{-0{,}1t}.$$\n$$u(0)=1\\Rightarrow C=-1,\\qquad \\boxed{k(t)=(2-e^{-0{,}1t})^3},\\qquad \\boxed{\\overline k=8}.$$\n$$A(t)=e^{0{,}15t},\\qquad \\boxed{\\widetilde k(t)=\\dfrac{K}{L}=e^{0{,}15t}(2-e^{-0{,}1t})^3}.$$\nVới $t\\ge0$, $k$ tăng từ $1$ về $8$; $A$ và $k$ đều dương, tăng nên $\\widetilde k=Ak$ cũng tăng. Mức dừng $8$ thuộc $K/(AL)$, không thuộc $K/L$.",
+        "conditions": "Dữ kiện của bài ở trang 46–48: $k=K/(AL)$, $\\eta=0{,}1$, $\\gamma=0{,}15$, $\\delta=0{,}05$, $s=0{,}6$, $\\alpha=2/3$, $k(0)=A(0)=1$. Xét $t\\ge0$."
       },
       {
         "id": "chuyen-de-10-linear-fund-recall",
@@ -7600,15 +7710,15 @@
       },
       {
         "sectionId": "section-5",
-        "question": "Với $k'=0{,}4\\sqrt{k}-0{,}1k$, trạng thái dừng dương là gì?",
+        "question": "Theo ví dụ Solow cơ bản: $F(L,K)=L^{1/2}K^{1/2}$, $\\eta=\\delta=0{,}1$, $s=0{,}4$. Mức vốn dừng dương là gì?",
         "options": [
-          "$k^*=4$",
-          "$k^*=8$",
-          "$k^*=16$",
-          "$k^*=40$"
+          "$\\overline k=8$",
+          "$\\overline k=16$",
+          "$\\overline k=4$",
+          "$\\overline k=40$"
         ],
         "correctIndex": 2,
-        "explanation": "Đặt $k'=0$ và giả sử $k>0$: $0{,}4\\sqrt{k}=0{,}1k$, do đó $\\sqrt{k}=4$ và $k^*=16$.",
+        "explanation": "$c=\\eta+\\delta=0{,}2$, nên $k'=0{,}4\\sqrt{k}-0{,}2k$. Với $k>0$, $k'=0$ cho $\\sqrt{k}=2$, suy ra $\\overline k=4$.",
         "id": "chuyen-de-10-check-7"
       },
       {
@@ -7691,15 +7801,15 @@
       },
       {
         "sectionId": "solow-initial-value",
-        "question": "Mô hình Solow là $k'=sAk^\\alpha-ck$, với $s,A,c>0$, $\\alpha=2/3$. Trên nhánh $k>0$, biến nào tuyến tính hóa phương trình?",
+        "question": "Với mô hình $k'+ck=sk^\\alpha$, $s,c>0$, $\\alpha=2/3$, trên nhánh $k>0$ cần đặt biến nào để có phương trình tuyến tính?",
         "options": [
-          "$v=k^2$",
-          "$v=\\sqrt{k}$",
-          "$v=k^{1/3}$",
-          "$v=k^{2/3}$"
+          "$u=k^2$",
+          "$u=\\sqrt{k}$",
+          "$u=k^{1/3}$",
+          "$u=k^{2/3}$"
         ],
         "correctIndex": 2,
-        "explanation": "Đặt $v=k^{1-\\alpha}=k^{1/3}$, thu được $v'+(c/3)v=sA/3$. Sau khi giải, trả về $k=v^3$ trên nhánh dương phù hợp.",
+        "explanation": "Đặt $u=k^{1-\\alpha}=k^{1/3}$, ta được $u'+(c/3)u=s/3$. Sau khi giải, trả về $k=u^3$ trên nhánh dương.",
         "id": "chuyen-de-10-completion-5"
       },
       {
@@ -7745,7 +7855,8 @@
       "Slide LXT · slides-lec9_Vie.pdf · trang PDF 15",
       "Slide PNTA · Chương 7 · trang PDF 22–24",
       "Slide PNTA · Chương 7 · trang PDF 36–38",
-      "Slide PNTA · Chương 7 · trang PDF 7–9, 15–18"
+      "Slide PNTA · Chương 7 · trang PDF 7–9, 15–18",
+      "Chương 7 - Phương trình vi phân (cập nhật).pdf · trang 38–48 · mô hình Solow cấp một"
     ],
     "contentVersion": "2026-11-14.1"
   }

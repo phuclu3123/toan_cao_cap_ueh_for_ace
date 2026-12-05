@@ -364,7 +364,7 @@ Cắt ở bậc cần dùng và giữ phần dư khi phải đánh giá sai số
   },
 };
 
-// PNTA chapter 7, pp. 35–38 uses this substitution in the Solow model.
+// Updated chapter 7, pp. 41–47 uses this substitution in the Solow model.
 export const bernoulliReference = {
   id:'ode-bernoulli', title:'Dạng Bernoulli và phép đổi biến trong Solow',
   recognition:'Lũy thừa của ẩn xuất hiện cạnh một phương trình tuyến tính cấp một.',
@@ -374,8 +374,9 @@ Trên nhánh $y\ne0$, đặt $v=y^{1-\alpha}$:
 $$v'=(1-\alpha)y^{-\alpha}y',\qquad v'+(1-\alpha)p(x)v=(1-\alpha)q(x).$$
 Giải phương trình tuyến tính theo $v$, rồi trả về nhánh $y$ phù hợp. Nếu $\alpha=0$, phương trình đã tuyến tính; nếu $\alpha=1$, gộp thành $y'+(p-q)y=0$.
 
-Trong Solow: $k'=sAk^\alpha-ck$, $k>0$, $0<\alpha<1$:
-$$v=k^{1-\alpha}\quad\Longrightarrow\quad v'+(1-\alpha)cv=(1-\alpha)sA.$$
+Trong dạng Solow của tài liệu: $k'+ck=sk^\alpha$, $k>0$, $0<\alpha<1$:
+$$u=k^{1-\alpha}\quad\Longrightarrow\quad u'+(1-\alpha)cu=(1-\alpha)s.$$
+Mô hình cơ bản dùng $k=K/L$, $c=\eta+\delta$. Mô hình lao động hiệu quả dùng $k=K/(AL)$, $c=\eta+\delta+\gamma$, với $A'=\gamma A$. $A(t)$ là công nghệ biến thiên, không phải một hệ số hằng nhân vào vế phải.
 Nghiệm $y\equiv0$ hoặc $k\equiv0$ chỉ được nhận khi biểu thức gốc xác định và thỏa phương trình.`,
 };
 

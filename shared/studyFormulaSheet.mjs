@@ -4,6 +4,7 @@
 import { derivativeTable, matrixPowers, matrixPowerPatterns, matrixProductProperties, determinantProperties, systemCompatibility, systemEconomicFeasibility, rankReference, calculusReference, limitTransformations, continuityReference, oneVariableGlobal, formulaOverrides, bernoulliReference, secondOrderReference } from './studyFormulaEditorial.mjs';
 import { matrixFamilies, casioSystems, casioSystemExample, integralFamilies, integrationSubstitution, practiceOverrides } from './studyFormulaPractice.mjs';
 import { inputOutputScaling, inputOutputOutgoing, inputOutputIncoming } from './studyInputOutput.mjs';
+import { solowSections } from './studySolow.mjs';
 // Keep second differentials; the excluded material is second-order ODEs.
 const excludedFormulaSections = new Set(secondOrderReference.map(section => `chuyen-de-10/${section.id}`));
 export function extractStudyFormulas(value) {
@@ -81,6 +82,11 @@ export function studyFormulaSheet(content) {
     sections.splice(index < 0 ? sections.length : index + 1, 0, oneVariableGlobal);
   }
   if (content.id === 'chuyen-de-10') {
+    for (const reference of solowSections) {
+      const current = sections.findIndex(section => section.id === reference.id);
+      if (current >= 0) sections[current] = { ...sections[current], ...reference };
+      else addAfter(reference, reference.id === 'solow-technology' ? 'solow-initial-value' : 'solow-technology');
+    }
     addAfter(integralFamilies, 'section-1');
     addAfter(integrationSubstitution, 'section-1');
     const first = ['integration-function-families', 'section-1', 'integration-substitution', 'ode-parts', 'rational-integration'];
