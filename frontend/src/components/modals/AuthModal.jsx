@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import TurnstileWidget from '../TurnstileWidget';
+import OtpCodeInput from './OtpCodeInput';
 import {
   ArrowLeft,
   CircleUserRound,
+  Eye,
+  EyeOff,
   KeyRound,
   Lock,
   Mail,
@@ -94,6 +97,7 @@ export default function AuthModal({
   const previouslyFocusedRef = useRef(null);
   const providerRequestInFlightRef = useRef(false);
   const googleTabAbortRef = useRef(null);
+  const resetVerifyAbortRef = useRef(null);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -123,6 +127,12 @@ export default function AuthModal({
   const [internalIsOtpSent, setInternalIsOtpSent] = useState(false);
   const [internalOtpLoading] = useState(false);
   const [internalProviderLoading, setInternalProviderLoading] = useState(false);
+  const [verifiedReset, setVerifiedReset] = useState(null);
+  const [verifyingReset, setVerifyingReset] = useState(false);
+  const [resendAt, setResendAt] = useState(0);
+  const [clockNow, setClockNow] = useState(Date.now);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Resolved Props
   const authMode = propAuthMode !== undefined ? propAuthMode : internalAuthMode;
@@ -157,6 +167,30 @@ export default function AuthModal({
   const forgotConfirmNewPassword = propForgotConfirmNewPassword !== undefined ? propForgotConfirmNewPassword : internalForgotConfirmNewPassword;
   const setForgotConfirmNewPassword = propSetForgotConfirmNewPassword || setInternalForgotConfirmNewPassword;
   const forgotLoading = propForgotLoading !== undefined ? propForgotLoading : internalForgotLoading;
+  const resetVerified = verifiedReset?.email === forgotEmail && verifiedReset?.code === forgotOtp;
+  const resendSeconds = Math.max(0, Math.ceil((resendAt - clockNow) / 1000));
+  const resetContext = showLoginModal && authMode === 'forgot' ? `${forgotEmail}:${forgotStep}` : '';
+  const [previousResetContext, setPreviousResetContext] = useState(resetContext);
+  // Reset local form state when its controlled identity changes, before the
+  // children render. This avoids an extra effect render with stale OTP state.
+  if (previousResetContext !== resetContext) {
+    setPreviousResetContext(resetContext);setVerifiedReset(null);
+    setShowNewPassword(false);setShowConfirmPassword(false);
+    if (resetContext && forgotStep === 2) setResendAt(clockNow + 60000);
+  }
+
+  useEffect(() => {
+    if (!showLoginModal || authMode !== 'forgot') {
+      resetVerifyAbortRef.current?.abort();
+    }
+    return () => resetVerifyAbortRef.current?.abort();
+  }, [showLoginModal, authMode]);
+
+  useEffect(() => {
+    if (!showLoginModal || authMode !== 'forgot' || forgotStep !== 2 || resendSeconds === 0) return;
+    const timer = setInterval(() => setClockNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [showLoginModal, authMode, forgotStep, resendSeconds]);
 
   const phoneInput = propPhoneInput !== undefined ? propPhoneInput : internalPhoneInput;
   const setPhoneInput = propSetPhoneInput || setInternalPhoneInput;
@@ -316,6 +350,7 @@ export default function AuthModal({
       if (data.success) {
         setForgotStep(2);
         setAuthSuccessMsg(data.message || 'Mã OTP đã được gửi đến email của bạn.');
+        return true;
       } else {
         setAuthError(data.message || 'Không thể gửi mã OTP!');
       }
@@ -367,6 +402,30 @@ export default function AuthModal({
       setInternalForgotLoading(false);
     }
   });
+
+  const requestResetCode = async (event, token) => {
+    const sent = await handleForgotPasswordSubmit(event, token);
+    if (sent === true) {
+      setForgotOtp('');setForgotNewPassword('');setForgotConfirmNewPassword('');
+      setVerifiedReset(null);setResendAt(Date.now() + 60000);setClockNow(Date.now());
+    }
+  };
+  const verifyResetCode = async event => {
+    event.preventDefault();
+    if (verifyingReset || !/^\d{6}$/.test(forgotOtp)) return;
+    setVerifyingReset(true);setAuthError('');setAuthSuccessMsg('');
+    const email = forgotEmail, code = forgotOtp;
+    const controller = new AbortController();resetVerifyAbortRef.current = controller;
+    const timeout = setTimeout(() => {setAuthError('Máy chủ phản hồi quá lâu. Vui lòng kiểm tra lại mã.');controller.abort();}, 15000);
+    try {
+      const response = await apiFetch('/api/auth/verify-reset-otp', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,otpCode:code}),signal:controller.signal});
+      const data = await readApiJson(response);
+      if (controller.signal.aborted) return;
+      if (data.success) {setVerifiedReset({email,code});setForgotNewPassword('');setForgotConfirmNewPassword('');}
+      else setAuthError(data.message || 'Mã không đúng hoặc đã hết hạn.');
+    } catch (error) {if (!controller.signal.aborted) setAuthError(getAuthRequestErrorMessage(error, 'Chưa thể kiểm tra mã. Vui lòng thử lại.'));}
+    finally {clearTimeout(timeout);setVerifyingReset(false);}
+  };
 
   const handleSendOtp = propHandleSendOtp || (() => {});
   const handleVerifyOtp = propHandleVerifyOtp || (() => {});
@@ -430,7 +489,7 @@ export default function AuthModal({
       panelRef.current?.querySelector('[data-auth-autofocus]')?.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(focusFrame);
-  }, [authMode, forgotStep, isOtpSent, showLoginModal]);
+  }, [authMode, forgotStep, isOtpSent, showLoginModal, resetVerified]);
 
   if (!showLoginModal) return null;
 
@@ -445,7 +504,7 @@ export default function AuthModal({
     : authMode === 'forgot'
       ? forgotStep === 1
         ? 'Khôi phục mật khẩu'
-        : 'Xác nhận mã OTP'
+        : resetVerified ? 'Đặt mật khẩu mới' : 'Kiểm tra email của bạn'
       : authMode === 'phone'
         ? 'Đăng nhập bằng số điện thoại'
         : 'Chào mừng bạn trở lại';
@@ -455,7 +514,7 @@ export default function AuthModal({
     : authMode === 'forgot'
       ? forgotStep === 1
         ? 'Nhập email đã đăng ký để nhận mã OTP gồm 6 chữ số.'
-        : 'Nhập mã OTP trong email và đặt mật khẩu mới cho tài khoản.'
+        : resetVerified ? 'Mã đã được xác minh. Chọn mật khẩu mới cho tài khoản.' : 'Nhập mã gồm 6 chữ số trong email. Bạn có thể dán toàn bộ mã vào ô bên dưới.'
       : authMode === 'phone'
         ? isOtpSent
           ? 'Nhập mã OTP gồm 6 chữ số vừa được gửi đến điện thoại.'
@@ -489,7 +548,7 @@ export default function AuthModal({
     >
       <section
         ref={panelRef}
-        className={`auth-modal-panel auth-modal-${authMode}`}
+        className={`auth-modal-panel auth-modal-${authMode}${authMode === 'forgot' ? ' auth-reset-flow' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -518,7 +577,7 @@ export default function AuthModal({
           </div>
         </header>
 
-        {(authError || authSuccessMsg) && (
+        {(authError || (authSuccessMsg && !(authMode === 'forgot' && forgotStep === 2))) && (
           <div
             className={`auth-modal-alert ${authError ? 'is-error' : 'is-success'}`}
             role={authError ? 'alert' : 'status'}
@@ -695,7 +754,7 @@ export default function AuthModal({
         )}
 
         {authMode === 'forgot' && forgotStep === 1 && (
-          <form className="auth-modal-form" onSubmit={(event) => handleProtectedSubmit(event, handleForgotPasswordSubmit)}>
+          <form className="auth-modal-form" onSubmit={(event) => handleProtectedSubmit(event, requestResetCode)}>
             <label className="auth-field" htmlFor="forgotEmail">
               <span>Email đã đăng ký</span>
               <span className="auth-input-shell">
@@ -735,42 +794,33 @@ export default function AuthModal({
         )}
 
         {authMode === 'forgot' && forgotStep === 2 && (
-          <form className="auth-modal-form" onSubmit={handleResetPasswordSubmit}>
-            <label className="auth-field" htmlFor="forgotOtp">
-              <span>Mã OTP gồm 6 chữ số</span>
-              <span className="auth-input-shell">
-                <ShieldCheck size={17} aria-hidden="true" />
-                <input
-                  id="forgotOtp"
-                  type="text"
-                  value={forgotOtp}
-                  onChange={(event) => setForgotOtp(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="Nhập mã OTP"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
-                  data-auth-autofocus
-                  required
-                />
-              </span>
-            </label>
+          <form className="auth-modal-form" onSubmit={resetVerified ? handleResetPasswordSubmit : verifyResetCode}>
+            <div className="auth-reset-recipient"><span>Email khôi phục</span><strong>{forgotEmail}</strong></div>
+            {!resetVerified && <>
+              <label className="auth-field" htmlFor="forgotOtp"><span>Mã xác minh</span>
+                <OtpCodeInput id="forgotOtp" value={forgotOtp} onChange={value => {setForgotOtp(value);setAuthError('');}} disabled={verifyingReset || forgotLoading} invalid={Boolean(authError)} describedBy="auth-reset-hint"/>
+              </label>
+              <p id="auth-reset-hint" className="auth-helper-copy">Nếu email có tài khoản M4A, mã sẽ được gửi đến địa chỉ trên. Mã dùng trong 10 phút; hãy kiểm tra cả thư mục Spam.</p>
+              <button type="submit" className="auth-primary-button" disabled={verifyingReset || forgotLoading || forgotOtp.length !== 6}>{verifyingReset ? 'Đang kiểm tra mã…' : 'Xác nhận mã'}</button>
+            </>}
 
-            <div className="auth-password-grid">
+            {resetVerified && <><div className="auth-password-grid">
               <label className="auth-field" htmlFor="forgotNewPassword">
                 <span>Mật khẩu mới</span>
                 <span className="auth-input-shell">
                   <Lock size={17} aria-hidden="true" />
                   <input
                     id="forgotNewPassword"
-                    type="password"
+                    type={showNewPassword ? 'text' : 'password'}
                     value={forgotNewPassword}
                     onChange={(event) => setForgotNewPassword(event.target.value)}
                     placeholder="Tối thiểu 10 ký tự"
                     autoComplete="new-password"
                     minLength={10}
+                    data-auth-autofocus
                     required
                   />
+                  <button type="button" className="auth-password-visibility" aria-label={showNewPassword ? 'Ẩn mật khẩu mới' : 'Hiện mật khẩu mới'} aria-pressed={showNewPassword} onClick={() => setShowNewPassword(value => !value)}>{showNewPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button>
                 </span>
               </label>
               <label className="auth-field" htmlFor="forgotConfirmNewPassword">
@@ -779,7 +829,7 @@ export default function AuthModal({
                   <Lock size={17} aria-hidden="true" />
                   <input
                     id="forgotConfirmNewPassword"
-                    type="password"
+                    type={showConfirmPassword ? 'text' : 'password'}
                     value={forgotConfirmNewPassword}
                     onChange={(event) => setForgotConfirmNewPassword(event.target.value)}
                     placeholder="Nhập lại mật khẩu"
@@ -787,6 +837,7 @@ export default function AuthModal({
                     minLength={10}
                     required
                   />
+                  <button type="button" className="auth-password-visibility" aria-label={showConfirmPassword ? 'Ẩn mật khẩu nhập lại' : 'Hiện mật khẩu nhập lại'} aria-pressed={showConfirmPassword} onClick={() => setShowConfirmPassword(value => !value)}>{showConfirmPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button>
                 </span>
               </label>
             </div>
@@ -794,12 +845,15 @@ export default function AuthModal({
             <button type="submit" className="auth-primary-button" disabled={forgotLoading}>
               {forgotLoading ? 'Đang xác nhận…' : 'Đổi mật khẩu'}
             </button>
+            <button type="button" className="auth-text-button auth-center-button" onClick={() => {setVerifiedReset(null);setForgotNewPassword('');setForgotConfirmNewPassword('');setAuthError('');}}>Nhập mã khác</button>
+            </>}
             <div className="auth-form-footer">
               <button
                 type="button"
                 className="auth-back-button"
                 onClick={() => {
                   setForgotStep(1);
+                  setForgotOtp('');setForgotNewPassword('');setForgotConfirmNewPassword('');setVerifiedReset(null);
                   setAuthError('');
                   setAuthSuccessMsg('');
                 }}
@@ -807,11 +861,12 @@ export default function AuthModal({
                 <ArrowLeft size={16} aria-hidden="true" />
                 Đổi email
               </button>
-              <button type="button" className="auth-text-button" onClick={(event) => handleProtectedSubmit(event, handleForgotPasswordSubmit)} disabled={forgotLoading}>
-                Gửi lại mã OTP
+              {!resetVerified && <button type="button" className="auth-text-button" onClick={(event) => handleProtectedSubmit(event, requestResetCode)} disabled={forgotLoading || verifyingReset || resendSeconds > 0}>
+                {forgotLoading ? 'Đang gửi mã…' : resendSeconds > 0 ? `Gửi lại mã sau ${resendSeconds}s` : 'Gửi lại mã'}
               </button>
+              }
             </div>
-            <TurnstileWidget ref={turnstileRef} action="reset_request" />
+            {!resetVerified && resendSeconds === 0 && <TurnstileWidget ref={turnstileRef} action="reset_request" />}
           </form>
         )}
 

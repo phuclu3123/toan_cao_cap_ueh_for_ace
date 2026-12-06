@@ -1,12 +1,12 @@
 /* Night notebook. Keep original photographs, book covers and PDF pages in print colors. */
 :root[data-theme='dark'] {
-  --nav-paper: #1c1d26ed;
-  --nav-line: #d3c9ff29;
+  --nav-paper: #181818;
+  --nav-line: #353535;
   --nav-shadow: #00000055;
   --nav-highlight: #ffffff09;
-  --nav-active: #e2dff9;
-  --nav-on-active: #1c1b29;
-  --nav-hover: #2a2b36;
+  --nav-active: #f1f1f1;
+  --nav-on-active: #111111;
+  --nav-hover: #292929;
   --nav-control: #ffffff05;
   --night-sky: #202e3a;
   --night-lavender: #2c293d;
@@ -15,7 +15,7 @@
   --night-sun: #353023;
 }
 :root[data-theme='dark'] .app-container { background: var(--ui-canvas); }
-:root[data-theme='dark'] .app-container .header-wrapper .navbar { background: var(--nav-paper); border-color: var(--nav-line); }
+:root[data-theme='dark'] .app-container .header-wrapper .navbar { background: var(--nav-paper); border-color: var(--nav-line); backdrop-filter:none; -webkit-backdrop-filter:none; }
 :root[data-theme='dark'] .app-container .navbar :is(.nav-link-item,.control-btn,.notif-trigger-btn,.user-name) { color: var(--ui-ink); }
 :root[data-theme='dark'] .app-container .navbar :is(.nav-link-item.special-link,.nav-link-item.gift-link) { color: var(--ui-copper); }
 :root[data-theme='dark'] .app-container .header-wrapper .btn-login-nav { background: var(--ui-accent); color: var(--ui-on-accent); border: 1px solid transparent; border-radius: 999px; }

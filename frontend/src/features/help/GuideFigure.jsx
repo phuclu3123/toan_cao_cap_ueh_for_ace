@@ -25,7 +25,7 @@ function Photograph({ shot, title, demonstration, onReady }) {
 
 export default function GuideFigure({ shot, title }) {
   const [ready,setReady]=useState(false);
-  const demonstration=useGuideDemonstration(shot?.targets?.length||0,ready);
+  const {figureRef,...demonstration}=useGuideDemonstration(shot?.targets?.length||0,ready);
   const [expanded, setExpanded] = useState(false), [zoom, setZoom] = useState(1);
   const ref = useRef(null), trigger = useRef(null), viewport = useRef(null), initialZoom = useRef(1);
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function GuideFigure({ shot, title }) {
   const open = () => { const fit = Math.max(.5, Math.min(1, (window.innerWidth - 48) / shot.width)); initialZoom.current = fit; setZoom(fit); setExpanded(true); };
   const close = () => { ref.current?.close(); setExpanded(false); setZoom(1); trigger.current?.focus({ preventScroll: true }); };
   return <>
-    <figure className="hc-step-photo" ref={demonstration.figureRef}>
+    <figure className="hc-step-photo" ref={figureRef}>
       <button ref={trigger} type="button" className="hc-photo-open" aria-label={`Phóng to ảnh: ${title}`} onClick={open}><Photograph shot={shot} title={title} demonstration={expanded?undefined:demonstration} onReady={()=>setReady(true)}/></button>
       <figcaption><span>{shot.provenance?.kind === 'local-fixture' ? 'Giao diện M4A · Dữ liệu mẫu minh họa' : 'Ảnh chụp giao diện máy tính'}</span><div className="hc-photo-caption-actions">{shot.targets?.length>0&&!demonstration.reduced&&<button type="button" className="hc-text-button hc-demo-control" onClick={demonstration.toggle} aria-pressed={demonstration.playing}>{demonstration.playing?<Pause size={14}/>:<Play size={14}/>} {demonstration.playing?'Dừng minh họa':'Xem thao tác'}</button>}<button type="button" className="hc-text-button" onClick={open}><Maximize2 size={15}/>Xem ảnh rõ hơn</button></div></figcaption>
       {shot.src.includes('payment-demo-qr') && <p className="hc-photo-demo-note">QR minh họa không dùng để thanh toán. Khi mua khóa, chỉ quét QR trên đơn của chính bạn.</p>}

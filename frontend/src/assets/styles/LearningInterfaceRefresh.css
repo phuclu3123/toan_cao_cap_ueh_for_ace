@@ -77,7 +77,7 @@
 :root[data-theme='light'] :is(.learning-player,.learning-access-dialog) { --lp-accent:#191918; }
 :root[data-theme='light'] :is(.learning-player__header,.learning-player__footer,.learning-player__playlist,.learning-player__settings) { background:#fffefd; }
 :root[data-theme='light'] .learning-player__lesson.is-current { color:#191918; background:#e6e8f4; }
-:root[data-theme='light'] .learning-next-button { background:#191918; color:#fff; border-radius:9px; }
+:root[data-theme='light'] .learning-next-button { background:#191918; color:#fff; border-radius:0; }
 :root[data-theme='light'] .course-unlock { background:#fffefd; color:#191918; border-color:#e4e0d9; }
 :root[data-theme='light'] :is(.course-unlock__primary,.enrollment-primary-action) { background:#191918; color:#fff; border-color:#191918; box-shadow:none; }
 :root[data-theme='light'] :is(.course-unlock__primary:hover,.enrollment-primary-action:hover:not(:disabled)) { background:#353432; border-color:#353432; }

@@ -50,7 +50,9 @@ export const connectDB = async (onConnectedCallback) => {
     try {
       await mongoose.connect(uri, {
         dbName: process.env.MONGODB_DB_NAME || 'UEH_TCC',
-        serverSelectionTimeoutMS: 4000
+        // Atlas DNS/TLS discovery can exceed four seconds on a cold connection.
+        // Keep startup bounded while allowing normal discovery to complete.
+        serverSelectionTimeoutMS: 10000
       });
       console.log('✅ Đã kết nối thành công MongoDB Atlas (Online)');
       if (onConnectedCallback) {

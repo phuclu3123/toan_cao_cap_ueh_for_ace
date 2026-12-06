@@ -1,4 +1,6 @@
-export const escapeHtml=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+import { renderEmailDocument, emailEscape } from '../../../platform/mail/emailDocument.js';
+import { emailPresentation } from './emailPresentation.js';
+export const escapeHtml=emailEscape;
 export const validEmail=value=>typeof value==='string' && value.length<=254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value) && !value.toLowerCase().endsWith('.invalid');
 export const safePath=value=>typeof value==='string' && /^\/(?!\/)/.test(value) && !/[\\\u0000-\u001f]/.test(value) ? value : '/';
 export function publicOrigin() {
@@ -40,12 +42,11 @@ export function notificationContent(kind,p={}) {
   const data=definitions[kind]; if(!data || !data[0] || !data[1]) throw new Error('UNKNOWN_NOTIFICATION_KIND');
   return {title:data[0],message:data[1],action:data[2],link:safePath(p.link || (p.courseId?`/course/${encodeURIComponent(p.courseId)}`:'/'))};
 }
-export function renderEmail(kind,payload,{unsubscribeUrl}={}) {
+export function renderEmail(kind,payload={}, {unsubscribeUrl}={}) {
   const c=notificationContent(kind,payload),url=new URL(c.link,publicOrigin()).href;
-  const time=payload.occurredAt?new Date(payload.occurredAt):null;
-  const details=[payload.orderCode && ['Mã đơn / giao dịch',String(payload.orderCode)], payload.reference && ['Mã đối soát',payload.reference], time && Number.isFinite(+time) && ['Thời gian',time.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})]].filter(Boolean);
   const support=validEmail(process.env.NOTIFICATION_REPLY_TO)?process.env.NOTIFICATION_REPLY_TO:'';
-  const text=[c.title,c.message,...details.map(([k,v])=>`${k}: ${v}`),`${c.action}: ${url}`,support?`Hỗ trợ: ${support}`:'',unsubscribeUrl?`Ngừng nhận giới thiệu khóa học: ${unsubscribeUrl}`:''].filter(Boolean).join('\n\n');
-  const html=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#faf8f5;color:#202720;font-family:Arial,sans-serif"><table role="presentation" width="100%"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" style="max-width:600px;background:#fff;border-radius:20px"><tr><td style="padding:32px"><p style="color:#536b50;font-size:14px">α∫M4A · Math for all • Aim for A</p><h1 style="font-size:25px;line-height:1.4">${escapeHtml(c.title)}</h1><p style="line-height:1.8">${escapeHtml(c.message)}</p>${details.map(([k,v])=>`<p style="font-size:14px"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</p>`).join('')}<p style="padding:18px 0"><a href="${escapeHtml(url)}" style="display:inline-block;padding:14px 22px;background:#264b3b;color:#fff;border-radius:10px;text-decoration:none">${escapeHtml(c.action)}</a></p><p style="font-size:13px;line-height:1.8;color:#606c61">${support?`Cần hỗ trợ? Phản hồi email này hoặc liên hệ ${escapeHtml(support)}.`:'Học hiểu. Làm được.'}</p>${unsubscribeUrl?`<p style="font-size:12px"><a href="${escapeHtml(unsubscribeUrl)}">Ngừng nhận email giới thiệu khóa học</a></p>`:''}</td></tr></table></td></tr></table></body></html>`;
-  return {subject:`[α∫M4A] ${c.title}`,text,html};
+  const presentation=emailPresentation(kind,payload,c);
+  if(unsubscribeUrl) presentation.reason='Bạn nhận email giới thiệu này vì đã bật nhận thông tin giới thiệu khóa học trong tùy chọn thông báo M4A.';
+  const document=renderEmailDocument({title:c.title,...presentation,support,unsubscribeUrl,action:{label:c.action,url,siteUrl:publicOrigin()}});
+  return {subject:`[α∫M4A] ${c.title}`,...document};
 }

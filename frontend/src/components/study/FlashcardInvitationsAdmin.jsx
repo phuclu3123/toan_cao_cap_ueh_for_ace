@@ -22,8 +22,11 @@ export default function FlashcardInvitationsAdmin({ refreshToken }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [failures, setFailures] = useState([]);
+  const requestKey = JSON.stringify([page,status,invitePage,refresh,refreshToken]);
+  const [previousRequestKey,setPreviousRequestKey] = useState(requestKey);
+  if(previousRequestKey!==requestKey) {setPreviousRequestKey(requestKey);setLoading(true);setError('');setSelected([]);}
   useEffect(() => {
-    const controller = new AbortController(); setLoading(true); setError(''); setSelected([]);
+    const controller = new AbortController();
     Promise.all([listFlashcardInvitations(invitePage, controller.signal), listFlashcardRequests(page, status, controller.signal)])
       .then(([links, pending]) => { if (!controller.signal.aborted) { setInvitations(links); setRequests(pending); } })
       .catch(failure => { if (!controller.signal.aborted) setError(failure.message); })

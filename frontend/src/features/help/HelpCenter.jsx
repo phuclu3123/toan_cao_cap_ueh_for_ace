@@ -20,10 +20,10 @@ const entryTopics = [
   { id: 'cong-dong', title: 'Hỏi đáp', body: 'Đặt câu hỏi và trao đổi cách giải.', paper: 'sun', image: 'community-question-detail-user' },
 ];
 
-function SearchBox({ initialValue = '', compact = false, onSubmit }) {
+function SearchBox(props) { return <SearchBoxForm key={props.initialValue || ''} {...props}/>; }
+function SearchBoxForm({ initialValue = '', compact = false, onSubmit }) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef(null);
-  useEffect(() => setValue(initialValue), [initialValue]);
   return <form className={`hc-search ${compact ? 'is-compact' : ''}`} role="search" onSubmit={event => { event.preventDefault(); onSubmit(value.trim()); }}>
     <Search size={17} aria-hidden="true"/><input ref={inputRef} type="search" name="q" aria-label="Tìm hướng dẫn" placeholder="Tìm hướng dẫn…" value={value} onChange={event => setValue(event.target.value)} autoComplete="off"/>
     {value && <button className="hc-search-clear" type="button" aria-label="Xóa từ khóa" onClick={() => { setValue(''); inputRef.current?.focus(); }}><X size={15}/></button>}
@@ -37,11 +37,11 @@ function FeatureAction({ item }) {
   return <Link className="hc-button" to={item.href}>{item.action}<ArrowRight size={15}/></Link>;
 }
 
-function GuideSidebar({ current, selectedCategory = '', query = '' }) {
+function GuideSidebar(props) { return <GuideSidebarContent key={props.current?.category || props.selectedCategory || 'bat-dau'} {...props}/>; }
+function GuideSidebarContent({ current, selectedCategory = '', query = '' }) {
   const navigate = useNavigate();
   const activeCategory = current?.category || selectedCategory;
   const [opened, setOpened] = useState(activeCategory || 'bat-dau');
-  useEffect(() => { if (activeCategory) setOpened(activeCategory); }, [activeCategory]);
   return <aside className="hc-sidebar" aria-label="Danh mục hướng dẫn">
     <Link className="hc-sidebar-home" to="/huong-dan"><ArrowLeft size={15}/>Hướng dẫn M4A</Link>
     <SearchBox compact initialValue={query} onSubmit={value => navigate(`/huong-dan${value ? `?q=${encodeURIComponent(value)}` : '?tat-ca=1'}`)}/>
@@ -93,7 +93,7 @@ function HelpArticle({ item }) {
     const anchor = location.hash ? document.getElementById(`buoc-${initialStep + 1}`) : null;
     const frame = requestAnimationFrame(() => anchor?.scrollIntoView({ block: 'start' }));
     return () => { observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(timer.current); };
-  }, [item.slug]);
+  }, [item.slug, initialStep, location.hash]);
   const copy = async () => { clearTimeout(timer.current); try { await navigator.clipboard.writeText(window.location.origin + guidePath(item.slug)); setCopied('Đã sao chép liên kết.'); } catch { setCopied('Bạn có thể sao chép đường dẫn trên thanh địa chỉ.'); } timer.current = setTimeout(() => setCopied(''), 4000); };
   return <div className="hc-doc-layout"><GuideSidebar current={item}/><article className="hc-article" id="hc-main" tabIndex="-1">
     <nav className="hc-breadcrumb" aria-label="Đường dẫn"><Link to="/huong-dan">Hướng dẫn</Link><ChevronRight size={13}/><Link to={`/huong-dan?muc=${category.id}`}>{category.title}</Link></nav>

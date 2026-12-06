@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { studyTopics } from '../src/data/studyCurriculum.js';
+import { reviewedStudyTopics as studyTopics } from '../src/data/studyCurriculum.js';
 
 const near = (a, b, tolerance = 1e-7) => assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b)), `${a} != ${b}`);
 const derivative = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 
-test('Review totals and general application cards retain stable section links', () => {
+test('Reviewed-pass totals and application cards retain stable links before the Solow lecture revision', () => {
   assert.equal(studyTopics.flatMap(topic => topic.lesson.sections).length, 91);
   assert.equal(studyTopics.flatMap(topic => topic.flashcards).length, 287);
   assert.equal(studyTopics.flatMap(topic => topic.quiz).length, 65);

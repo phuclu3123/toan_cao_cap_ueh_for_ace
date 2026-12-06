@@ -3,7 +3,7 @@
 :root[data-theme='dark'] .campus-home .hp-intro { isolation: isolate; }
 :root[data-theme='dark'] .campus-home .hp-intro::before {
   z-index: 0;
-  background: radial-gradient(ellipse at 77% 37%,#b2a4f41c,transparent 43%),radial-gradient(ellipse at 88% 58%,#9cd9ed14,transparent 32%);
+  background: none;
 }
 :root[data-theme='dark'] .campus-home .night-stars { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
 .night-star-points { opacity: .46; }
@@ -73,7 +73,7 @@
 :root[data-theme='dark'] .campus-home .hp-mementos-doodles > path:nth-child(-n+2) { opacity: .15; }
 :root[data-theme='dark'] .campus-home .hp-memento-art { filter: drop-shadow(0 0 13px #b9deeb40); }
 :root[data-theme='dark'] .campus-home .hp-portfolio-note > a { color: var(--ui-pastel-sky); }
-:root[data-theme='dark'] #footer { background-image: radial-gradient(ellipse at 88% 20%,#f8e6a418,transparent 35%),radial-gradient(ellipse at 8% 25%,#bec9ed14,transparent 35%); }
+:root[data-theme='dark'] #footer { background-image: none; }
 
 /* A neon demonstration cabinet: the mathematical strokes are the light source. */
 :root[data-theme='dark'] .campus-home .hp-math-lab {

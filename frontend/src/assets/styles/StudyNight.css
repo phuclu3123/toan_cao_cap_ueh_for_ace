@@ -2,17 +2,17 @@
 :root[data-theme='dark'] .app-container.study-route { background:var(--ui-canvas,#101114); }
 :root[data-theme='dark'] .app-container.study-route .study-workspace,
 :root[data-theme='dark'] .study-editor {
-  --s-ground:#101114; --s-paper:#1a1b21; --s-soft:#24252f;
-  --s-text:#f1f0f5; --s-muted:#b6b7c7; --s-border:#393b48;
-  --s-control:#777b92; --s-accent:#c9c2f6; --s-active:#302e43;
+  --s-ground:var(--ui-canvas); --s-paper:var(--ui-paper); --s-soft:var(--ui-soft);
+  --s-text:var(--ui-ink); --s-muted:var(--ui-muted); --s-border:var(--ui-line);
+  --s-control:#939393; --s-accent:#f1f1f1; --s-active:#292929;
   --s-warn:#f0b3ba; --s-positive:#b4dfd2; --s-on-accent:#242332;
   color:var(--s-text);
 }
 :root[data-theme='dark'] .app-container.study-route .math-explorer:is(.course-scene,.matrix-arithmetic,.matrix-flow-movie,.triangle-gallery,.reviewed-scene) { background:var(--s-soft); }
 :root[data-theme='dark'] .app-container.study-route .header-wrapper .navbar,
-:root[data-theme='dark'] .app-container.study-route .header-wrapper.scrolled .navbar { background:#1c1d26f5; border-color:#3d3d4c; box-shadow:0 8px 28px #0002; }
-:root[data-theme='dark'] .app-container.study-route .nav-link-item:hover { background:#303044!important; }
-:root[data-theme='dark'] .app-container.study-route .nav-link-item.active:hover { background:#edeaff!important; }
+:root[data-theme='dark'] .app-container.study-route .header-wrapper.scrolled .navbar { background:var(--nav-paper); border-color:var(--nav-line); box-shadow:0 8px 28px #0002; }
+:root[data-theme='dark'] .app-container.study-route .nav-link-item:hover { background:#292929!important; }
+:root[data-theme='dark'] .app-container.study-route .nav-link-item.active:hover { background:#f1f1f1!important; }
 :root[data-theme='dark'] .app-container.study-route .study-sheet { background:var(--s-paper); border-color:var(--s-border); }
 :root[data-theme='dark'] .app-container.study-route .math-explorer {
   --s-paper:#fff; --s-soft:#f1f3fa; --s-text:#293448; --s-muted:#536078;

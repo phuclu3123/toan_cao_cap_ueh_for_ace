@@ -38,6 +38,7 @@ import SearchModal from './modals/SearchModal';
 import UploadModal from './modals/UploadModal';
 import AuthModal from './modals/AuthModal';
 import GuideNavigation from './layout/GuideNavigation';
+import { openGuideWelcome } from '../features/help/welcomeEvents';
 
 const PROFESSOR_NAMES = {
   pnta: 'Thầy Phan Ngô Tuấn Anh',
@@ -830,7 +831,7 @@ export default function Navbar({ authenticationOnly = false }) {
     };
 
     handleOAuthReturn();
-  }, [navigate, setLoggedInUser, showAuthProgress]);
+  }, [navigate, setLoggedInUser, showAuthProgress, location.pathname]);
 
   // Start a normal tab directly from the click and trust the backend session
   // only after the tab has completed Google's authorization-code flow.
@@ -960,7 +961,7 @@ export default function Navbar({ authenticationOnly = false }) {
         }
         setAuthSuccessMsg(data.message || 'Mã OTP gồm 6 chữ số đã được gửi đến email của bạn.');
         setForgotStep(2);
-        return;
+        return true;
       }
 
       setAuthError(data.message || 'Email này chưa đăng ký tài khoản trên hệ thống.');
@@ -1277,7 +1278,7 @@ export default function Navbar({ authenticationOnly = false }) {
             {/* Theme & Language Controls */}
             <div className="nav-controls">
               <NotificationDropdown />
-              <Link to="/huong-dan" className="control-btn" aria-label="Hướng dẫn sử dụng M4A" title="Hướng dẫn sử dụng" onClick={handleNavClick}><CircleHelp size={18}/></Link>
+              <button type="button" className="control-btn" aria-label="Hướng dẫn sử dụng M4A" aria-haspopup="dialog" title="Hướng dẫn sử dụng" onClick={() => { setIsOpen(false); setShowUserDropdown(false); setShowLangMenu(false); openGuideWelcome(); }}><CircleHelp size={18}/></button>
 
               <button
                 type="button"

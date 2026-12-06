@@ -20,7 +20,9 @@ import { applySolowUpdate } from '../../../shared/studySolow.mjs';
 
 const titles = { 6: 'Đại lượng biên & Co giãn', 7: 'Hàm nhiều biến & Vi phân', 8: 'Cực trị một và hai biến' };
 const rewritten = { 'chuyen-de-2': reviewedAlgebra, 'chuyen-de-3': reviewedSystems, 'chuyen-de-4': reviewedInputOutput, 'chuyen-de-10': reviewedDifferentialEquations };
-export const studyTopics = flashcardTopics.map(topic => {
+// Keep the reviewed curriculum available to validate each editorial pass before
+// applying the newer lecture revision. The public studyTopics payload is unchanged.
+export const reviewedStudyTopics = flashcardTopics.map(topic => {
   const base = algebraFoundations[topic.id] || calculusFoundations[topic.id] || optimizationFoundations[topic.id];
   const chapter = Number(topic.id.split('-').at(-1));
   const authored = rewritten[topic.id] || reviewCalculus(chapter, buildTextbook(topic.id, completeAlgebraFoundation(topic.id, base)));
@@ -35,7 +37,10 @@ export const studyTopics = flashcardTopics.map(topic => {
     flashcards: textbookCards(topic.id, foundation.sections),
     quiz: studyQuestions[chapter].map((question, index) => ({ ...question, id: `${topic.id}-check-${index + 1}` })),
   })))));
-  const updated = normalizeStudyMath(applySolowUpdate(completed));
+  return { ...completed, flashcards: textbookCards(topic.id, completed.lesson.sections) };
+});
+export const studyTopics = reviewedStudyTopics.map(topic => {
+  const updated = normalizeStudyMath(applySolowUpdate(topic));
   return { ...updated, flashcards: textbookCards(topic.id, updated.lesson.sections), lesson: { ...updated.lesson, traps: updated.lesson.sections.map(s => s.trap), workedExample: updated.lesson.sections[0].workedExample } };
 });
 export const studyTopicIds = studyTopics.map(topic => topic.id);

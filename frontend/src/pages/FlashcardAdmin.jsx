@@ -26,7 +26,7 @@ function AdminWorkspace() {
   const [query, setQuery] = useState('');
   const [listing, setListing] = useState(null);
   const [refresh, setRefresh] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [emails, setEmails] = useState('');
   const [expiry, setExpiry] = useState('');
@@ -57,7 +57,7 @@ function AdminWorkspace() {
     else blocker.reset();
   }, [blocker]);
   useEffect(() => {
-    if (tab === 'invitations') { setLoading(false); return; }
+    if (tab === 'invitations') return;
     const controller = new AbortController();
     // Loading is reset by the user's navigation handler; a stale page is never actionable.
     listFlashcardAdmin(tab, page, query, controller.signal).then(data => {
@@ -71,7 +71,7 @@ function AdminWorkspace() {
   }, [action]);
   // Reload server state after every mutation instead of guessing the resulting rows.
   const handleRefresh = () => { setLoading(true); setRefresh(value => value + 1); };
-  const handleTab = next => { setTab(next); setPage(1); setQuery(''); setSearch(''); setLoading(true); setError(''); };
+  const handleTab = next => { setTab(next); setPage(1); setQuery(''); setSearch(''); setLoading(next !== 'invitations'); setError(''); };
   const handlePage = next => { setPage(next); setLoading(true); };
   const handleSearch = event => { event.preventDefault(); setQuery(search); setPage(1); handleRefresh(); };
   // Accept a JSON list of registered emails or {"emails": [...]} and validate before submitting.

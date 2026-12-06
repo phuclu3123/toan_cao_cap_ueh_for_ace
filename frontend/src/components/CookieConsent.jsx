@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ShieldCheck, X, ChevronRight } from 'lucide-react';
+import { Info, X } from 'lucide-react';
 import { CONSENT_SETTINGS_EVENT, readConsent, saveConsent } from '../utils/cookieConsent';
 import '../assets/styles/CookieConsent.css';
 
@@ -32,13 +32,11 @@ export default function CookieConsent({ settingsOnly = false }) {
   };
   return createPortal(<>
     {!settingsOnly && !consent && !settings && <section className="cookie-banner privacy-ui" aria-label="Lựa chọn cookie">
-      <div className="cookie-copy"><ShieldCheck size={22} aria-hidden="true" /><div>
-        <p className="cookie-eyebrow">Cookie & quyền riêng tư</p>
-        <h2>Cho phép lưu dữ liệu học tập?</h2>
-        <p>α∫M4A dùng cookie cần thiết để duy trì đăng nhập và bảo mật. Khi bạn cho phép, tiến độ học, thẻ tự tạo và lịch sử luyện đề sẽ được lưu trên thiết bị này.</p>
-        <button className="privacy-link" onClick={() => setSettings(true)}>Chi tiết và tùy chỉnh <ChevronRight size={14} aria-hidden="true" /></button>
+      <div className="cookie-copy"><Info size={23} aria-hidden="true" /><div>
+        <h2>Cookie và dữ liệu học tập</h2>
+        <p>M4A dùng cookie cần thiết để duy trì đăng nhập và bảo mật. Bạn có thể cho phép lưu tiến độ, thẻ tự tạo và lịch sử luyện đề trên thiết bị để dùng trong những lần truy cập sau. Bạn có thể đổi lựa chọn tại “Cài đặt cookie” ở cuối trang.</p>
       </div></div>
-      <div className="cookie-actions"><button onClick={() => handleSave(false)}>Chỉ dùng cần thiết</button><button className="privacy-primary" onClick={() => handleSave(true)}>Cho phép lưu</button></div>
+      <div className="cookie-actions"><button onClick={() => handleSave(true)}>Cho phép lưu</button><button onClick={() => handleSave(false)}>Chỉ cần thiết</button><button onClick={() => setSettings(true)}>Tùy chỉnh cookie</button></div>
     </section>}
     {settings && <dialog className="cookie-dialog privacy-ui" ref={dialogRef} aria-labelledby="cookie-title" onCancel={() => setSettings(false)}>
       <div className="cookie-dialog-heading"><div><p className="privacy-caption">α∫M4A · Quyền riêng tư</p><h2 id="cookie-title">Tùy chọn cookie và lưu trữ</h2></div><button className="privacy-icon" onClick={() => setSettings(false)} aria-label="Đóng tùy chọn cookie"><X size={20} /></button></div>

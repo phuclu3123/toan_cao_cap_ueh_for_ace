@@ -1,10 +1,12 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, BookOpen, CircleHelp, FileCheck2, GraduationCap, MessageSquareText, Users, X } from 'lucide-react';
 import { LanguageContext } from '../../App';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import useCourseCatalog from '../../hooks/useCourseCatalog';
+import GuideWelcomeArtwork from './GuideWelcomeArtwork';
+import { GUIDE_WELCOME_OPEN_EVENT } from './welcomeEvents';
 import './guide-welcome.css';
 
 const SEEN_KEY = 'm4a:guide-welcome:2026-12-v1';
@@ -47,7 +49,7 @@ function WelcomeDialog({ onClose }) {
         <Link className="m4a-welcome-primary" to="/huong-dan" onClick={close}><BookOpen size={18}/>{en ? 'Explore the guide' : 'Khám phá hướng dẫn'}<ArrowRight size={18}/></Link>
       </section>
       <aside className="m4a-welcome-course">
-        <div className="m4a-welcome-course-art"><img src="/images/courses/calculus.svg" alt="" width="640" height="400"/>{isFree && <span>{en ? 'FREE TO LEARN' : 'HỌC MIỄN PHÍ'}</span>}</div>
+        <div className="m4a-welcome-course-art"><GuideWelcomeArtwork /></div>
         <div className="m4a-welcome-course-copy"><span className="m4a-welcome-course-label"><GraduationCap size={16}/>{isFree ? en ? 'Free for the community' : 'Miễn phí cho cộng đồng' : en ? 'Video lessons' : 'Bài giảng video'}</span><h3>{en ? 'Self-study Advanced Mathematics' : 'Tự học Toán cao cấp'}</h3><p>{en ? 'Build your foundations with structured video lessons.' : 'Từ nền tảng đến ứng dụng, học theo từng bài giảng video.'}</p><Link to="/course/tu-hoc-toan-cao-cap" onClick={close}>{isFree ? en ? 'Explore the free course' : 'Xem khóa học miễn phí' : en ? 'Explore the course' : 'Khám phá khóa học'}<ArrowRight size={16}/></Link></div>
       </aside>
     </div>
@@ -58,8 +60,15 @@ function WelcomeDialog({ onClose }) {
 export default function GuideWelcome() {
   const location = useLocation();
   const [dismissed, setDismissed] = useState(() => safeLocalStorage.getItem(SEEN_KEY) === '1');
-  const [open, setOpen] = useState(false);
+  const [openPage, setOpenPage] = useState(null);
+  const open = openPage === location.pathname;
+  const setOpen = useCallback(value => setOpenPage(value ? location.pathname : null), [location.pathname]);
   const eligible = entryPages.has(location.pathname);
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(GUIDE_WELCOME_OPEN_EVENT, show);
+    return () => window.removeEventListener(GUIDE_WELCOME_OPEN_EVENT, show);
+  }, [setOpen]);
   useEffect(() => {
     if (dismissed || open || !eligible) return;
     let timer;
@@ -73,12 +82,12 @@ export default function GuideWelcome() {
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open'] });
     document.addEventListener('visibilitychange', schedule); schedule();
     return () => { clearTimeout(timer); observer.disconnect(); document.removeEventListener('visibilitychange', schedule); };
-  }, [dismissed, open, eligible, location.pathname]);
+  }, [dismissed, open, eligible, location.pathname, setOpen]);
   useEffect(() => {
     const sync = event => { if (event.key === SEEN_KEY && event.newValue === '1') { setDismissed(true); setOpen(false); } };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
-  }, []);
+  }, [setOpen]);
   const close = () => { safeLocalStorage.setItem(SEEN_KEY, '1'); setDismissed(true); setOpen(false); };
-  return open && eligible && !dismissed ? <WelcomeDialog onClose={close}/> : null;
+  return open ? <WelcomeDialog onClose={close}/> : null;
 }

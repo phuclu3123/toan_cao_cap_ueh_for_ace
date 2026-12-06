@@ -71,6 +71,18 @@ test('health endpoint reports the real database state', async () => {
   assert.deepEqual(payload.release.capabilities, { notificationAdmin: true, notificationSettings: true, freeCourseEnrollment: true });
 });
 
+test('guest session discovery is an uncached anonymous state while session details remain protected', async () => {
+  for (const cookie of ['', 'ueh_tcc_session=expired-invalid-session']) {
+    const response = await fetch(`${baseUrl}/api/auth/me`, { headers: cookie ? { Cookie: cookie } : {} });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { success: true, user: null, enrollments: [] });
+    assert.match(response.headers.get('cache-control'), /private.*no-store/);
+    assert.match(response.headers.get('vary'), /Cookie/);
+  }
+  const protectedResponse = await fetch(`${baseUrl}/api/auth/session`);
+  assert.equal(protectedResponse.status, 401);
+});
+
 test('notification delivery and free enrollment routes are mounted before the API fallback', async () => {
   for (const path of ['/api/notification-admin', '/api/notification-settings']) {
     const response = await fetch(`${baseUrl}${path}`);

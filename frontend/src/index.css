@@ -50,15 +50,15 @@
 }
 
 :root[data-theme='dark'] {
-  --bg-primary: #070a12;
-  --bg-secondary: #0d1320;
-  --bg-tertiary: #151d2b;
-  --bg-soft: #101827;
+  --bg-primary: var(--ui-canvas);
+  --bg-secondary: var(--ui-paper);
+  --bg-tertiary: var(--ui-soft);
+  --bg-soft: var(--ui-soft);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-dark: #070a12;
-  --text-muted: #94a3b8;
+  --text-primary: var(--ui-ink);
+  --text-secondary: var(--ui-muted);
+  --text-dark: var(--ui-canvas);
+  --text-muted: var(--ui-subtle);
 
   --accent-teal: #2dd4bf;
   --accent-teal-hover: #14b8a6;
@@ -70,7 +70,7 @@
 
   --border-color: rgba(255, 255, 255, 0.09);
   --border-color-hover: rgba(255, 255, 255, 0.2);
-  --glass-bg: rgba(13, 19, 32, 0.84);
+  --glass-bg: var(--ui-paper);
   --glass-border: rgba(255, 255, 255, 0.08);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
   --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.28);
@@ -123,7 +123,8 @@ body {
 }
 
 :root[data-theme='dark'] body {
-  background-image: linear-gradient(180deg, #090d16 0%, var(--bg-primary) 420px);
+  background-color: var(--ui-canvas);
+  background-image: none;
 }
 
 h1, h2, h3, h4, h5, h6 {

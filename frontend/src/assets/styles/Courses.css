@@ -2235,6 +2235,26 @@ body:not(.dark-mode) .video-modal-container:not(.dark-player-box) .btn-resume-re
   background: #f1eee7;
 }
 
+/* Lesson rows had their own print palette, bypassing the course dark surface. */
+:root[data-theme='dark'] .course-detail-page{
+  --cd-paper:var(--ui-paper);--cd-paper-strong:var(--ui-paper);--cd-ink:var(--ui-ink);--cd-muted:var(--ui-muted);--cd-line:var(--ui-line);--cd-line-strong:var(--ui-line);
+  --cd-accent:var(--ui-accent);--cd-accent-deep:var(--ui-accent);--cd-accent-ink:var(--ui-ink);--cd-accent-soft:var(--ui-soft);
+}
+:root[data-theme='dark'] .course-detail-page .cd-lesson{
+  --cd-ink:var(--ui-ink);--cd-muted:var(--ui-muted);--cd-accent:var(--ui-accent);--cd-accent-deep:var(--ui-accent);--cd-accent-ink:var(--ui-ink);--cd-accent-soft:var(--ui-soft);
+  color:var(--cd-ink);background:var(--cd-paper);border-bottom-color:var(--cd-line);
+}
+:root[data-theme='dark'] .course-detail-page .cd-lesson:hover:not(:disabled),:root[data-theme='dark'] .course-detail-page .cd-chapter__trigger:hover{background:var(--ui-soft)}
+:root[data-theme='dark'] .course-detail-page .cd-lesson__copy strong{color:var(--cd-ink)}
+:root[data-theme='dark'] .course-detail-page .cd-lesson__state.is-locked{color:var(--cd-muted);background:var(--ui-soft);border-color:var(--cd-line)}
+:root[data-theme='dark'] .course-detail-page .cd-notice{color:#f0c7b1;background:#30251f;border-color:#71523f}
+@media(max-width:560px){
+  .course-detail-page.course-studio .cd-lesson{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 14px}
+  .course-detail-page.course-studio .cd-lesson__index,.course-detail-page.course-studio .cd-lesson__icon{display:none}
+  .course-detail-page.course-studio .cd-lesson__copy{grid-column:1;min-width:0}
+  .course-detail-page.course-studio .cd-lesson__state{grid-column:1;justify-self:start;min-width:0}
+}
+
 .cd-enrollment {
   position: sticky;
   top: 102px;

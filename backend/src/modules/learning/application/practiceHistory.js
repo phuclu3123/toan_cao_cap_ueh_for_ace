@@ -46,7 +46,7 @@ export async function savePracticeAttempt(userId,body) {
     flaggedQuestions:[...new Set(body.flaggedQuestions)],correctCount,total,
     answeredCount:Object.keys(answers).length,score:Math.round(correctCount/total*100),snapshot:exam};
   try {
-    return await PracticeAttempt.findOneAndUpdate({userId,id:body.id},{$setOnInsert:value},{upsert:true,new:true,setDefaultsOnInsert:true}).lean();
+    return await PracticeAttempt.findOneAndUpdate({userId,id:body.id},{$setOnInsert:value},{upsert:true,returnDocument:'after',setDefaultsOnInsert:true}).lean();
   } catch(error) {
     if(error.code===11000) return PracticeAttempt.findOne({userId,id:body.id}).lean();
     throw error;

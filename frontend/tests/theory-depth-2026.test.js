@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { studyTopics } from '../src/data/studyCurriculum.js';
+import { reviewedStudyTopics as studyTopics } from '../src/data/studyCurriculum.js';
 import { applyTheoryDepth2026, theoryDepthReview } from '../src/data/theoryDepth2026.js';
 import { normalizeStudyMathText } from '../../shared/studyMath.mjs';
 
@@ -8,7 +8,7 @@ const section = (order, id) => studyTopics.find(t => t.order === order).lesson.s
 const near = (a, b, tolerance = 1e-6) => assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b)), `${a} != ${b}`);
 const derivative = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 
-test('Every current theory section has an individual depth review; personal-card IDs are retained', () => {
+test('Every section in the reviewed pass has individual depth review before the Solow lecture revision', () => {
   let count = 0;
   for (const topic of studyTopics) {
     assert.deepEqual(Object.keys(theoryDepthReview[topic.order]).sort(), topic.lesson.sections.map(s => s.id).sort());

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useContext } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useContext } from 'react';
 import { Link, useNavigate, useParams, useSearchParams, useBlocker } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -130,8 +130,8 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
   const [submitted, setSubmitted] = useState(Boolean(reviewAttempt));
   const [submitReason, setSubmitReason] = useState(reviewAttempt?.reason||'');
   const [saveStatus,setSaveStatus]=useState('');
-  const archiveRef=useRef(null);
-  if(!archiveRef.current) archiveRef.current={id:crypto.randomUUID(),startedAt:new Date().toISOString(),saved:Boolean(reviewAttempt)};
+  const [archive] = useState(()=>({id:crypto.randomUUID(),startedAt:new Date().toISOString(),saved:Boolean(reviewAttempt)}));
+  const archiveRef=useRef(archive);
   useEffect(()=>watchPracticeHistory(currentUser,()=>{
     const saved=localPracticeHistory(currentUser).find(row=>row.id===archiveRef.current.id);
     if(saved) setSaveStatus(saved.syncState==='pending'&&saved.deviceStorage==='session'?'pending-session':saved.deviceStorage==='session'&&saved.syncState==='local'?'session':saved.syncState);
@@ -204,14 +204,14 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
     };
   }, [answers, answeredCount, flaggedCount, questions, unansweredCount]);
 
-  const saveArchivedAttempt=()=>{
+  const saveArchivedAttempt=useCallback(()=>{
     const row=archiveRef.current.row;
     setSaveStatus('saving');
     persistPracticeAttempt(currentUser,row)
       .then(saved=>{if(archiveRef.current.id===row.id)setSaveStatus(saved.syncState==='pending'&&saved.deviceStorage==='session'?'pending-session':saved.deviceStorage==='session'&&saved.syncState==='local'?'session':saved.syncState);})
       .catch(()=>{if(archiveRef.current.id===row.id)setSaveStatus('error');});
-  };
-  const archiveAttempt=reason=>{
+  },[currentUser]);
+  const archiveAttempt=useCallback(reason=>{
     if(archiveRef.current.saved)return;
     const {id,startedAt}=archiveRef.current;
     archiveRef.current.saved=true;
@@ -220,7 +220,7 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
       flaggedQuestions:[...flaggedQuestions],score:result.score,correctCount:result.correctCount,
       answeredCount:result.answeredCount,total:questions.length,snapshot:exam,revision:practiceExamRevision(exam)};
     saveArchivedAttempt();
-  };
+  },[answers,currentUser,durationSeconds,exam,flaggedQuestions,questions.length,result,saveArchivedAttempt]);
 
   useEffect(() => {
     if (submitted) return undefined;
@@ -242,7 +242,7 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
     }, 1000);
 
     return () => window.clearTimeout(timer);
-  }, [timeLeft, submitted]);
+  }, [timeLeft, submitted, archiveAttempt, durationSeconds]);
 
   useEffect(() => {
     const handleBeforeUnload = (event) => {

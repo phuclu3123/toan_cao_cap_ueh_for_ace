@@ -187,3 +187,6 @@
 :root[data-theme='dark'] .qa-focused-feed .qa-explore-row :is(h1,p,.qa-explore-count-pill) { color: #f1f0f7; }
 :root[data-theme='dark'] .qa-explore-row .qa-explore-intro p { color: #c9d5e5; }
 :root[data-theme='dark'] .qa-explore-row .qa-explore-count-pill { background: #ffffff13; }
+
+/* The canvas stays neutral; color belongs to artwork and semantic states. */
+:root[data-theme='dark'] .app-container > .route-night-atmosphere { display:none; }

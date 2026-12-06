@@ -15,17 +15,17 @@ export const lightPalette = {
 };
 export const darkPalette = {
   grain: "url('/textures/paper-grain.webp')",
-  canvas: '#101114', paper: '#1a1b21', soft: '#24262e',
-  ink: '#f3f1ed', muted: '#bdbec8', subtle: '#a0a3b2', line: '#353740',
-  accent: '#e2dff9', 'accent-hover': '#f1efff', 'accent-soft': '#303044', 'on-accent': '#1c1b29',
+  canvas: '#0b0b0b', paper: '#171717', soft: '#242424',
+  ink: '#f3f3f3', muted: '#bdbdbd', subtle: '#a0a0a0', line: '#353535',
+  accent: '#f1f1f1', 'accent-hover': '#ffffff', 'accent-soft': '#292929', 'on-accent': '#111111',
   blue: '#aed9f1', 'blue-soft': '#25303e', copper: '#ecd091', 'copper-soft': '#373126', apricot: '#ecd091',
-  hero: '#14151b', field: '#292b35', grid: '#e4defa08', 'reader-ground': '#0b0c10',
+  hero: '#0b0b0b', field: '#292929', grid: '#ffffff08', 'reader-ground': '#0b0b0b',
   'pastel-sky': '#b9deeb', 'pastel-lavender': '#bec9ed', 'pastel-mint': '#acd6af', 'pastel-peach': '#f1c7b0', 'pastel-sun': '#f8e6a4',
-  'layer-paper': '#1a1b21ed', 'layer-shadow': '#00000055',
+  'layer-paper': '#171717ed', 'layer-shadow': '#00000055',
   info: '#aed9f1', success: '#a5d6c6', warning: '#ecd091', danger: '#f3acb5', 'danger-soft': '#422b35',
   focus: '#c7bafa55', shadow: '#00000045',
-  'footer-bg': '#15161c', 'footer-ink': '#f3f1ed', 'footer-muted': '#bdbec8', 'footer-accent': '#e2dff9',
-  'footer-line': '#353740', 'footer-surface': '#202129', 'footer-bottom': '#0d0e12'
+  'footer-bg': '#101010', 'footer-ink': '#f3f3f3', 'footer-muted': '#bdbdbd', 'footer-accent': '#f1f1f1',
+  'footer-line': '#353535', 'footer-surface': '#202020', 'footer-bottom': '#0b0b0b'
 };
 // Fixed print artwork uses light colors in either theme, as a book would.
 export const courseCoverPalette = {

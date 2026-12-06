@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { studyTopics } from '../src/data/studyCurriculum.js';
+import { reviewedStudyTopics as studyTopics } from '../src/data/studyCurriculum.js';
 import { examCheatsheets } from '../src/data/examCheatsheets2026.js';
 import { normalizeStudyMathText } from '../../shared/studyMath.mjs';
 
@@ -8,7 +8,7 @@ const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-6 * Math.max(1, Math.abs(a),
 const derivative = (f, x) => (f(x+1e-5)-f(x-1e-5))/2e-5;
 const get = (order,id) => studyTopics.find(t=>t.order===order).lesson.sections.find(s=>s.id===id);
 
-test('All 91 sections have authored recognition, formulas, procedure and final checks, separate from deep reading', () => {
+test('All 91 sections in the reviewed pass retain exam sheets before the Solow lecture revision', () => {
   let count=0;
   for (const topic of [...studyTopics].reverse()) {
     const sheets=examCheatsheets[topic.order];

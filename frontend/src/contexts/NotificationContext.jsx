@@ -5,7 +5,7 @@ import { useAuth } from './AuthContext';
 
 const NotificationContext = createContext(null);
 const storageKey = owner => `ueh_tcc_notifications_v3:${owner}`;
-const empty = ownerId => ({ ownerId, local: [], remote: [], unread: 0, asOf: null, error: '', busy: false });
+const empty = ownerId => ({ ownerId, local: [], remote: [], unread: 0, asOf: null, error: '', busy: false, loading: Boolean(ownerId) });
 const readLocal = owner => {
   try {
     const entries = JSON.parse(safeLocalStorage.getItem(storageKey(owner)) || '[]');
@@ -22,11 +22,13 @@ export function NotificationProvider({ children }) {
   useEffect(() => {
     let active = true;
     let sequence = 0;
+    let refreshing = false;
     const requests = new Set();
     // Reset account-scoped state before asynchronous reads; never inherit another inbox.
     setStore({ ...empty(ownerId), local: ownerId ? readLocal(ownerId) : [] });
     const refresh = async () => {
-      if (!ownerId || !active) return;
+      if (!ownerId || !active || refreshing) return;
+      refreshing = true;
       const current = ++sequence;
       const controller = new AbortController();
       requests.add(controller);
@@ -34,11 +36,11 @@ export function NotificationProvider({ children }) {
         const response = await apiFetch('/api/notifications', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]) });
         const data = await readApiJson(response);
         if (active && current === sequence) setStore(previous => previous.ownerId !== ownerId ? previous : {
-          ...previous, remote: data.notifications.map(item => ({ ...item, source: 'server' })), unread: data.unreadCount, asOf: data.asOf, error: ''
+          ...previous, remote: data.notifications.map(item => ({ ...item, source: 'server' })), unread: data.unreadCount, asOf: data.asOf, error: '', loading: false
         });
       } catch (error) {
-        if (active && current === sequence && !controller.signal.aborted) setStore(previous => previous.ownerId !== ownerId ? previous : { ...previous, error: error.message });
-      } finally { requests.delete(controller); }
+        if (active && current === sequence && !controller.signal.aborted) setStore(previous => previous.ownerId !== ownerId ? previous : { ...previous, error: error.message, loading: false });
+      } finally { requests.delete(controller); refreshing = false; }
     };
     refreshRef.current = refresh;
     const handleVisible = () => { if (!document.hidden) refresh(); };
@@ -112,7 +114,7 @@ export function NotificationProvider({ children }) {
   const visible = store.ownerId === ownerId && ownerId ? store : empty(ownerId);
   const notifications = [...visible.remote, ...visible.local].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   return <NotificationContext.Provider value={{ notifications, unreadCount: visible.unread + visible.local.filter(item => !item.isRead).length,
-    addNotification, markAsRead, markAllAsRead, clearAllNotifications, notificationError: visible.error, notificationBusy: visible.busy,
+    addNotification, markAsRead, markAllAsRead, clearAllNotifications, notificationError: visible.error, notificationBusy: visible.busy, notificationLoading: visible.loading,
     refreshNotifications: () => refreshRef.current() }}>{children}</NotificationContext.Provider>;
 }
 

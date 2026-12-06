@@ -151,7 +151,7 @@ export const guides = [
       },
       {
         "title": "Dùng Quên mật khẩu khi cần",
-        "body": "Ở cửa sổ đăng nhập, chọn Quên mật khẩu? và nhập email đăng ký. Làm tiếp các bước mã xác nhận và mật khẩu mới khi hệ thống gửi hướng dẫn; không chia sẻ mã OTP với người khác.",
+        "body": "Ở cửa sổ đăng nhập, chọn Quên mật khẩu? và nhập email đăng ký. Nhập hoặc dán mã 6 chữ số từ email rồi bấm Xác nhận mã. Khi mã hợp lệ, đặt mật khẩu mới, nhập lại để xác nhận rồi bấm Đổi mật khẩu. Không chia sẻ mã OTP với người khác.",
         "image": "forgot-password-user"
       },
       {

@@ -13,6 +13,7 @@ import Navbar from './components/Navbar';
 import GoogleAuthTab from './pages/GoogleAuthTab';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
+import SiteAnnouncement from './components/layout/SiteAnnouncement';
 import ContactLauncher from './components/layout/ContactLauncher';
 import GuideWelcome from './features/help/GuideWelcome';
 import ScrollManager from './components/layout/ScrollManager';
@@ -156,6 +157,7 @@ function Layout() {
         {!isClassroomPage && !isHelpPage && !isCheatsheetPage && <div className="route-night-atmosphere" aria-hidden="true"/>}
         <ScrollManager />
         <MotionOrchestrator />
+        {showHeaderFooter && !isClassroomPage && <SiteAnnouncement />}
         {(showHeaderFooter || isCheatsheetPage) && <Navbar authenticationOnly={isCheatsheetPage} />}
         <main id="main-content" className="main-content" tabIndex="-1">
           <span className="scroll-replay-top" data-scroll-replay-top aria-hidden="true"/>

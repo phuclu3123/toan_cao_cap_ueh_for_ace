@@ -1,0 +1,42 @@
+:root .app-container.capsule-route .navbar :is(.nav-controls,.mobile-notification) .notif-trigger-btn {
+  width:44px;height:44px;border-radius:0;border:1px solid var(--ui-line);
+  background:var(--ui-paper);color:var(--ui-ink);transition:background .15s,color .15s;
+}
+:root .app-container.capsule-route .navbar :is(.nav-controls,.mobile-notification) .notif-trigger-btn:hover {background:var(--ui-soft);border-color:var(--ui-ink);color:var(--ui-ink);transform:none;}
+:root .app-container.capsule-route .navbar :is(.nav-controls,.mobile-notification) .notif-trigger-btn[aria-expanded='true'] {background:var(--ui-ink);color:var(--ui-paper);border-color:var(--ui-ink);}
+.notif-trigger-btn .notif-badge-pill {background:var(--ui-ink);color:var(--ui-paper);border-color:var(--ui-paper);border-radius:0;animation:none;}
+.notification-inbox.notif-dropdown-popover {
+  position:fixed;right:auto;border-radius:0;max-width:none;
+  background:var(--ui-paper);color:var(--ui-ink);border:1px solid var(--ui-line);
+  box-shadow:0 14px 44px #00000020;backdrop-filter:none;animation:none;
+  --se-text-primary:var(--ui-ink);--se-text-secondary:var(--ui-muted);
+  --se-text-muted:var(--ui-muted);--se-border-subtle:var(--ui-line);--se-bg-subtle:var(--ui-soft);
+}
+.notification-inbox .notif-popover-header {padding:18px 20px;background:var(--ui-paper);flex-shrink:0;}
+.notification-inbox .notif-title-row h3 {font:800 18px/1.3 var(--font-heading);letter-spacing:-.025em;}
+.notification-inbox .notif-unread-tag {background:var(--ui-soft);color:var(--ui-ink);border-radius:0;padding:4px 7px;}
+.notification-inbox .notif-close {display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;}
+.notification-inbox .notif-close:hover {background:var(--ui-soft);}
+.notification-inbox .notif-toolbar {display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--ui-line);}
+.notification-inbox .notif-text-btn {min-height:32px;border-radius:0;color:var(--ui-muted);}
+.notification-inbox .notif-text-btn:hover {background:var(--ui-soft);color:var(--ui-ink);}
+.notification-inbox .notif-popover-list {min-height:0;max-height:none;overscroll-behavior:contain;}
+.notification-inbox .notif-empty-state {padding:36px 28px;gap:12px;color:var(--ui-muted);text-align:center;}
+.notification-inbox .notif-empty-state>svg {stroke-width:1.5;margin-bottom:4px;color:var(--ui-ink);}
+.notification-inbox .notif-empty-state strong {font-size:15px;color:var(--ui-ink);font-weight:700;}
+.notification-inbox .notif-empty-state p {margin:0;font-size:13px;line-height:1.75;max-width:290px;}
+.notification-inbox .notif-login {display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:10px 22px;margin-top:8px;border:1px solid var(--ui-ink);border-radius:0;background:var(--ui-ink);color:var(--ui-paper);font:600 13px var(--font-body);cursor:pointer;}
+.notification-inbox .notif-settings-link {flex-shrink:0;display:flex;align-items:center;gap:10px;padding:17px 20px;border:0;border-top:1px solid var(--ui-line);border-radius:0;background:var(--ui-paper);color:var(--ui-ink);text-align:left;font:600 13px var(--font-body);cursor:pointer;}
+.notification-inbox .notif-settings-link span {flex:1;}
+.notification-inbox .notif-settings-link:hover {background:var(--ui-soft);}
+.notification-inbox .notif-item-card {padding:18px 20px;gap:12px;}
+.notification-inbox .notif-item-card.unread {background:var(--ui-soft);}
+.notification-inbox .notif-item-card:hover {background:var(--ui-soft);}
+.notification-inbox .notif-item-icon-box {border-radius:0;background:var(--ui-paper);border:1px solid var(--ui-line);width:34px;height:34px;}
+.notification-inbox .notif-item-title {font-size:13px;line-height:1.6;}
+.notification-inbox .notif-item-message {font-size:12px;line-height:1.65;overflow-wrap:anywhere;}
+.notification-inbox .notif-item-time {margin-top:7px;font-size:11px;}
+.notification-inbox .notif-fetch-error {padding:16px 20px;background:var(--ui-soft);font-size:12px;line-height:1.7;}
+.notification-inbox .notif-fetch-error button {border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:600 12px var(--font-body);}
+.notification-inbox :is(button,[role='button']):focus-visible,.notif-trigger-btn:focus-visible {outline:2px solid var(--ui-ink);outline-offset:-3px;}
+@media(max-width:600px){.notification-inbox .notif-popover-header{padding:16px}.notification-inbox .notif-item-card{padding:16px}.notification-inbox .notif-empty-state{padding:28px 20px}}

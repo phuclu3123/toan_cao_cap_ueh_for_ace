@@ -374,7 +374,7 @@ const invalidOtpError = () => httpError(
   'Mã xác thực không đúng hoặc đã hết hạn.'
 );
 
-const consumePasswordReset = async ({ email, otpCode, newPassword }) => {
+const consumePasswordReset = async ({ email, otpCode, newPassword, verifyOnly = false }) => {
   const now = new Date();
 
   if (mongoose.connection.readyState === 1) {
@@ -422,6 +422,10 @@ const consumePasswordReset = async ({ email, otpCode, newPassword }) => {
       throw invalidOtpError();
     }
 
+    // Verification does not consume the code or grant a login session. The final
+    // password change still validates expiry/attempts and consumes it atomically.
+    if (verifyOnly) return;
+
     // The OTP hash is part of the filter, so only one concurrent request can
     // consume it. Later requests fail after the first update unsets the hash.
     const passwordHash = await hashPassword(newPassword);
@@ -468,6 +472,7 @@ const consumePasswordReset = async ({ email, otpCode, newPassword }) => {
       throw invalidOtpError();
     }
 
+    if (verifyOnly) return;
     user.password = await hashPassword(newPassword);
     user.sessionVersion = Math.max(0, Number(user.sessionVersion) || 0) + 1;
     clearOtp(user);
@@ -568,6 +573,7 @@ export const login = async (req, res) => {
 
 export const getMe = async (req, res) => {
   try {
+    if (!req.authUser) return res.status(200).json({ success: true, user: null, enrollments: [] });
     const enrollments = await listActiveEnrollments(req.authUser);
     return res.status(200).json({ success: true, user: req.authUser, enrollments });
   } catch (error) {
@@ -675,6 +681,19 @@ export const forgotPassword = async (req, res) => {
     }
   } catch (error) {
     return sendAuthError(res, error, 'Không thể xử lý yêu cầu khôi phục mật khẩu lúc này.');
+  }
+};
+
+export const verifyResetOtp = async (req, res) => {
+  const email = normalizeEmail(req.body?.email);
+  const otpCode = typeof req.body?.otpCode === 'string' ? req.body.otpCode.trim() : '';
+  try {
+    if (!getOtpPepper()) throw httpError(503, 'PASSWORD_RESET_UNAVAILABLE', 'Khôi phục mật khẩu chưa được cấu hình.');
+    if (!isValidEmail(email) || !/^\d{6}$/.test(otpCode)) throw httpError(400, 'INVALID_RESET_REQUEST', 'Email hoặc mã xác thực không hợp lệ.');
+    await consumePasswordReset({ email, otpCode, verifyOnly: true });
+    return res.json({ success: true });
+  } catch (error) {
+    return sendAuthError(res, error, 'Chưa thể xác minh mã lúc này.');
   }
 };
 

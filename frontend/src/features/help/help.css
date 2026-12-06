@@ -5,7 +5,7 @@
   font-family:var(--font-body);font-size:15px;line-height:1.65;color:var(--hc-ink);font-synthesis:none;
 }
 :root[data-theme='dark'] :is(.hc-workspace,.hc-image-dialog) {
-  --hc-paper:#111211;--hc-soft:#1a1b18;--hc-ink:#eeede8;--hc-muted:#a4a69e;--hc-line:#2a2c27;
+  --hc-paper:var(--ui-canvas);--hc-soft:var(--ui-soft);--hc-ink:var(--ui-ink);--hc-muted:var(--ui-muted);--hc-line:var(--ui-line);
   --hc-accent:#f18a66;--hc-primary:#eeede8;--hc-on-primary:#111211;color-scheme:dark;
 }
 .hc-workspace {margin:32px auto 64px}
