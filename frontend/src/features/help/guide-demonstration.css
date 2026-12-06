@@ -1,0 +1,17 @@
+.hc-photo-caption-actions {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 20px}
+.hc-demo-control {min-height:36px}
+.hc-demo-muted {opacity:.2;transition:opacity 180ms cubic-bezier(.2,.7,.2,1)}
+.hc-demo-pointer {transition:transform 340ms cubic-bezier(.22,1,.36,1);pointer-events:none}
+.hc-demo-cursor {fill:#fff;stroke:#25272c;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 3px 3px #0004)}
+.hc-demo-click-ring {fill:#a44a321a;stroke:#a44a32;stroke-width:3}
+@media(prefers-reduced-motion:no-preference) {
+  .hc-demo-cursor {animation:hc-demo-arrive 280ms cubic-bezier(.22,1,.36,1) both}
+  .hc-demo-click {transform-box:fill-box;transform-origin:center;animation:hc-demo-click 650ms 380ms cubic-bezier(.2,.7,.2,1) both}
+  @keyframes hc-demo-click {0%{opacity:0;transform:scale(.65)}40%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+  @keyframes hc-demo-arrive {from{opacity:0;transform:translate(18px,18px)}to{opacity:1;transform:translate(0,0)}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hc-demo-pointer,.hc-demo-muted {transition:none}
+  .hc-demo-click {animation:none}
+}
+@media(max-width:600px) {.hc-photo-caption-actions{width:100%;justify-content:space-between;gap:8px}.hc-photo-caption-actions .hc-text-button{font-size:12px}}

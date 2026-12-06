@@ -1,0 +1,1907 @@
+{
+  "courses-catalog-user": {
+    "src": "/images/help/steps/courses-catalog-user.png",
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "targets": [
+      {
+        "x": 468,
+        "y": 1022,
+        "width": 592,
+        "height": 68,
+        "label": "Chọn khóa học để xem lộ trình và điều kiện nhận quyền học.",
+        "pointer": {
+          "x": 687,
+          "y": 1065
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "c3c390573c17"
+  },
+  "study-topics": {
+    "src": "/images/help/steps/study-topics.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 310,
+        "y": 314,
+        "width": 339,
+        "height": 88,
+        "label": "Tìm tên chuyên đề trong danh mục học tập."
+      },
+      {
+        "x": 298,
+        "y": 409,
+        "width": 364,
+        "height": 121,
+        "label": "Chọn một chuyên đề để mở nội dung và các chế độ ôn tập."
+      }
+    ],
+    "sourceRevision": "3252090f6661"
+  },
+  "exams-overview-user": {
+    "src": "/images/help/steps/practice-list.png",
+    "pixelWidth": 3840,
+    "pixelHeight": 2160,
+    "targets": [
+      {
+        "x": 630,
+        "y": 966,
+        "width": 388,
+        "height": 112,
+        "label": "Bấm Tìm đề phù hợp để tới danh sách luyện trực tuyến."
+      },
+      {
+        "x": 2493,
+        "y": 1766,
+        "width": 711,
+        "height": 99,
+        "label": "Tìm bộ đề theo khóa hoặc mã đề."
+      }
+    ],
+    "sourceRevision": "65f3e7708469"
+  },
+  "login-user": {
+    "src": "/images/help/steps/login-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1070,
+        "y": 430,
+        "width": 740,
+        "height": 265,
+        "label": "Nhập email hoặc tài khoản và mật khẩu.",
+        "pointer": {
+          "x": 1350,
+          "y": 505
+        },
+        "click": true
+      },
+      {
+        "x": 1066,
+        "y": 910,
+        "width": 749,
+        "height": 94,
+        "label": "Bấm Đăng nhập sau khi hoàn tất xác minh."
+      },
+      {
+        "x": 1070,
+        "y": 1062,
+        "width": 740,
+        "height": 84,
+        "label": "Hoặc chọn Google / GitHub để đăng nhập bằng tài khoản liên kết.",
+        "pointer": {
+          "x": 1265,
+          "y": 1106
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "a8ff37791269"
+  },
+  "register-user": {
+    "src": "/images/help/steps/register-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1070,
+        "y": 432,
+        "width": 740,
+        "height": 399,
+        "label": "Điền họ tên, email và mật khẩu, rồi nhập lại mật khẩu.",
+        "pointer": {
+          "x": 1300,
+          "y": 535
+        },
+        "click": true
+      },
+      {
+        "x": 1066,
+        "y": 1050,
+        "width": 749,
+        "height": 94,
+        "label": "Hoàn tất xác minh rồi chọn Tạo tài khoản."
+      }
+    ],
+    "sourceRevision": "56090844a0c9"
+  },
+  "navigation-user-menu": {
+    "src": "/images/help/steps/navigation-user-menu.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1893,
+        "y": 134,
+        "width": 457,
+        "height": 877,
+        "label": "Các lối vào trong menu tài khoản",
+        "pointer": {
+          "x": 2020,
+          "y": 531
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "837be95a6fdb"
+  },
+  "account-profile-user": {
+    "src": "/images/help/steps/account-profile-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 547,
+        "y": 502,
+        "width": 130,
+        "height": 129,
+        "label": "Bấm ảnh đại diện để chọn và căn chỉnh ảnh mới."
+      },
+      {
+        "x": 789,
+        "y": 979,
+        "width": 645,
+        "height": 113,
+        "label": "Chỉnh họ và tên ở phần Hồ sơ cá nhân; email tài khoản nằm bên cạnh.",
+        "pointer": {
+          "x": 1100,
+          "y": 1030
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "2b0039c12f99"
+  },
+  "account-avatar-editor-user": {
+    "src": "/images/help/steps/account-avatar-editor-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1202,
+        "y": 330,
+        "width": 477,
+        "height": 477,
+        "label": "Kéo ảnh trong vùng tròn để căn vị trí."
+      },
+      {
+        "x": 1087,
+        "y": 809,
+        "width": 706,
+        "height": 171,
+        "label": "Dùng thanh thu phóng, xoay hoặc chọn ảnh khác.",
+        "pointer": {
+          "x": 1450,
+          "y": 865
+        },
+        "click": true
+      },
+      {
+        "x": 1445,
+        "y": 1015,
+        "width": 352,
+        "height": 96,
+        "label": "Bấm Áp dụng ảnh đại diện để lưu."
+      }
+    ],
+    "sourceRevision": "c9d883894755"
+  },
+  "forgot-password-user": {
+    "src": "/images/help/steps/forgot-password-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1070,
+        "y": 510,
+        "width": 740,
+        "height": 126,
+        "label": "Nhập email đã dùng để đăng ký tài khoản."
+      },
+      {
+        "x": 1066,
+        "y": 853,
+        "width": 749,
+        "height": 94,
+        "label": "Hoàn tất xác minh rồi chọn Gửi mã OTP."
+      }
+    ],
+    "sourceRevision": "d61e9e5bc1ff"
+  },
+  "course-free-activation-entry-user": {
+    "src": "/images/help/steps/course-free-activation-entry-user.png",
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "targets": [
+      {
+        "x": 1990,
+        "y": 695,
+        "width": 424,
+        "height": 163,
+        "label": "Kiểm tra nhãn Miễn phí trong khung Quyền học trọn khóa.",
+        "pointer": {
+          "x": 2130,
+          "y": 750
+        },
+        "click": false
+      }
+    ],
+    "sourceRevision": "a0277b137ab3"
+  },
+  "course-free-activation-form-user": {
+    "src": "/images/help/steps/course-free-activation-form-user.png",
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "targets": [
+      {
+        "x": 793,
+        "y": 647,
+        "width": 278,
+        "height": 151,
+        "label": "Tổng thanh toán của khóa miễn phí là 0đ.",
+        "pointer": {
+          "x": 820,
+          "y": 735
+        },
+        "click": false
+      },
+      {
+        "x": 1230,
+        "y": 864,
+        "width": 850,
+        "height": 96,
+        "label": "Chọn Kích hoạt học miễn phí để nhận quyền học."
+      }
+    ],
+    "sourceRevision": "0181ff6c1d00"
+  },
+  "course-free-activation-success-user": {
+    "src": "/images/help/steps/course-free-activation-success-user.png",
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "targets": [
+      {
+        "x": 1983,
+        "y": 630,
+        "width": 431,
+        "height": 52,
+        "label": "Trạng thái Khóa học đã kích hoạt xác nhận quyền học đã mở.",
+        "pointer": {
+          "x": 2150,
+          "y": 655
+        },
+        "click": false
+      },
+      {
+        "x": 1983,
+        "y": 1079,
+        "width": 431,
+        "height": 94,
+        "label": "Chọn Vào học ngay để mở bài giảng."
+      }
+    ],
+    "sourceRevision": "34eb3f2c06c8"
+  },
+  "payment-demo-course-entry": {
+    "src": "/images/help/steps/payment-demo-course-entry.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1993,
+        "y": 762,
+        "width": 424,
+        "height": 134,
+        "label": "Kiểm tra tên khóa và học phí trong khung Quyền học trọn khóa.",
+        "pointer": {
+          "x": 2170,
+          "y": 860
+        },
+        "click": false
+      }
+    ],
+    "sourceRevision": "0579a5718da9"
+  },
+  "payment-demo-details": {
+    "src": "/images/help/steps/payment-demo-details.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1229,
+        "y": 700,
+        "width": 425,
+        "height": 96,
+        "label": "Điền họ và tên của người nhận quyền học.",
+        "pointer": {
+          "x": 1441.5,
+          "y": 748.0
+        },
+        "marker": {
+          "x": 1204,
+          "y": 748
+        }
+      },
+      {
+        "x": 1655,
+        "y": 700,
+        "width": 427,
+        "height": 96,
+        "label": "Điền số điện thoại liên hệ (Zalo).",
+        "pointer": {
+          "x": 1868.5,
+          "y": 748.0
+        },
+        "marker": {
+          "x": 2105,
+          "y": 748
+        }
+      },
+      {
+        "x": 1229,
+        "y": 853,
+        "width": 853,
+        "height": 99,
+        "label": "Kiểm tra email tài khoản sẽ nhận quyền học.",
+        "pointer": {
+          "x": 1655.5,
+          "y": 902.5
+        },
+        "click": false,
+        "marker": {
+          "x": 1204,
+          "y": 904
+        }
+      }
+    ],
+    "sourceRevision": "787fa6d6efb1"
+  },
+  "payment-demo-coupon": {
+    "src": "/images/help/steps/payment-demo-coupon.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1231,
+        "y": 385,
+        "width": 848,
+        "height": 329,
+        "label": "Nhập mã được cấp, bấm Áp dụng rồi kiểm tra số tiền sau giảm.",
+        "pointer": {
+          "x": 1980,
+          "y": 557
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "87623583eac2"
+  },
+  "payment-demo-consent": {
+    "src": "/images/help/steps/payment-demo-consent.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1233,
+        "y": 627,
+        "width": 843,
+        "height": 148,
+        "label": "Đọc điều khoản và đánh dấu đồng ý.",
+        "pointer": {
+          "x": 1250,
+          "y": 712
+        },
+        "click": true
+      },
+      {
+        "x": 1226,
+        "y": 818,
+        "width": 858,
+        "height": 95,
+        "label": "Gõ đúng nội dung xác nhận mua."
+      },
+      {
+        "x": 1230,
+        "y": 961,
+        "width": 850,
+        "height": 96,
+        "label": "Chọn Tiếp tục với PayOS để mở đơn thanh toán của bạn."
+      }
+    ],
+    "sourceRevision": "9abc47e9b01a"
+  },
+  "payment-demo-qr": {
+    "src": "/images/help/steps/payment-demo-qr.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1474,
+        "y": 492,
+        "width": 361,
+        "height": 362,
+        "label": "Quét QR của đơn đang mở",
+        "click": false
+      }
+    ],
+    "sourceRevision": "4c780ef2fc40"
+  },
+  "payment-demo-success-result": {
+    "src": "/images/help/steps/payment-demo-success-result.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1030,
+        "y": 639,
+        "width": 826,
+        "height": 86,
+        "label": "Thông báo Quyền học đã được kích hoạt là kết quả xác nhận thành công.",
+        "pointer": {
+          "x": 1440,
+          "y": 681
+        },
+        "click": false
+      },
+      {
+        "x": 1177,
+        "y": 951,
+        "width": 239,
+        "height": 101,
+        "label": "Chọn Vào khóa học để bắt đầu học."
+      }
+    ],
+    "sourceRevision": "1e5323dd34ee"
+  },
+  "course-activation-key-user": {
+    "src": "/images/help/steps/course-activation-key-user.png",
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "targets": [
+      {
+        "x": 1435,
+        "y": 393,
+        "width": 338,
+        "height": 90,
+        "label": "Chọn tab Nhập key khi bạn có mã kích hoạt do quản trị viên cấp."
+      }
+    ],
+    "sourceRevision": "654ed09ec646"
+  },
+  "course-key-demo-input": {
+    "src": "/images/help/steps/course-key-demo-input.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1097,
+        "y": 660,
+        "width": 687,
+        "height": 104,
+        "label": "Nhập đầy đủ mã kích hoạt, tránh thừa khoảng trắng."
+      },
+      {
+        "x": 1101,
+        "y": 814,
+        "width": 679,
+        "height": 100,
+        "label": "Chọn Kích hoạt khóa học để gửi mã."
+      }
+    ],
+    "sourceRevision": "f09b07ce0eba"
+  },
+  "course-key-demo-success": {
+    "src": "/images/help/steps/course-key-demo-success.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1989,
+        "y": 734,
+        "width": 431,
+        "height": 53,
+        "label": "Kiểm tra trạng thái Khóa học đã kích hoạt.",
+        "pointer": {
+          "x": 2180,
+          "y": 760
+        },
+        "click": false
+      },
+      {
+        "x": 1989,
+        "y": 1096,
+        "width": 431,
+        "height": 94,
+        "label": "Chọn Vào học ngay sau khi quyền học được mở."
+      }
+    ],
+    "sourceRevision": "5d0670081e39"
+  },
+  "account-courses-user": {
+    "src": "/images/help/steps/account-courses-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 883,
+        "y": 1019,
+        "width": 512,
+        "height": 94,
+        "label": "Chọn Vào học ở đúng khóa đã kích hoạt."
+      }
+    ],
+    "sourceRevision": "9b4db3ac1ee8"
+  },
+  "account-payment-recovery-user": {
+    "src": "/images/help/steps/account-payment-recovery-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 535,
+        "y": 628,
+        "width": 624,
+        "height": 82,
+        "label": "Nhập mã đơn hàng cần đối soát."
+      },
+      {
+        "x": 1171,
+        "y": 628,
+        "width": 886,
+        "height": 82,
+        "label": "Nhập mã tham chiếu giao dịch trên biên nhận PayOS."
+      },
+      {
+        "x": 2063,
+        "y": 624,
+        "width": 288,
+        "height": 95,
+        "label": "Chọn Khôi phục quyền học để kiểm tra lại giao dịch."
+      }
+    ],
+    "sourceRevision": "5a2ab598b851"
+  },
+  "course-curriculum-user": {
+    "src": "/images/help/steps/course-curriculum-user.png",
+    "pixelWidth": 2879,
+    "pixelHeight": 1286,
+    "targets": [
+      {
+        "x": 440,
+        "y": 642,
+        "width": 1455,
+        "height": 115,
+        "label": "Chọn bài trong lộ trình; nhãn Xem thử và Cần quyền học cho biết trạng thái truy cập.",
+        "pointer": {
+          "x": 1030,
+          "y": 700
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "40accea8e5e4"
+  },
+  "course-player-settings-user": {
+    "src": "/images/help/steps/course-player-settings-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2025,
+        "y": 337,
+        "width": 477,
+        "height": 571,
+        "label": "Đổi tốc độ phát và tùy chọn chuyển bài trong Cài đặt phát.",
+        "pointer": {
+          "x": 2100,
+          "y": 530
+        },
+        "click": true
+      },
+      {
+        "x": 392,
+        "y": 949,
+        "width": 1626,
+        "height": 93,
+        "label": "Các nút phát, âm lượng và toàn màn hình nằm trên thanh điều khiển.",
+        "pointer": {
+          "x": 423,
+          "y": 995
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "2d1c3e2a7009"
+  },
+  "course-player-playlist-user": {
+    "src": "/images/help/steps/course-player-playlist-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2032,
+        "y": 270,
+        "width": 482,
+        "height": 862,
+        "label": "Chọn bài khác trong danh sách bên phải trình phát.",
+        "pointer": {
+          "x": 2220,
+          "y": 550
+        },
+        "click": true
+      },
+      {
+        "x": 2285,
+        "y": 190,
+        "width": 130,
+        "height": 50,
+        "label": "Dùng các nút góc trên để thu nhỏ hoặc phóng lớn cửa sổ.",
+        "pointer": {
+          "x": 2310,
+          "y": 210
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "8198475a0d92"
+  },
+  "course-player-resume-user": {
+    "src": "/images/help/steps/course-player-resume-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1007,
+        "y": 644,
+        "width": 210,
+        "height": 90,
+        "label": "Chọn Xem tiếp để trở lại vị trí đã lưu."
+      },
+      {
+        "x": 1213,
+        "y": 645,
+        "width": 188,
+        "height": 88,
+        "label": "Chọn Từ đầu nếu muốn phát lại bài giảng."
+      }
+    ],
+    "sourceRevision": "316a0b50493d"
+  },
+  "payment-demo-pending-result": {
+    "src": "/images/help/steps/payment-demo-pending-result.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1036,
+        "y": 628,
+        "width": 813,
+        "height": 180,
+        "label": "Trạng thái PENDING nghĩa là hệ thống đang chờ PayOS xác nhận.",
+        "pointer": {
+          "x": 1440,
+          "y": 680
+        },
+        "click": false
+      },
+      {
+        "x": 1171,
+        "y": 943,
+        "width": 251,
+        "height": 101,
+        "label": "Chọn Kiểm tra lại để cập nhật trạng thái của đúng đơn."
+      }
+    ],
+    "sourceRevision": "b5ab759c0a8e"
+  },
+  "payment-demo-expired": {
+    "src": "/images/help/steps/payment-demo-expired.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1481,
+        "y": 477,
+        "width": 343,
+        "height": 344,
+        "label": "QR hết hạn hoặc đơn bị hủy không còn dùng để thanh toán.",
+        "pointer": {
+          "x": 1650,
+          "y": 635
+        },
+        "click": false
+      },
+      {
+        "x": 1872,
+        "y": 1094,
+        "width": 216,
+        "height": 71,
+        "label": "Nếu vẫn muốn mua, chọn Tạo đơn PayOS mới."
+      }
+    ],
+    "sourceRevision": "51c351171fc9"
+  },
+  "study-access-demo-input": {
+    "src": "/images/help/steps/study-access-demo-input.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1638,
+        "y": 769,
+        "width": 674,
+        "height": 90,
+        "label": "Nhập mã Flashcard được cấp"
+      }
+    ],
+    "sourceRevision": "ac7211e4f719"
+  },
+  "study-access-revoked-user": {
+    "src": "/images/help/steps/study-access-revoked-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1586,
+        "y": 420,
+        "width": 777,
+        "height": 618,
+        "label": "Khi quyền truy cập đã thu hồi, dùng Liên hệ quản trị viên để được kiểm tra.",
+        "pointer": {
+          "x": 1970,
+          "y": 865
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "4428c0f5bdfb"
+  },
+  "study-theory": {
+    "src": "/images/help/steps/study-theory.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 738,
+        "y": 598,
+        "width": 1228,
+        "height": 247,
+        "label": "Đọc công thức cùng điều kiện áp dụng ở mục đang học.",
+        "click": false
+      }
+    ],
+    "sourceRevision": "27bab11de5f4"
+  },
+  "study-applications": {
+    "src": "/images/help/steps/study-applications.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 899,
+        "y": 527,
+        "width": 229,
+        "height": 88,
+        "label": "Mở phần ứng dụng kinh tế khi chuyên đề có nội dung này."
+      }
+    ],
+    "sourceRevision": "da00aeec4a91"
+  },
+  "study-card-front": {
+    "src": "/images/help/steps/study-card-front.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1044,
+        "y": 555,
+        "width": 1184,
+        "height": 507,
+        "label": "Đọc câu hỏi, tự trả lời rồi bấm thẻ để lật xem lời giải."
+      }
+    ],
+    "sourceRevision": "8da9d8e00176"
+  },
+  "study-card-back": {
+    "src": "/images/help/steps/study-card-back.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1044,
+        "y": 1183,
+        "width": 1175,
+        "height": 101,
+        "label": "Chọn Cần học lại, Còn phân vân hoặc Đã hiểu và nhớ sau khi đối chiếu lời giải.",
+        "pointer": {
+          "x": 1350,
+          "y": 1215
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "ae7004f00ce4"
+  },
+  "study-card-filters": {
+    "src": "/images/help/steps/study-card-filters.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 739,
+        "y": 443,
+        "width": 1784,
+        "height": 134,
+        "label": "Lọc thẻ đến lịch ôn, thẻ đã đánh dấu hoặc tìm theo nội dung.",
+        "pointer": {
+          "x": 1010,
+          "y": 509
+        },
+        "click": true
+      },
+      {
+        "x": 2155,
+        "y": 613,
+        "width": 57,
+        "height": 57,
+        "label": "Đánh dấu thẻ để tìm lại trong nhóm Đã đánh dấu."
+      }
+    ],
+    "sourceRevision": "5aa9f4fff705"
+  },
+  "study-quiz-question": {
+    "src": "/images/help/steps/study-quiz-question.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 742,
+        "y": 623,
+        "width": 1799,
+        "height": 466,
+        "label": "Chọn một đáp án trong danh sách.",
+        "pointer": {
+          "x": 1200,
+          "y": 680
+        },
+        "click": true
+      },
+      {
+        "x": 2307,
+        "y": 1118,
+        "width": 219,
+        "height": 78,
+        "label": "Bấm Kiểm tra đáp án để xem kết quả."
+      }
+    ],
+    "sourceRevision": "63a39ae5c2c5"
+  },
+  "study-quiz-explanation": {
+    "src": "/images/help/steps/study-quiz-explanation.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 742,
+        "y": 589,
+        "width": 1791,
+        "height": 259,
+        "label": "Đọc phần giải thích sau khi kiểm tra đáp án.",
+        "pointer": {
+          "x": 1500,
+          "y": 710
+        },
+        "click": false
+      },
+      {
+        "x": 2289,
+        "y": 866,
+        "width": 244,
+        "height": 89,
+        "label": "Chọn Câu tiếp theo khi đã xem xong lời giải."
+      }
+    ],
+    "sourceRevision": "167deffa78ab"
+  },
+  "study-quiz-result": {
+    "src": "/images/help/steps/study-quiz-result.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 744,
+        "y": 414,
+        "width": 176,
+        "height": 100,
+        "label": "Kết quả tự kiểm tra của lượt vừa làm.",
+        "click": false
+      }
+    ],
+    "sourceRevision": "efe2069be92d"
+  },
+  "study-progress": {
+    "src": "/images/help/steps/study-progress.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 744,
+        "y": 468,
+        "width": 1780,
+        "height": 183,
+        "label": "Các chỉ số tóm tắt tiến độ của chuyên đề.",
+        "pointer": {
+          "x": 1610,
+          "y": 570
+        },
+        "click": false
+      },
+      {
+        "x": 741,
+        "y": 758,
+        "width": 1779,
+        "height": 407,
+        "label": "Xem lịch ôn thẻ và lịch sử tự kiểm tra ở phía dưới.",
+        "pointer": {
+          "x": 1590,
+          "y": 975
+        },
+        "click": false
+      }
+    ],
+    "sourceRevision": "9d8179ef5582"
+  },
+  "study-personal-editor": {
+    "src": "/images/help/steps/study-personal-editor.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 880,
+        "y": 511,
+        "width": 1117,
+        "height": 153,
+        "label": "Điền câu hỏi hoặc mặt trước của thẻ."
+      },
+      {
+        "x": 880,
+        "y": 728,
+        "width": 1117,
+        "height": 219,
+        "label": "Ghi lời giải hoặc lập luận ở mặt sau."
+      },
+      {
+        "x": 880,
+        "y": 1010,
+        "width": 1117,
+        "height": 116,
+        "label": "Thêm điều kiện áp dụng để tránh ghi nhớ công thức thiếu giả thiết."
+      }
+    ],
+    "sourceRevision": "8196b6871482"
+  },
+  "study-personal-preview": {
+    "src": "/images/help/steps/study-personal-preview.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 877,
+        "y": 570,
+        "width": 1127,
+        "height": 431,
+        "label": "Kiểm tra câu hỏi, công thức và điều kiện trước khi lưu.",
+        "click": false
+      }
+    ],
+    "sourceRevision": "95939bac5d4c"
+  },
+  "study-personal-delete-confirm": {
+    "src": "/images/help/steps/study-personal-delete-confirm.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2279,
+        "y": 694,
+        "width": 138,
+        "height": 76,
+        "label": "Xác nhận xóa đúng thẻ, hoặc chọn Giữ lại để hủy."
+      }
+    ],
+    "sourceRevision": "24ec85277b04"
+  },
+  "study-personal-list": {
+    "src": "/images/help/steps/study-personal-list.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2052,
+        "y": 286,
+        "width": 476,
+        "height": 64,
+        "label": "Dùng Nhập tệp thẻ hoặc Xuất toàn bộ thẻ cá nhân khi chuyển dữ liệu."
+      }
+    ],
+    "sourceRevision": "07390a1fdf2c"
+  },
+  "exams-search-user": {
+    "src": "/images/help/steps/exams-search-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1888,
+        "y": 415,
+        "width": 569,
+        "height": 89,
+        "label": "Tìm khóa hoặc mã đề"
+      }
+    ],
+    "sourceRevision": "2998624c7cca"
+  },
+  "exam-practice-start-user": {
+    "src": "/images/help/steps/exam-practice-start-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2073,
+        "y": 37,
+        "width": 177,
+        "height": 89,
+        "label": "Thời gian còn lại của lượt luyện",
+        "click": false
+      },
+      {
+        "x": 1992,
+        "y": 577,
+        "width": 398,
+        "height": 155,
+        "label": "Chuyển nhanh giữa các câu",
+        "pointer": {
+          "x": 2035,
+          "y": 616
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "1588dbc61445"
+  },
+  "exam-practice-answer-user": {
+    "src": "/images/help/steps/exam-practice-answer-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 510,
+        "y": 826,
+        "width": 1356,
+        "height": 271,
+        "label": "Chọn đáp án của bạn",
+        "pointer": {
+          "x": 850,
+          "y": 893
+        },
+        "click": true
+      },
+      {
+        "x": 1670,
+        "y": 526,
+        "width": 204,
+        "height": 80,
+        "label": "Đánh dấu câu cần quay lại"
+      }
+    ],
+    "sourceRevision": "fc2ed4909aa9"
+  },
+  "exam-practice-submit-user": {
+    "src": "/images/help/steps/exam-practice-submit-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1101,
+        "y": 410,
+        "width": 679,
+        "height": 467,
+        "label": "Kiểm tra số câu chưa làm rồi xác nhận nộp",
+        "pointer": {
+          "x": 1585,
+          "y": 778
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "33eea64328ff"
+  },
+  "exam-practice-result-user": {
+    "src": "/images/help/steps/exam-practice-result-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1326,
+        "y": 295,
+        "width": 485,
+        "height": 114,
+        "label": "Đọc thống kê của lượt luyện vừa hoàn tất",
+        "click": false
+      }
+    ],
+    "sourceRevision": "9d32bfa794e8"
+  },
+  "exam-practice-review-user": {
+    "src": "/images/help/steps/exam-practice-review-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 522,
+        "y": 513,
+        "width": 1837,
+        "height": 99,
+        "label": "Bấm một câu để đối chiếu đáp án"
+      }
+    ],
+    "sourceRevision": "7725e9cd3f91"
+  },
+  "exam-practice-explanation-user": {
+    "src": "/images/help/steps/exam-practice-explanation-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 510,
+        "y": 954,
+        "width": 1364,
+        "height": 189,
+        "label": "Đọc lời giải để hiểu nguyên nhân sai",
+        "click": false
+      }
+    ],
+    "sourceRevision": "d718d2b10d3d"
+  },
+  "resources-grid-user": {
+    "src": "/images/help/steps/resources-grid-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 430,
+        "y": 609,
+        "width": 698,
+        "height": 80,
+        "label": "Lọc giữa Tất cả tài liệu, Slide bài giảng và Chuyên đề & bài tập.",
+        "pointer": {
+          "x": 963,
+          "y": 642
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "31084c1d11c7"
+  },
+  "resources-search-user": {
+    "src": "/images/help/steps/resources-search-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 431,
+        "y": 487,
+        "width": 1842,
+        "height": 91,
+        "label": "Nhập từ khóa tên tài liệu hoặc phần kiến thức cần tìm."
+      },
+      {
+        "x": 2289,
+        "y": 1156,
+        "width": 146,
+        "height": 86,
+        "label": "Chọn Xem PDF trên kết quả phù hợp."
+      }
+    ],
+    "sourceRevision": "24a06dd3dade"
+  },
+  "document-collection-user": {
+    "src": "/images/help/steps/document-collection-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 36,
+        "y": 477,
+        "width": 2808,
+        "height": 390,
+        "label": "Chọn đúng tệp trong danh sách tài liệu của bộ đề.",
+        "pointer": {
+          "x": 444,
+          "y": 531
+        },
+        "click": true
+      },
+      {
+        "x": 2669,
+        "y": 164,
+        "width": 178,
+        "height": 85,
+        "label": "Dùng Tải PDF nếu muốn lưu bản gốc."
+      }
+    ],
+    "sourceRevision": "b2a465d63366"
+  },
+  "document-reader-user": {
+    "src": "/images/help/steps/document-reader-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 59,
+        "y": 368,
+        "width": 270,
+        "height": 74,
+        "label": "Dùng số trang và mũi tên để chuyển trang.",
+        "pointer": {
+          "x": 163,
+          "y": 405
+        },
+        "click": true
+      },
+      {
+        "x": 2545,
+        "y": 368,
+        "width": 281,
+        "height": 72,
+        "label": "Các nút mở bản gốc, tải xuống và toàn màn hình nằm bên phải thanh công cụ.",
+        "pointer": {
+          "x": 2724,
+          "y": 405
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "c5f4aaa73fd2"
+  },
+  "document-reader-layout-user": {
+    "src": "/images/help/steps/document-reader-layout-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1915,
+        "y": 381,
+        "width": 233,
+        "height": 59,
+        "label": "Đổi số trang hiển thị cùng lúc trong menu bố cục của trình đọc."
+      }
+    ],
+    "sourceRevision": "191d45466f35"
+  },
+  "blog-search-user": {
+    "src": "/images/help/steps/blog-search-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1841,
+        "y": 255,
+        "width": 616,
+        "height": 102,
+        "label": "Nhập từ khóa để lọc bài viết"
+      }
+    ],
+    "sourceRevision": "a44839e5b021"
+  },
+  "blog-article-navigation-user": {
+    "src": "/images/help/steps/blog-article-navigation-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 416,
+        "y": 136,
+        "width": 468,
+        "height": 574,
+        "label": "Đi thẳng tới phần cần đọc",
+        "pointer": {
+          "x": 600,
+          "y": 336
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "c6918306bbee"
+  },
+  "blog-comment-user": {
+    "src": "/images/help/steps/blog-comment-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1092,
+        "y": 931,
+        "width": 1217,
+        "height": 246,
+        "label": "Viết phản hồi về nội dung bài"
+      }
+    ],
+    "sourceRevision": "1c4e8bf1db29"
+  },
+  "blog-related-user": {
+    "src": "/images/help/steps/blog-related-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1050,
+        "y": 526,
+        "width": 1303,
+        "height": 209,
+        "label": "Chọn một bài trong mục Bài viết liên quan để đọc tiếp.",
+        "pointer": {
+          "x": 1260,
+          "y": 650
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "a8eff4e61850"
+  },
+  "community-filters-user": {
+    "src": "/images/help/steps/community-filters-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 619,
+        "y": 1030,
+        "width": 1635,
+        "height": 121,
+        "label": "Lọc câu hỏi theo nhu cầu",
+        "pointer": {
+          "x": 950,
+          "y": 1111
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "e8484ee8c811"
+  },
+  "community-create-question-user": {
+    "src": "/images/help/steps/community-create-question-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 728,
+        "y": 446,
+        "width": 1401,
+        "height": 76,
+        "label": "Viết tiêu đề rõ nội dung cần hỏi"
+      }
+    ],
+    "sourceRevision": "0a70feb87ec3"
+  },
+  "community-math-tools-user": {
+    "src": "/images/help/steps/community-math-tools-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 734,
+        "y": 688,
+        "width": 1413,
+        "height": 163,
+        "label": "Chọn công thức và ký hiệu toán",
+        "pointer": {
+          "x": 1480,
+          "y": 810
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "d33df45e8831"
+  },
+  "community-attachments-tags-user": {
+    "src": "/images/help/steps/community-attachments-tags-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1450,
+        "y": 744,
+        "width": 706,
+        "height": 91,
+        "label": "Gắn chủ đề giúp tìm lại bài"
+      }
+    ],
+    "sourceRevision": "816ae0543030"
+  },
+  "community-question-detail-user": {
+    "src": "/images/help/steps/community-question-detail-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 499,
+        "y": 852,
+        "width": 84,
+        "height": 84,
+        "label": "Lưu bài để ôn lại"
+      }
+    ],
+    "sourceRevision": "9d49127f580b"
+  },
+  "community-answer-composer-user": {
+    "src": "/images/help/steps/community-answer-composer-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2164,
+        "y": 1125,
+        "width": 220,
+        "height": 87,
+        "label": "Kiểm tra nội dung trước khi gửi lời giải"
+      }
+    ],
+    "sourceRevision": "dff5e74e9c2c"
+  },
+  "community-saved-list-user": {
+    "src": "/images/help/steps/community-saved-list-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1016,
+        "y": 813,
+        "width": 866,
+        "height": 88,
+        "label": "Mở danh sách bài đã lưu",
+        "pointer": {
+          "x": 1385,
+          "y": 855
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "8ee0db241464"
+  },
+  "community-cheatsheet-user": {
+    "src": "/images/help/steps/community-cheatsheet-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 759,
+        "y": 317,
+        "width": 1361,
+        "height": 69,
+        "label": "Tìm nhanh ký hiệu hoặc công thức trong Sổ tay của Phúc."
+      },
+      {
+        "x": 753,
+        "y": 495,
+        "width": 257,
+        "height": 512,
+        "label": "Chọn nhóm kiến thức ở mục lục bên trái.",
+        "pointer": {
+          "x": 800,
+          "y": 850
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "4716f6919234"
+  },
+  "community-cheatsheet-search-user": {
+    "src": "/images/help/steps/community-cheatsheet-search-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 755,
+        "y": 313,
+        "width": 1371,
+        "height": 77,
+        "label": "Tra nhanh công thức"
+      }
+    ],
+    "sourceRevision": "86f68bac27be"
+  },
+  "community-report-form-user": {
+    "src": "/images/help/steps/community-report-form-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1054,
+        "y": 340,
+        "width": 762,
+        "height": 570,
+        "label": "Chọn lý do và nêu thông tin cụ thể",
+        "pointer": {
+          "x": 1420,
+          "y": 510
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "a4feb87095fb"
+  },
+  "community-profile-user": {
+    "src": "/images/help/steps/community-profile-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2011,
+        "y": 602,
+        "width": 289,
+        "height": 90,
+        "label": "Chọn Sửa thông tin hồ sơ để cập nhật thông tin cộng đồng."
+      },
+      {
+        "x": 1020,
+        "y": 833,
+        "width": 859,
+        "height": 73,
+        "label": "Đổi tab để xem bài đã đăng, bài đã lưu và danh hiệu của bạn.",
+        "pointer": {
+          "x": 1380,
+          "y": 860
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "77708b1051be"
+  },
+  "community-badges-user": {
+    "src": "/images/help/steps/community-badges-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1016,
+        "y": 336,
+        "width": 866,
+        "height": 81,
+        "label": "Theo dõi đóng góp và cột mốc",
+        "pointer": {
+          "x": 1630,
+          "y": 380
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "c5dfd4c06ee9"
+  },
+  "community-leaderboard-user": {
+    "src": "/images/help/steps/community-leaderboard-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 821,
+        "y": 412,
+        "width": 1238,
+        "height": 463,
+        "label": "Bảng vàng hiển thị đóng góp của cộng đồng; đóng cửa sổ để quay lại Hỏi đáp.",
+        "pointer": {
+          "x": 1874,
+          "y": 777
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "e791191ee3ec"
+  },
+  "navigation-search-dialog": {
+    "src": "/images/help/steps/navigation-search-dialog.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 906,
+        "y": 265,
+        "width": 1065,
+        "height": 99,
+        "label": "Nhập từ khóa rồi nhấn Enter để tìm học liệu."
+      },
+      {
+        "x": 907,
+        "y": 379,
+        "width": 625,
+        "height": 56,
+        "label": "Hoặc chọn một từ khóa gợi ý.",
+        "pointer": {
+          "x": 1090,
+          "y": 409
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "0d4e666226a9"
+  },
+  "navigation-search-results": {
+    "src": "/images/help/steps/resources-search-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 431,
+        "y": 487,
+        "width": 1842,
+        "height": 91,
+        "label": "Từ khóa được dùng để lọc kho tài liệu."
+      },
+      {
+        "x": 2289,
+        "y": 1156,
+        "width": 146,
+        "height": 86,
+        "label": "Chọn Xem PDF để mở tài liệu cần đọc."
+      }
+    ],
+    "sourceRevision": "24a06dd3dade"
+  },
+  "navigation-notifications-user": {
+    "src": "/images/help/steps/navigation-notifications-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1239,
+        "y": 134,
+        "width": 569,
+        "height": 464,
+        "label": "Chọn thông báo để mở nội dung; dùng bánh răng để cài đặt nhận tin.",
+        "pointer": {
+          "x": 1450,
+          "y": 320
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "d1b7d170e5f3"
+  },
+  "notification-preferences-user": {
+    "src": "/images/help/steps/notification-preferences-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 796,
+        "y": 922,
+        "width": 1286,
+        "height": 340,
+        "label": "Bật hoặc tắt các loại thông báo bạn muốn nhận.",
+        "pointer": {
+          "x": 2060,
+          "y": 986
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "6bc9cb11c2cd"
+  },
+  "notification-preferences-save-user": {
+    "src": "/images/help/steps/notification-preferences-save-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 800,
+        "y": 1197,
+        "width": 239,
+        "height": 87,
+        "label": "Bấm Lưu tùy chọn để áp dụng thay đổi."
+      }
+    ],
+    "sourceRevision": "f4b8dcf576de"
+  },
+  "navigation-theme-menu": {
+    "src": "/images/help/steps/navigation-theme-menu.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1690,
+        "y": 132,
+        "width": 347,
+        "height": 276,
+        "label": "Chọn Theo thiết bị, Sáng hoặc Tối trong menu giao diện.",
+        "pointer": {
+          "x": 1840,
+          "y": 294
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "f19a44a4a2d5"
+  },
+  "navigation-language-menu": {
+    "src": "/images/help/steps/navigation-language-menu.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1903,
+        "y": 132,
+        "width": 240,
+        "height": 267,
+        "label": "Chọn ngôn ngữ muốn dùng trong menu này.",
+        "pointer": {
+          "x": 1980,
+          "y": 230
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "72eae2fbb297"
+  },
+  "privacy-cookie-options": {
+    "src": "/images/help/steps/privacy-cookie-options.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1801,
+        "y": 647,
+        "width": 78,
+        "height": 51,
+        "label": "Bật hoặc tắt lưu dữ liệu học tập trên thiết bị."
+      },
+      {
+        "x": 1434,
+        "y": 987,
+        "width": 455,
+        "height": 83,
+        "label": "Xác nhận lựa chọn bằng Chỉ dùng cần thiết hoặc Lưu lựa chọn.",
+        "pointer": {
+          "x": 1790,
+          "y": 1035
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "0439c2a23f01"
+  },
+  "support-launcher-user": {
+    "src": "/images/help/steps/support-launcher-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2240,
+        "y": 757,
+        "width": 489,
+        "height": 374,
+        "label": "Chọn đọc hướng dẫn, nhắn Zalo hoặc tư vấn lộ trình trong khung hỗ trợ.",
+        "pointer": {
+          "x": 2480,
+          "y": 935
+        },
+        "click": true
+      }
+    ],
+    "sourceRevision": "154cb3784e09"
+  },
+  "support-consultation-user": {
+    "src": "/images/help/steps/support-consultation-user.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 962,
+        "y": 404,
+        "width": 953,
+        "height": 394,
+        "label": "Điền thông tin liên hệ và nội dung muốn tìm hiểu.",
+        "pointer": {
+          "x": 1160,
+          "y": 477
+        },
+        "click": true
+      },
+      {
+        "x": 959,
+        "y": 986,
+        "width": 431,
+        "height": 87,
+        "label": "Hoàn tất xác minh rồi chọn Đăng ký tư vấn miễn phí."
+      }
+    ],
+    "sourceRevision": "c0abc98598c8"
+  },
+  "cheatsheet-open-study": {
+    "src": "/images/help/steps/cheatsheet-open-study.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 1336,
+        "y": 39,
+        "width": 153,
+        "height": 86,
+        "label": "Mở Thẻ ôn tập trên thanh menu."
+      }
+    ],
+    "sourceRevision": "4a70073dacb5"
+  },
+  "cheatsheet-entry-button": {
+    "src": "/images/help/steps/cheatsheet-entry-button.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 2287,
+        "y": 181,
+        "width": 217,
+        "height": 79,
+        "label": "Chọn Sổ công thức ở góc phải của chuyên đề."
+      }
+    ],
+    "sourceRevision": "4ec41c8a9c2b"
+  },
+  "cheatsheet-lookup-return": {
+    "src": "/images/help/steps/cheatsheet-lookup-return.png",
+    "pixelWidth": 2880,
+    "pixelHeight": 1287,
+    "targets": [
+      {
+        "x": 652,
+        "y": 510,
+        "width": 890,
+        "height": 85,
+        "label": "Nhập từ khóa để lọc công thức."
+      },
+      {
+        "x": 50,
+        "y": 234,
+        "width": 333,
+        "height": 777,
+        "label": "Chọn chuyên đề cần tra cứu.",
+        "pointer": {
+          "x": 210,
+          "y": 291
+        },
+        "click": true
+      },
+      {
+        "x": 45,
+        "y": 22,
+        "width": 185,
+        "height": 64,
+        "label": "Quay lại khu ôn tập."
+      }
+    ],
+    "sourceRevision": "3df9ecf7d6fc"
+  }
+}

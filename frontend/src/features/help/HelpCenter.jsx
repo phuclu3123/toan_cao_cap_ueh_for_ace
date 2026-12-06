@@ -90,7 +90,7 @@ function HelpArticle({ item }) {
   useEffect(() => {
     const observer = new IntersectionObserver(entries => { const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top); if (visible[0]) setActiveStep(Number(visible[0].target.dataset.step)); }, { rootMargin: '-140px 0px -55% 0px' });
     document.querySelectorAll('.hc-reading-step').forEach(section => observer.observe(section));
-    const anchor = location.hash && document.getElementById(`buoc-${initialStep + 1}`);
+    const anchor = location.hash ? document.getElementById(`buoc-${initialStep + 1}`) : null;
     const frame = requestAnimationFrame(() => anchor?.scrollIntoView({ block: 'start' }));
     return () => { observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(timer.current); };
   }, [item.slug]);

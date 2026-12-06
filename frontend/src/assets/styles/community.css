@@ -12,6 +12,8 @@
   --se-surface: var(--ui-paper);
   --se-surface-subtle: var(--ui-soft);
   --se-surface-card: var(--ui-paper);
+  --se-bg-card: var(--se-surface);
+  --se-bg-subtle: var(--se-surface-subtle);
   --se-header-bg: var(--ui-paper);
   --se-border: var(--ui-line);
   --se-border-subtle: var(--ui-line);
@@ -2885,7 +2887,7 @@
    FORMULA CHEATSHEET MODAL (KaTeX Tool)
    ========================================================================== */
 .cheatsheet-modal-card {
-  background: var(--se-bg-card, #ffffff);
+  background: var(--se-surface, var(--ui-paper));
   border: 1px solid var(--se-border-subtle, #e2e8f0);
   border-radius: 16px;
   width: 100%;
@@ -4057,7 +4059,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--se-bg-card, #ffffff);
+  background: var(--se-surface, var(--ui-paper));
   padding: 6px 10px;
   border-radius: 12px;
   border: 1px solid var(--se-border-subtle, #e2e8f0);
@@ -4102,14 +4104,14 @@
 
 .pagination-num-btn.active {
   background: var(--ui-accent);
-  color: #ffffff;
+  color: var(--ui-on-accent);
   border-color: var(--ui-accent);
   box-shadow: 0 2px 6px rgba(13, 122, 95, 0.25);
 }
 
 .pagination-nav-btn {
   padding: 0 12px;
-  background: var(--se-bg-subtle, #f8fafc);
+  background: var(--se-surface-subtle);
   border-color: var(--se-border-subtle, #e2e8f0);
 }
 
@@ -4117,6 +4119,9 @@
   font-size: 0.82rem;
   font-weight: 600;
 }
+
+.qa-pagination-wrap .pagination-container {width:auto;max-width:100%;flex-wrap:wrap;margin:0;background:var(--se-surface);box-shadow:none}
+.qa-pagination-wrap .pagination-btn.active {color:var(--ui-on-accent);box-shadow:none}
 
 /* ==========================================================================
    1. GREEK SYMBOL EXPLORER & CHEATSHEET ENHANCEMENTS (BLOG AESTHETIC)

@@ -1462,5 +1462,98 @@
     "source": "http://localhost:5173/flashcards/cheatsheet",
     "capturedAt": "2026-12-05T13:10:22.661Z",
     "captureMethod": "native-document-clip"
+  },
+  "exam-history-list": {
+    "src": "/images/help/steps/exam-history-list.png",
+    "width": 1440,
+    "height": 960,
+    "pixelWidth": 1440,
+    "pixelHeight": 960,
+    "source": "/exams",
+    "capturedAt": "2026-12-06T04:54:21.626Z",
+    "targets": [
+      {
+        "x": 725.3125,
+        "y": 339.046875,
+        "width": 60.96875,
+        "height": 31,
+        "label": "Điểm của từng lượt đã nộp, theo thang 100.",
+        "click": false
+      },
+      {
+        "x": 1297.859375,
+        "y": 336.1875,
+        "width": 62.140625,
+        "height": 38,
+        "label": "Chọn Xem lại ở đúng lượt bạn muốn mở."
+      }
+    ],
+    "provenance": {
+      "kind": "local-fixture",
+      "description": "Actual interface with sample attempts in a disposable browser; no account or API writes."
+    },
+    "sourceRevision": "9dc15e74f6a2"
+  },
+  "exam-history-result": {
+    "src": "/images/help/steps/exam-history-result.png",
+    "width": 1440,
+    "height": 960,
+    "pixelWidth": 1440,
+    "pixelHeight": 960,
+    "source": "/exam/k51-tonghop?attempt=guide-history-2",
+    "capturedAt": "2026-12-06T04:54:23.490Z",
+    "targets": [
+      {
+        "x": 176,
+        "y": 187.328125,
+        "width": 182.078125,
+        "height": 43,
+        "label": "Điểm đã lưu của lượt đang xem.",
+        "click": false
+      },
+      {
+        "x": 176,
+        "y": 266.765625,
+        "width": 206.46875,
+        "height": 23,
+        "label": "Thời điểm nộp và thời gian làm của lượt này.",
+        "click": false
+      },
+      {
+        "x": 1212.875,
+        "y": 14.5,
+        "width": 143.125,
+        "height": 42,
+        "label": "Về Lịch sử lượt làm để mở một lượt khác."
+      }
+    ],
+    "provenance": {
+      "kind": "local-fixture",
+      "description": "Actual interface with sample attempts in a disposable browser; no account or API writes."
+    },
+    "sourceRevision": "aaa1e14da3ce"
+  },
+  "exam-history-review": {
+    "src": "/images/help/steps/exam-history-review.png",
+    "width": 1440,
+    "height": 960,
+    "pixelWidth": 1440,
+    "pixelHeight": 960,
+    "source": "/exam/k51-tonghop?attempt=guide-history-2",
+    "capturedAt": "2026-12-06T04:54:24.350Z",
+    "targets": [
+      {
+        "x": 84,
+        "y": 627.078125,
+        "width": 1272,
+        "height": 61.140625,
+        "label": "Chọn một câu để xem lại lựa chọn, đáp án đúng và lời giải."
+      }
+    ],
+    "provenance": {
+      "kind": "local-fixture",
+      "description": "Actual interface with sample attempts in a disposable browser; no account or API writes."
+    },
+    "sourceRevision": "15cf5187b9f5"
   }
 }

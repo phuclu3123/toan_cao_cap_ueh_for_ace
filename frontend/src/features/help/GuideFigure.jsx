@@ -1,19 +1,31 @@
 ﻿import { useEffect, useRef, useState } from 'react';
-import { Maximize2, Minus, Plus, X } from 'lucide-react';
+import { Maximize2, Minus, Pause, Play, Plus, X } from 'lucide-react';
+import useGuideDemonstration from './useGuideDemonstration';
+import './guide-demonstration.css';
 
-function Photograph({ shot, title }) {
+function Photograph({ shot, title, demonstration, onReady }) {
+  const source=shot.sourceRevision?`${shot.src}?v=${shot.sourceRevision}`:shot.src;
+  const pointing=demonstration?.playing;
+  const current=pointing?shot.targets?.[demonstration.target]:null;
+  const cursor=current?(current.pointer||{x:current.x+current.width/2,y:current.y+current.height/2}):null;
   return <div className="hc-photo-frame">
-    <img src={shot.src} width={shot.width} height={shot.height} alt={title} loading="eager" decoding="async"/>
-    <svg className="hc-photo-annotations" viewBox={`0 0 ${shot.width} ${shot.height}`} aria-hidden="true">
+    <img src={source} width={shot.width} height={shot.height} alt={title} loading="eager" decoding="async" onLoad={event=>{if(onReady)event.currentTarget.decode().then(onReady,onReady);}}/>
+    <svg className="hc-photo-annotations" viewBox={`0 0 ${shot.width} ${shot.height}`} preserveAspectRatio="none" aria-hidden="true">
       {(shot.targets || []).map((target, index) => {
-        const x = target.x, y = target.y, markerX = Math.max(23, Math.min(shot.width - 23, x + 8)), markerY = Math.max(23, y - 8);
-        return <g key={index}><rect x={x} y={y} width={target.width} height={target.height} rx="5" className="hc-photo-outline"/><circle cx={markerX} cy={markerY} r="20" className="hc-photo-marker"/><text x={markerX} y={markerY} dy=".35em" textAnchor="middle" className="hc-photo-number">{index + 1}</text></g>;
+        const x = target.x, y = target.y, markerX = target.marker?.x ?? Math.max(23, Math.min(shot.width - 23, x + 8)), markerY = target.marker?.y ?? Math.max(23, y - 8);
+        return <g key={index} className={pointing&&index!==demonstration.target?'hc-demo-muted':undefined}><rect x={x} y={y} width={target.width} height={target.height} rx="5" className="hc-photo-outline"/><circle cx={markerX} cy={markerY} r="20" className="hc-photo-marker"/><text x={markerX} y={markerY} dy=".35em" textAnchor="middle" className="hc-photo-number">{index + 1}</text></g>;
       })}
+      {cursor&&<g className="hc-demo-pointer" style={{transform:`translate(${cursor.x}px,${cursor.y}px)`}}>
+        {current.click!==false&&<g key={`${demonstration.run}-${demonstration.target}`} className="hc-demo-click"><circle r="30" className="hc-demo-click-ring"/></g>}
+        <path className="hc-demo-cursor" d="M0 0 0 47 12 35 22 58 32 53 21 31 39 31Z"/>
+      </g>}
     </svg>
   </div>;
 }
 
 export default function GuideFigure({ shot, title }) {
+  const [ready,setReady]=useState(false);
+  const demonstration=useGuideDemonstration(shot?.targets?.length||0,ready);
   const [expanded, setExpanded] = useState(false), [zoom, setZoom] = useState(1);
   const ref = useRef(null), trigger = useRef(null), viewport = useRef(null), initialZoom = useRef(1);
   useEffect(() => {
@@ -35,9 +47,9 @@ export default function GuideFigure({ shot, title }) {
   const open = () => { const fit = Math.max(.5, Math.min(1, (window.innerWidth - 48) / shot.width)); initialZoom.current = fit; setZoom(fit); setExpanded(true); };
   const close = () => { ref.current?.close(); setExpanded(false); setZoom(1); trigger.current?.focus({ preventScroll: true }); };
   return <>
-    <figure className="hc-step-photo">
-      <button ref={trigger} type="button" className="hc-photo-open" aria-label={`Phóng to ảnh: ${title}`} onClick={open}><Photograph shot={shot} title={title}/></button>
-      <figcaption><span>{shot.provenance?.kind === 'local-fixture' ? 'Giao diện M4A · Dữ liệu mẫu minh họa' : 'Ảnh chụp giao diện máy tính'}</span><button type="button" className="hc-text-button" onClick={open}><Maximize2 size={15}/>Xem ảnh rõ hơn</button></figcaption>
+    <figure className="hc-step-photo" ref={demonstration.figureRef}>
+      <button ref={trigger} type="button" className="hc-photo-open" aria-label={`Phóng to ảnh: ${title}`} onClick={open}><Photograph shot={shot} title={title} demonstration={expanded?undefined:demonstration} onReady={()=>setReady(true)}/></button>
+      <figcaption><span>{shot.provenance?.kind === 'local-fixture' ? 'Giao diện M4A · Dữ liệu mẫu minh họa' : 'Ảnh chụp giao diện máy tính'}</span><div className="hc-photo-caption-actions">{shot.targets?.length>0&&!demonstration.reduced&&<button type="button" className="hc-text-button hc-demo-control" onClick={demonstration.toggle} aria-pressed={demonstration.playing}>{demonstration.playing?<Pause size={14}/>:<Play size={14}/>} {demonstration.playing?'Dừng minh họa':'Xem thao tác'}</button>}<button type="button" className="hc-text-button" onClick={open}><Maximize2 size={15}/>Xem ảnh rõ hơn</button></div></figcaption>
       {shot.src.includes('payment-demo-qr') && <p className="hc-photo-demo-note">QR minh họa không dùng để thanh toán. Khi mua khóa, chỉ quét QR trên đơn của chính bạn.</p>}
       {shot.targets?.some(target => target.label) && <ol className="hc-photo-legend">{shot.targets.map((target, index) => <li key={index}><span>{index + 1}</span><p>{target.label}</p></li>)}</ol>}
     </figure>

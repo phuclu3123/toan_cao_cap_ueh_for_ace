@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import '../assets/styles/MathContent.css';
 import { replaceEmoticons } from '../utils/emoticonMapper';
 import { sanitizeHtml, sanitizeUrl } from '../utils/htmlSanitizer';
 import { splitMarkdownTableRow } from '../utils/markdownTable';
@@ -177,7 +178,7 @@ export default function MathRenderer({ text, className = '', inline = false, emo
           const [, alt, src] = match;
           return (
             <figure key={index} className="article-diagram-figure">
-              <img src={sanitizeUrl(src, { allowImageData: true })} alt={alt || 'Hình minh họa'} className="article-diagram-img" loading="lazy" />
+              <img src={sanitizeUrl(src, { allowImageData: true })} alt={alt || 'Hình minh họa'} className="article-diagram-img math-content-image" loading="lazy" />
               {alt && <figcaption className="article-diagram-caption">{alt}</figcaption>}
             </figure>
           );

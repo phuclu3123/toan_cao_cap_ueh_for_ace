@@ -213,8 +213,8 @@ export default function AnswerCard({
 
         {/* Answer Content or Full Inline WYSIWYG Editor */}
         {isEditingAnswer ? (
-          <div className="se-answer-inline-edit-composer" style={{ margin: '10px 0 18px', background: '#f8fafc', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px', fontWeight: 600, color: '#0f172a', fontSize: '0.9rem' }}>
+          <div className="se-answer-inline-edit-composer" style={{ margin: '10px 0 18px', background: 'var(--se-surface-subtle)', padding: '14px', borderRadius: '12px', border: '1px solid var(--se-border)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px', fontWeight: 600, color: 'var(--se-text-primary)', fontSize: '0.9rem' }}>
               <Pencil size={14} color="#0d9488" />
               <span>Chỉnh sửa nội dung lời giải</span>
             </div>

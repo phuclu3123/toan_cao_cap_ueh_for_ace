@@ -24,7 +24,7 @@ export const categories = [
   {
     "id": "luyen-de",
     "title": "Luyện đề trắc nghiệm",
-    "description": "Làm đề tự do, xem kết quả và lời giải.",
+    "description": "Làm đề tự do, xem kết quả, lịch sử và lời giải.",
     "icon": "ListChecks",
     "screen": "practice"
   },
@@ -658,6 +658,7 @@ export const guides = [
     ],
     "related": [
       "ket-qua-luyen-de",
+      "lich-su-lam-bai",
       "doc-ly-thuyet"
     ]
   },
@@ -693,8 +694,42 @@ export const guides = [
     ],
     "related": [
       "lam-de-tu-do",
+      "lich-su-lam-bai",
       "tu-kiem-tra"
     ]
+  },
+  {
+    "audience": "student",
+    "category": "luyen-de",
+    "slug": "lich-su-lam-bai",
+    "title": "Xem lịch sử làm bài",
+    "summary": "Tìm lượt đã nộp, xem lại điểm số và đối chiếu đáp án của từng câu.",
+    "href": "/exams#practice-history",
+    "action": "Mở lịch sử luyện đề",
+    "aliases": ["lượt làm gần đây", "điểm đã làm", "bài đã nộp", "lịch sử luyện đề"],
+    "steps": [
+      {
+        "title": "Mở Lượt làm gần đây",
+        "body": "Vào Luyện đề, kéo đến Lượt làm gần đây phía trên danh sách đề. Mỗi dòng là một lượt đã nộp, gồm tên bộ đề, thời điểm, điểm trên thang 100, số câu đúng và thời gian làm. Chọn Xem lại ở đúng dòng bạn cần.",
+        "image": "exam-history-list"
+      },
+      {
+        "title": "Xem lại điểm của lượt đã chọn",
+        "body": "Trang Bài đã nộp mở lại kết quả và đáp án đã lưu. Kiểm tra thời điểm nộp bên dưới điểm để phân biệt các lần làm cùng một đề. Nút Lịch sử lượt làm ở góc trên đưa bạn về danh sách; Làm lại bài thi bắt đầu một lượt mới.",
+        "image": "exam-history-result"
+      },
+      {
+        "title": "Đối chiếu từng câu và đọc lời giải",
+        "body": "Kéo đến Phân tích kết quả chi tiết từng câu. Bấm một dòng để mở câu hỏi, xem lựa chọn của bạn, đáp án đúng và lời giải. Bạn cũng có thể chuyển câu bằng bảng số câu bên phải.",
+        "image": "exam-history-review"
+      }
+    ],
+    "notes": [
+      "Lịch sử chỉ có các lượt đã nộp; bài đang làm dở chưa xuất hiện ở đây.",
+      "Đăng nhập trước khi làm để lưu lượt mới vào tài khoản. Khi chưa đăng nhập, lượt làm được giữ trong trình duyệt này; bật lưu trên thiết bị trong tùy chọn cookie để giữ sau khi đóng trang.",
+      "Cột Lưu trữ cho biết lượt được lưu ở Tài khoản, Thiết bị, Phiên này hoặc đang Chờ đồng bộ. Nếu chưa thấy lượt vừa nộp, bấm nút cập nhật bên cạnh tiêu đề."
+    ],
+    "related": ["lam-de-tu-do", "ket-qua-luyen-de", "cookie-giao-dien"]
   },
   {
     "audience": "student",

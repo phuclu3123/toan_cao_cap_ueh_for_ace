@@ -125,5 +125,13 @@ export const sanitizeHtml = (rawHtml) => {
     }
   }
 
+  // Authored figures have print colors. Give them their own paper without
+  // touching KaTeX's small inline SVGs or the flag/emoticon images in prose.
+  for (const svg of template.content.querySelectorAll('svg')) {
+    if (!svg.closest('.katex') && !svg.parentElement?.closest('svg')) svg.classList.add('math-content-svg');
+  }
+  for (const img of template.content.querySelectorAll('img')) {
+    if (!img.matches('.inline-flag-emoji, .emoticon-img')) img.classList.add('math-content-image');
+  }
   return template.innerHTML;
 };

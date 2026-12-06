@@ -1,0 +1,38 @@
+/* TikZ / Asymptote exports and uploaded diagrams keep their original ink.
+   Never invert figures: colored lines, shading and labels are meaningful. */
+.math-content-svg {
+  display:block;max-width:100%;height:auto;box-sizing:border-box;
+  padding:clamp(12px,2vw,24px);margin-block:20px;
+  background:#fff;color:#17201c;border:1px solid #dfe3e1;
+  color-scheme:light;isolation:isolate;
+}
+.math-content-svg,.math-content-image,.detail-attached-img {
+  background-color:#fff;color-scheme:light;filter:none!important;mix-blend-mode:normal;
+}
+:root[data-theme='dark'] .math-content-svg {border-color:var(--ui-line)}
+
+/* Legacy community rules also style editorial blocks. The ink and paper must
+   switch together, independent of which lazy route loaded its CSS first. */
+:root[data-theme='dark'] :is(.editorial-callout,.math-insight-card,.math-warning-card) {
+  --callout-ink:#d2efdf;--callout-paper:#202d28;--callout-line:#3d5a49;
+  color:var(--callout-ink);background:var(--callout-paper);border-color:var(--callout-line);
+}
+:root[data-theme='dark'] :is(.editorial-callout.tone-amber,.math-warning-card) {
+  --callout-ink:#f6d69a;--callout-paper:#30291f;--callout-line:#625036;
+}
+:root[data-theme='dark'] .editorial-callout.tone-rose {
+  --callout-ink:#f5c1c2;--callout-paper:#342326;--callout-line:#6b4147;
+}
+:root[data-theme='dark'] :is(.editorial-callout,.math-insight-card,.math-warning-card)
+  :is(h3,.math-insight-title,.math-warning-title,.math-insight-content,.math-warning-content,.math-rendered-container,.math-rendered-html) {color:var(--callout-ink)}
+:root[data-theme='dark'] .editorial-callout div div {color:var(--callout-ink)}
+:root[data-theme='dark'] :is(.editorial-callout-icon,.math-insight-icon,.math-warning-icon) {
+  color:var(--callout-ink);background:color-mix(in srgb,var(--callout-ink) 12%,transparent);
+}
+
+:root[data-theme='dark'] :is(.editorial-table-wrap,.math-table-wrap) {border-color:var(--ui-line)}
+:root[data-theme='dark'] :is(.editorial-table,.math-table) {background:var(--ui-paper);color:var(--ui-ink)}
+:root[data-theme='dark'] :is(.editorial-table,.math-table) :is(th,td) {border-color:var(--ui-line)}
+:root[data-theme='dark'] :is(.editorial-table,.math-table) th {background:var(--ui-soft);color:var(--ui-ink)}
+:root[data-theme='dark'] :is(.editorial-table,.math-table) td {color:var(--ui-muted)}
+:root[data-theme='dark'] :is(.editorial-table,.math-table) td:first-child {color:var(--ui-ink)}
