@@ -4,7 +4,7 @@ import { ShieldCheck, X, ChevronRight } from 'lucide-react';
 import { CONSENT_SETTINGS_EVENT, readConsent, saveConsent } from '../utils/cookieConsent';
 import '../assets/styles/CookieConsent.css';
 
-export default function CookieConsent() {
+export default function CookieConsent({ settingsOnly = false }) {
   const [consent, setConsent] = useState(readConsent);
   const [settings, setSettings] = useState(false);
   const [preferences, setPreferences] = useState(() => readConsent()?.preferences || false);
@@ -31,11 +31,11 @@ export default function CookieConsent() {
     setMessage(result.persisted ? 'Đã lưu lựa chọn về cookie và dữ liệu trên thiết bị.' : 'Đã áp dụng cho phiên này. Trình duyệt hiện không cho phép lưu lựa chọn.');
   };
   return createPortal(<>
-    {!consent && !settings && <section className="cookie-banner privacy-ui" aria-label="Lựa chọn cookie">
+    {!settingsOnly && !consent && !settings && <section className="cookie-banner privacy-ui" aria-label="Lựa chọn cookie">
       <div className="cookie-copy"><ShieldCheck size={22} aria-hidden="true" /><div>
         <p className="cookie-eyebrow">Cookie & quyền riêng tư</p>
         <h2>Cho phép lưu dữ liệu học tập?</h2>
-        <p>α∫M4A dùng cookie cần thiết để duy trì đăng nhập và bảo mật. Khi bạn cho phép, tiến độ học và thẻ tự tạo sẽ được lưu trên thiết bị này.</p>
+        <p>α∫M4A dùng cookie cần thiết để duy trì đăng nhập và bảo mật. Khi bạn cho phép, tiến độ học, thẻ tự tạo và lịch sử luyện đề sẽ được lưu trên thiết bị này.</p>
         <button className="privacy-link" onClick={() => setSettings(true)}>Chi tiết và tùy chỉnh <ChevronRight size={14} aria-hidden="true" /></button>
       </div></div>
       <div className="cookie-actions"><button onClick={() => handleSave(false)}>Chỉ dùng cần thiết</button><button className="privacy-primary" onClick={() => handleSave(true)}>Cho phép lưu</button></div>

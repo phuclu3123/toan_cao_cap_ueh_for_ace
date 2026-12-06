@@ -98,6 +98,50 @@
 .formula-svg-label { fill:var(--formula-muted); font:11px var(--font-body); }
 .formula-svg-operator { fill:var(--formula-muted); font:23px Georgia,serif; }
 .formula-svg-guide { fill:none; stroke:var(--formula-muted); stroke-width:1; }
+/* Models read as a document: notation first, then one labelled relation at a time. */
+.formula-document .formula-section:is(.is-model,.is-model-index) {display:block;position:relative;padding-block:40px}
+.formula-section.is-model>.formula-section-heading,.formula-section.is-model-index>.formula-section-heading {max-width:78ch;margin-bottom:26px;padding-right:40px}
+.formula-document .is-model>.formula-section-heading h3,.formula-document .is-model-index>.formula-section-heading h3 {font-size:20px;line-height:1.6}
+.formula-section.is-model>.formula-section-body,.formula-section.is-model-index>.formula-section-body {position:static;padding-right:0}
+.formula-section.is-model .formula-copy,.formula-section.is-model-index .formula-copy {top:40px;right:0}
+.formula-model-reference h4 {font:600 13px/1.7 var(--font-heading);color:var(--formula-ink);margin:0}
+.formula-model-notation {padding:18px 0 22px;border-block:1px solid var(--formula-line);margin-bottom:28px}
+.formula-model-notation h4 {margin-bottom:18px;color:var(--formula-muted);font-weight:500;font-size:12px}
+.formula-model-notation dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;margin:0}
+.formula-model-notation dl>div {display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:baseline;min-width:0}
+.formula-model-notation :is(dt,dd) {margin:0;min-width:0}
+.formula-section-body .formula-model-notation .math-rendered-container {font-size:13px;line-height:1.85}
+.formula-section .formula-model-notation .ai-text-line {margin:0;line-height:1.85}
+.formula-model-notation dt .katex {font-size:1.12em}
+.formula-model-notation dd .math-rendered-container {color:var(--formula-muted)}
+.formula-model-steps {padding:0;margin:0;list-style:none}
+.formula-model-steps>li {display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;align-items:start;padding:23px 0;border-bottom:1px solid var(--formula-line)}
+.formula-model-steps>li:first-child {padding-top:0}
+.formula-model-steps>li:last-child {border-bottom:0;padding-bottom:0}
+.formula-model-step-heading {display:flex;gap:12px;align-items:baseline}
+.formula-model-step-heading>span {font-size:10px;color:var(--formula-muted);font-variant-numeric:tabular-nums;flex:none}
+.formula-model-step-content {min-width:0}
+.formula-model-step-content.is-result {border-left:2px solid var(--formula-ink);padding-left:18px}
+.formula-section .formula-model-equation .katex-display {text-align:left;min-width:0;margin:0 0 13px!important;padding-block:4px}
+.formula-section .formula-model-equation .katex-display>.katex {text-align:left;font-size:1.1em!important}
+.formula-section .formula-model-equation .math-block {margin:0!important;padding:0!important;font-size:inherit!important;text-align:left;background:transparent;border:0;box-shadow:none;max-width:100%;overflow-x:auto}
+.formula-section-body .formula-model-note.math-rendered-container {font-size:13px;line-height:1.9;color:var(--formula-muted)}
+.formula-section .formula-model-note .ai-text-line {line-height:1.9;margin:0}
+.formula-section.is-model .formula-conditions {border-top-style:solid;margin-top:26px}
+@media(max-width:1150px) {
+  .formula-model-notation dl {gap:16px 24px}
+  .formula-model-notation dl>div {grid-template-columns:100px minmax(0,1fr);gap:10px}
+  .formula-model-steps>li {grid-template-columns:155px minmax(0,1fr);gap:24px}
+}
+@media(max-width:760px) {
+  .formula-document .formula-section:is(.is-model,.is-model-index) {padding-block:30px}
+  .formula-model-notation dl {grid-template-columns:1fr}
+  .formula-model-notation dl>div {grid-template-columns:100px minmax(0,1fr)}
+  .formula-model-steps>li {grid-template-columns:1fr;gap:14px;padding-block:22px}
+  .formula-model-step-heading h4 {font-size:14px}
+  .formula-model-step-content.is-result {padding-left:14px}
+  .formula-section.is-model .formula-copy,.formula-section.is-model-index .formula-copy {top:30px}
+}
 @media(min-width:1600px) { .formula-section { grid-template-columns:245px minmax(0,1fr); } }
 @media(max-width:1150px) { .formula-document-layout { grid-template-columns:225px minmax(0,1fr); gap:36px; padding-right:32px; } .formula-index { padding-left:24px; padding-right:18px; } .formula-document-tools { align-items:stretch; flex-direction:column; gap:14px; } .formula-search { max-width:none; } .formula-section { grid-template-columns:minmax(0,1fr); gap:18px; } .formula-section-heading>p { margin-top:5px; } }
 @media(max-width:760px) { .formula-document-bar { padding-inline:20px; } .formula-document-bar>span { display:none; } .formula-document-layout { display:block; padding:0 20px; } .formula-index { position:static; max-height:none; padding:22px 0; border-right:0; border-bottom:1px solid var(--formula-line); } .formula-index>p,.formula-index-return { display:none; } .formula-index nav { display:flex; gap:22px; overflow:auto; border:0; } .formula-index nav>a { white-space:nowrap; padding:6px 0; border-left:0; border-bottom:2px solid transparent; } .formula-index nav>a[aria-current] { border-bottom-color:var(--ui-accent); } .formula-document-body { padding-top:36px; } .formula-document h2 { font-size:24px; } .formula-document-end { align-items:flex-start; flex-direction:column; } }

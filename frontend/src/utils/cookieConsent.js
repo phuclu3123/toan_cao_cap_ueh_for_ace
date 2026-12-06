@@ -14,6 +14,7 @@ export function saveConsent(preferences) {
   try {
     localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
     if (!value.preferences) [STUDY_STORAGE_KEY, 'ueh_tcc_flashcard_progress_v1', 'ueh_tcc_flashcard_starred_v1'].forEach(key => localStorage.removeItem(key));
+    if (!value.preferences) Object.keys(localStorage).filter(key=>key.startsWith('m4a_practice_history_v1:')).forEach(key=>localStorage.removeItem(key));
   } catch { persisted = false; }
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
   return { value, persisted };

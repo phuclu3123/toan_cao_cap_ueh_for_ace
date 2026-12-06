@@ -55,10 +55,22 @@
 .hc-entry>p {max-width:24ch;min-height:45px;margin-top:11px;font-size:13px;line-height:1.75;color:var(--hc-muted)}
 .hc-entry-photo {margin-top:auto;padding-top:35px;transform:translateY(12px)}
 .hc-entry-photo img {display:block;width:100%;height:auto;border:1px solid var(--hc-line);border-radius:0}
+/* The same colored spill as the home cards, keeping the guide's square edges. */
+:root[data-theme='dark'] .hc-entry-grid {gap:0;border:0}
+:root[data-theme='dark'] .hc-workspace .hc-entry.paper-surface {
+  --hc-glow:#b5a2ff;
+  border:1px solid color-mix(in srgb,var(--hc-glow) 75%,transparent)!important;
+  box-shadow:0 0 20px color-mix(in srgb,var(--hc-glow) 28%,transparent),0 0 60px color-mix(in srgb,var(--hc-glow) 18%,transparent);
+}
+:root[data-theme='dark'] .hc-workspace .hc-entry[data-paper='mint'] {--hc-glow:#b1efbf}
+:root[data-theme='dark'] .hc-workspace .hc-entry[data-paper='sky'] {--hc-glow:#8de3ff}
+:root[data-theme='dark'] .hc-workspace .hc-entry[data-paper='sun'] {--hc-glow:#ffe3a1}
 .hc-entry:focus-visible .hc-entry-heading h2::after {transform:scaleX(1);transition:none}
+.hc-entry-slot:focus-within {z-index:2}
+.hc-entry-slot>.hc-entry:focus-visible {transform:translateY(-16px)}
 @media(hover:hover) and (pointer:fine) {
   .hc-entry-slot:hover {z-index:1}
-  .hc-entry-slot:hover>.hc-entry {transform:translateY(-8px)}
+  .hc-entry-slot:hover>.hc-entry {transform:translateY(-16px)}
   .hc-entry-slot:hover .hc-entry-heading h2::after {transform:scaleX(1)}
 }
 .hc-other-topics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--hc-line)}
@@ -186,6 +198,7 @@
 @media(prefers-reduced-motion:reduce) {
   .hc-entry-slot>.hc-entry,.hc-entry-heading h2::after {transition:none}
   .hc-entry-slot:hover>.hc-entry {transform:none}
+  .hc-entry-slot>.hc-entry:focus-visible {transform:none}
   .hc-workspace * {scroll-behavior:auto!important}
 }
 

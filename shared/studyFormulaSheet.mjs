@@ -5,6 +5,7 @@ import { derivativeTable, matrixPowers, matrixPowerPatterns, matrixProductProper
 import { matrixFamilies, casioSystems, casioSystemExample, integralFamilies, integrationSubstitution, practiceOverrides } from './studyFormulaPractice.mjs';
 import { inputOutputScaling, inputOutputOutgoing, inputOutputIncoming } from './studyInputOutput.mjs';
 import { solowSections } from './studySolow.mjs';
+import { applyModelSheet } from './studyModelSheets.mjs';
 // Keep second differentials; the excluded material is second-order ODEs.
 const excludedFormulaSections = new Set(secondOrderReference.map(section => `chuyen-de-10/${section.id}`));
 export function extractStudyFormulas(value) {
@@ -99,7 +100,7 @@ export function studyFormulaSheet(content) {
   return { id: content.id, order: content.order, title: content.id === 'chuyen-de-10' ? 'Tích phân & Phương trình vi phân' : content.shortTitle || content.title, category: content.category,
     sections: sections.map(sourceSection => {
       const key = `${content.id}/${sourceSection.id}`;
-      const section = { ...sourceSection, ...formulaOverrides[key], ...practiceOverrides[key] };
+      const section = applyModelSheet({ ...sourceSection, ...formulaOverrides[key], ...practiceOverrides[key] },content.id);
       let definition = String(section.definition || '').trim();
       if (content.id === 'chuyen-de-5' && section.id === 'derivative-formulas') definition = derivativeTable;
       // This closed-form allocation is specific to positive Cobb–Douglas
@@ -111,8 +112,9 @@ export function studyFormulaSheet(content) {
       return {
         id: section.id,
         title: section.title,
-        description: String(section.recognition || '').trim().split(/\n\s*\n|\n(?=\s*(?:#{1,6}\s|\|))/)[0].trim(),
+        description: section.model?.description || String(section.recognition || '').trim().split(/\n\s*\n|\n(?=\s*(?:#{1,6}\s|\|))/)[0].trim(),
         definition,
+        ...(section.model?{model:section.model}:{}),
         formulas: extractStudyFormulas(definition),
         conditions: String(section.conditions || '').trim(),
       };

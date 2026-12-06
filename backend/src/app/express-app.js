@@ -12,6 +12,7 @@ import notificationRoutes from '../modules/notifications/http/notificationRoutes
 import notificationDeliveryRoutes from '../modules/notifications/http/deliveryRoutes.js';
 import courseContentRoutes from '../modules/learning/http/courseContentRoutes.js';
 import studyContentRoutes from '../modules/learning/http/studyContentRoutes.js';
+import practiceHistoryRoutes from '../modules/learning/http/practiceHistoryRoutes.js';
 import flashcardAccessRoutes from '../modules/access/http/flashcardAccessRoutes.js';
 import courseAccessRoutes from '../modules/access/http/courseAccessRoutes.js';
 import courseCommerceRoutes from '../modules/commerce/http/courseCommerceRoutes.js';
@@ -125,6 +126,7 @@ app.use('/api', notificationRoutes);
 app.use('/api', notificationDeliveryRoutes);
 app.use('/api', courseContentRoutes);
 app.use('/api', studyContentRoutes);
+app.use('/api', practiceHistoryRoutes);
 app.use('/api', flashcardAccessRoutes);
 app.use('/api', courseAccessRoutes);
 app.use('/api', courseCommerceRoutes);

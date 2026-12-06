@@ -441,6 +441,18 @@
   background: #394941;
 }
 
+/* PaperSurfaces sets light ink/paper locally; dark auth needs its own pair. */
+:root[data-theme='dark'] .auth-modal-panel .auth-modal-header.paper-surface {
+  --ui-ink:#eff7f0;--ui-muted:#c1d1c4;--ui-line:#55705d;
+  --ui-paper:#24352b;--ui-soft:#304637;
+  padding:22px;gap:16px;border:1px solid var(--ui-line);border-radius:12px;
+  background:#24352b;box-shadow:none;color:var(--ui-ink);
+}
+:root[data-theme='dark'] .auth-modal-panel .auth-modal-header h2 {color:var(--ui-ink);line-height:1.35}
+:root[data-theme='dark'] .auth-modal-panel .auth-modal-header > div > p:last-child {color:var(--ui-muted)}
+:root[data-theme='dark'] .auth-modal-panel .auth-modal-header .auth-modal-eyebrow {color:#c5dfcb}
+:root[data-theme='dark'] .auth-modal-panel .auth-modal-header .auth-modal-mark {background:#304637;color:#c5dfcb;border-color:#55705d}
+
 @keyframes auth-overlay-in {
   from { opacity: 0; }
   to { opacity: 1; }

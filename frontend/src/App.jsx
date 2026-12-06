@@ -165,7 +165,7 @@ function Layout() {
         {!isCheatsheetPage && <CheckoutSessionDock />}
         {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <ContactLauncher />}
         {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <Footer />}
-        {showHeaderFooter && <CookieConsent />}
+        {(showHeaderFooter || isExamPage) && <CookieConsent settingsOnly={isExamPage} />}
         {showHeaderFooter && <GuideWelcome />}
       </div>
     </CommunityProvider>

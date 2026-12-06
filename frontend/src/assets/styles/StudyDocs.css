@@ -12,6 +12,12 @@
 .app-container.study-route .study-docs .study-chapters button:hover {background:var(--s-soft)}
 .app-container.study-route .study-docs .study-chapter-number {color:var(--s-muted);background:none}.app-container.study-route .study-docs .study-chapters button.is-active>.study-chapter-number {color:var(--s-text)}
 .app-container.study-route .study-docs .study-sheet {min-width:0;width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+/* Beat the older night-card rule: the docs reader shares the sidebar canvas. */
+:root[data-theme='dark'] .app-container.study-route .study-docs {
+  --s-ground:var(--ui-canvas);--s-paper:var(--ui-canvas);--s-soft:var(--ui-paper);
+  --s-text:var(--ui-ink);--s-muted:var(--ui-muted);--s-border:var(--ui-line);
+}
+:root[data-theme='dark'] .app-container.study-route .study-docs .study-sheet {background:transparent;box-shadow:none}
 .app-container.study-route .study-docs .study-heading {align-items:flex-start;gap:28px;margin:0}.study-docs .study-heading>div:first-child {min-width:0}
 .app-container.study-route .study-docs h1 {font:700 38px/1.45 var(--font-heading);letter-spacing:-.035em;margin:14px 0 16px;color:var(--s-text)}
 .study-docs .study-breadcrumb {font-size:12px}.study-docs .study-heading .study-muted {font-size:14px;line-height:1.9}

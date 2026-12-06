@@ -6,6 +6,7 @@ import FlashcardGate from '../components/study/FlashcardGate';
 import BrandLoader from '../components/ui/BrandLoader';
 import FormulaMatrixVisual from '../components/study/FormulaMatrixVisual';
 import FormulaInputOutputVisual from '../components/study/FormulaInputOutputVisual';
+import FormulaModelReference from '../components/study/FormulaModelReference';
 import { loadStudyFormulas } from '../services/studyContentService';
 import { cleanStudyTitle } from '../utils/studyLabels';
 import '../assets/styles/StudyCheatsheet.css';
@@ -59,10 +60,18 @@ function FormulaSection({ section, topicId }) {
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(section.formulas.length ? section.formulas.join('\n\n') : section.definition); setCopied(true); setMessage(section.formulas.length ? 'Đã sao chép công thức LaTeX.' : 'Đã sao chép nội dung.'); }
+    try { await navigator.clipboard.writeText(section.model ? section.definition : section.formulas.length ? section.formulas.join('\n\n') : section.definition); setCopied(true); setMessage(section.model ? 'Đã sao chép mô hình và ký hiệu.' : section.formulas.length ? 'Đã sao chép công thức LaTeX.' : 'Đã sao chép nội dung.'); }
     catch { setMessage('Chưa sao chép được. Bạn có thể chọn nội dung trực tiếp.'); }
     clearTimeout(timer.current); timer.current = setTimeout(() => { setCopied(false); setMessage(''); }, 2500);
   };
   const id = `${topicId}--${section.id}`;
-  return <section className="formula-section" id={id} aria-labelledby={`${id}-title`}><div className="formula-section-heading"><h3 id={`${id}-title`}><a href={`#${id}`}>{cleanStudyTitle(section.title)}</a></h3>{section.description && <MathRenderer text={section.description} className="formula-description" emoticons={false}/>}</div><div className="formula-section-body"><button type="button" className="formula-copy" aria-label={`Sao chép: ${cleanStudyTitle(section.title)}`} title={section.formulas.length ? 'Sao chép công thức LaTeX' : 'Sao chép nội dung'} onClick={copy}>{copied ? <Check size={15}/> : <Copy size={15}/>}</button><FormulaInputOutputVisual topicId={topicId} sectionId={section.id}/><MathRenderer text={section.definition} className="formula-definition" emoticons={false}/><FormulaMatrixVisual topicId={topicId} sectionId={section.id}/>{section.conditions && <div className="formula-conditions"><span>Áp dụng</span><MathRenderer text={section.conditions} emoticons={false}/></div>}<span className="formula-copy-status" role="status">{message}</span></div></section>;
+  return <section className={`formula-section${section.model?' is-model':''}${topicId==='chuyen-de-10'&&section.id==='ode-model'?' is-model-index':''}`} id={id} aria-labelledby={`${id}-title`}>
+    <div className="formula-section-heading"><h3 id={`${id}-title`}><a href={`#${id}`}>{cleanStudyTitle(section.title)}</a></h3>{section.description&&<MathRenderer text={section.description} className="formula-description" emoticons={false}/>}</div>
+    <div className="formula-section-body">
+      <button type="button" className="formula-copy" aria-label={`Sao chép: ${cleanStudyTitle(section.title)}`} title={section.model?'Sao chép mô hình và ký hiệu':section.formulas.length?'Sao chép công thức LaTeX':'Sao chép nội dung'} onClick={copy}>{copied?<Check size={15}/>:<Copy size={15}/>}</button>
+      {section.model?<FormulaModelReference model={section.model}/>:<><FormulaInputOutputVisual topicId={topicId} sectionId={section.id}/><MathRenderer text={section.definition} className="formula-definition" emoticons={false}/><FormulaMatrixVisual topicId={topicId} sectionId={section.id}/></>}
+      {section.conditions&&<div className="formula-conditions"><span>Áp dụng</span><MathRenderer text={section.conditions} emoticons={false}/></div>}
+      <span className="formula-copy-status" role="status">{message}</span>
+    </div>
+  </section>;
 }

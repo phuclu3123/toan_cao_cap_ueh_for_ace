@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,6 +16,8 @@ export default defineConfig({
     host: 'localhost',
     port: 5173,
     strictPort: true,
+    // Both the browser and API consume the bank and formula helpers in /shared.
+    fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
     // OneDrive/editor writes can briefly expose a truncated file. Transform only
     // once the source has settled, so the dev cache cannot keep an empty module.
     watch: { awaitWriteFinish: { stabilityThreshold: 180, pollInterval: 40 } },

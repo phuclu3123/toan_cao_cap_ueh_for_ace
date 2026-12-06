@@ -7,6 +7,7 @@ import { practiceCatalog } from '../data/practiceCatalog';
 import { LanguageContext } from '../App';
 import { midtermPreviewData } from '../data/midtermPreviewData';
 import ExamPdfPreview from '../components/learning/ExamPdfPreview';
+import PracticeHistory from '../features/exam-history/PracticeHistory';
 import { examPreviewData } from '../data/examPreviewData';
 import '../assets/styles/EditorialType.css';
 import '../assets/styles/ExamCatalog.css';
@@ -29,6 +30,7 @@ export default function ExamsPage() {
       <figure className="exam-source-showcase paper-surface" data-paper="sun"><div className="exam-showcase-label"><span>TỪ TRANG GIẤY ĐẾN PHÒNG LUYỆN</span><span>K51</span></div><div className="exam-source-pages" aria-hidden="true">{['k51-118','k51-204','k51-tonghop'].map((id,index)=><img src={examPreviewData[id].fullPageImage} alt="" key={id} style={{'--sheet':index}} width="1020" height="1443"/>)}</div><figcaption><span>Đề thật, từng chi tiết.</span><button type="button" onClick={()=>setPreview(practiceCatalog[0])}>Mở trang đề <ArrowUpRight size={17}/></button></figcaption></figure>
     </div></section>
     <section className="exam-practice-section" id="practice-exams"><div className="container">
+      <PracticeHistory />
       <header className="exam-section-heading"><div><span className="catalog-eyebrow">CHỌN ĐỀ CỦA BẠN</span><h2>Luyện trực tuyến</h2></div><label className="exam-search"><Search size={18} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Tìm khóa, mã đề…" aria-label="Tìm đề thi" /></label></header>
       <div className="exam-filter-row"><div role="group" aria-label="Lọc theo khóa">{['all', ...cohorts].map(value => <button type="button" key={value} aria-pressed={cohort === value} onClick={() => setCohort(value)}>{value === 'all' ? 'Tất cả' : value}</button>)}</div><span aria-live="polite">{exams.length} đề</span></div>
       <div className="exam-catalog-grid">{exams.map((exam, index) => <article className="exam-ticket" key={exam.id} data-cohort={exam.title.match(/K\d+/)?.[0]}>

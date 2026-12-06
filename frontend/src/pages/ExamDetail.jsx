@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, useContext } from 'react';
-import { useNavigate, useParams, useBlocker } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams, useBlocker } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
   Award,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -23,8 +24,13 @@ import { examPreviewData } from '../data/examPreviewData';
 import { translations } from '../utils/translations';
 import MathRenderer from '../components/MathRenderer';
 import NotFoundPage from './NotFoundPage';
+import { useAuth } from '../contexts/AuthContext';
+import PracticeHistory from '../features/exam-history/PracticeHistory';
+import { attemptTime, historyOwner, loadPracticeAttempt, localPracticeHistory, persistPracticeAttempt, watchPracticeHistory } from '../features/exam-history/history';
+import { openCookieSettings } from '../utils/cookieConsent';
+import { practiceExamRevision } from '../../../shared/practiceExamRevision.mjs';
 import '../assets/styles/ExamDetail.css';
-import '../assets/styles/ExamPracticeLight.css';
+import '../assets/styles/ExamWorkspace.css';
 
 const DEFAULT_DURATION_MINUTES = 30;
 
@@ -76,32 +82,60 @@ const formatTime = (seconds) => {
 
 export default function ExamDetail() {
   const { id } = useParams();
+  const [params]=useSearchParams();
+  const {currentUser,loading}=useAuth();
+  const attemptId=params.get('attempt');
   const isValidExam = isPracticeExamId(id);
   const exam = isValidExam ? getPracticeExamById(id) : null;
 
+  if(attemptId) return <SavedPracticeReview key={`${historyOwner(currentUser)}:${attemptId}:${id}`} user={currentUser} authLoading={loading} attemptId={attemptId} examId={id}/>;
+  if(loading) return <main className="exam-history-review-state"><h1>Đang mở đề thi…</h1></main>;
   if (!isValidExam || !exam) {
     return <NotFoundPage />;
   }
 
-  return <ExamDetailContent key={exam.id} exam={exam} />;
+  return <ExamDetailContent key={`${exam.id}:${historyOwner(currentUser)}`} exam={exam} />;
 }
 
-function ExamDetailContent({ exam }) {
+function SavedPracticeReview({user,authLoading,attemptId,examId}) {
+  const [attempt,setAttempt]=useState(null),[error,setError]=useState('');
+  useEffect(()=>{
+    if(authLoading) return;
+    const controller=new AbortController();let active=true;
+    loadPracticeAttempt(user,attemptId,controller.signal).then(row=>{
+      if(!row.snapshot?.questions?.length||row.examId!==examId||row.snapshot.id!==examId) throw new Error('Lượt làm không khớp với bộ đề này.');
+      if(active)setAttempt(row);
+    }).catch(reason=>{if(active)setError(reason.message);});
+    return ()=>{active=false;controller.abort();};
+  },[user,authLoading,attemptId,examId]);
+  if(attempt) return <ExamDetailContent key={attempt.id} exam={attempt.snapshot} reviewAttempt={attempt}/>;
+  return <main className="exam-history-review-state"><h1>{error?'Chưa mở được bài làm':'Đang mở bài đã nộp…'}</h1>{error&&<p role="alert">{error}</p>}<Link to="/exams#practice-history">Về lịch sử luyện đề{!user?' để đăng nhập':''}</Link></main>;
+}
+
+function ExamDetailContent({ exam, reviewAttempt=null }) {
   const { language } = useContext(LanguageContext);
   const { theme } = useContext(ThemeContext);
   const t = translations[language];
   const navigate = useNavigate();
+  const {currentUser}=useAuth();
 
   const questions = useMemo(() => exam.questions || [], [exam.questions]);
   const durationMinutes = exam.durationMinutes || DEFAULT_DURATION_MINUTES;
   const durationSeconds = durationMinutes * 60;
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState({});
-  const [flaggedQuestions, setFlaggedQuestions] = useState([]);
-  const [timeLeft, setTimeLeft] = useState(durationSeconds);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitReason, setSubmitReason] = useState('');
+  const [answers, setAnswers] = useState(reviewAttempt?.answers||{});
+  const [flaggedQuestions, setFlaggedQuestions] = useState(reviewAttempt?.flaggedQuestions||[]);
+  const [timeLeft, setTimeLeft] = useState(Math.max(0,durationSeconds-(reviewAttempt?.elapsedSeconds||0)));
+  const [submitted, setSubmitted] = useState(Boolean(reviewAttempt));
+  const [submitReason, setSubmitReason] = useState(reviewAttempt?.reason||'');
+  const [saveStatus,setSaveStatus]=useState('');
+  const archiveRef=useRef(null);
+  if(!archiveRef.current) archiveRef.current={id:crypto.randomUUID(),startedAt:new Date().toISOString(),saved:Boolean(reviewAttempt)};
+  useEffect(()=>watchPracticeHistory(currentUser,()=>{
+    const saved=localPracticeHistory(currentUser).find(row=>row.id===archiveRef.current.id);
+    if(saved) setSaveStatus(saved.syncState==='pending'&&saved.deviceStorage==='session'?'pending-session':saved.deviceStorage==='session'&&saved.syncState==='local'?'session':saved.syncState);
+  }),[currentUser]);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
 
@@ -111,7 +145,7 @@ function ExamDetailContent({ exam }) {
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) => {
       if (bypassBlockerRef.current) return false;
-      return !submitted && currentLocation.pathname !== nextLocation.pathname;
+      return !submitted && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search);
     }
   );
 
@@ -124,6 +158,7 @@ function ExamDetailContent({ exam }) {
   };
 
   const handleExitSubmit = () => {
+    archiveAttempt('exit');
     bypassBlockerRef.current = true;
     setSubmitted(true);
     setSubmitReason('exit');
@@ -169,11 +204,30 @@ function ExamDetailContent({ exam }) {
     };
   }, [answers, answeredCount, flaggedCount, questions, unansweredCount]);
 
+  const saveArchivedAttempt=()=>{
+    const row=archiveRef.current.row;
+    setSaveStatus('saving');
+    persistPracticeAttempt(currentUser,row)
+      .then(saved=>{if(archiveRef.current.id===row.id)setSaveStatus(saved.syncState==='pending'&&saved.deviceStorage==='session'?'pending-session':saved.deviceStorage==='session'&&saved.syncState==='local'?'session':saved.syncState);})
+      .catch(()=>{if(archiveRef.current.id===row.id)setSaveStatus('error');});
+  };
+  const archiveAttempt=reason=>{
+    if(archiveRef.current.saved)return;
+    const {id,startedAt}=archiveRef.current;
+    archiveRef.current.saved=true;
+    archiveRef.current.row={id,examId:exam.id,title:exam.title,startedAt,submittedAt:new Date().toISOString(),
+      durationSeconds,elapsedSeconds:Math.min(durationSeconds,Math.max(0,Math.round((Date.now()-Date.parse(startedAt))/1000))),reason,answers:{...answers},
+      flaggedQuestions:[...flaggedQuestions],score:result.score,correctCount:result.correctCount,
+      answeredCount:result.answeredCount,total:questions.length,snapshot:exam,revision:practiceExamRevision(exam)};
+    saveArchivedAttempt();
+  };
+
   useEffect(() => {
     if (submitted) return undefined;
 
     if (timeLeft <= 0) {
       const expiryTimer = window.setTimeout(() => {
+        archiveAttempt('time');
         setSubmitReason('time');
         setSubmitted(true);
         setShowSubmitModal(false);
@@ -184,7 +238,7 @@ function ExamDetailContent({ exam }) {
     }
 
     const timer = window.setTimeout(() => {
-      setTimeLeft((value) => value - 1);
+      setTimeLeft(Math.max(0,Math.ceil((Date.parse(archiveRef.current.startedAt)+durationSeconds*1000-Date.now())/1000)));
     }, 1000);
 
     return () => window.clearTimeout(timer);
@@ -217,6 +271,7 @@ function ExamDetailContent({ exam }) {
   };
 
   const submitExam = (reason = 'manual') => {
+    archiveAttempt(reason);
     setSubmitReason(reason);
     setSubmitted(true);
     setShowSubmitModal(false);
@@ -225,6 +280,9 @@ function ExamDetailContent({ exam }) {
   };
 
   const resetExam = () => {
+    if(reviewAttempt){navigate(`/exam/${exam.id}`,{replace:true});return;}
+    archiveRef.current={id:crypto.randomUUID(),startedAt:new Date().toISOString(),saved:false};
+    setSaveStatus('');
     setCurrentIndex(0);
     setAnswers({});
     setFlaggedQuestions([]);
@@ -238,7 +296,7 @@ function ExamDetailContent({ exam }) {
 
   const handleExit = () => {
     if (submitted) {
-      navigate('/');
+      navigate('/exams');
     } else {
       setShowExitModal(true);
     }
@@ -249,7 +307,7 @@ function ExamDetailContent({ exam }) {
   const shouldShowExitModal = (showExitModal || blocker.state === 'blocked') && !submitted;
 
   return (
-    <div className={`exam-practice-page${theme === 'light' ? ' light-practice' : ''}`}>
+    <div className={`exam-practice-page exam-docs${theme === 'light' ? ' light-practice' : ''}`}>
       <header className="exam-practice-topbar glass-panel">
         <button type="button" className="exam-back-btn" onClick={handleExit}>
           <ArrowLeft size={16} />
@@ -257,7 +315,7 @@ function ExamDetailContent({ exam }) {
         </button>
 
         <div className="exam-header-title-container">
-          <span className="exam-header-kicker">{t.exam.kicker}</span>
+          <span className="exam-header-kicker">M4A / {submitted?'Bài đã nộp':t.exam.kicker}</span>
           <span className="exam-header-title">{exam.title}</span>
         </div>
 
@@ -266,10 +324,10 @@ function ExamDetailContent({ exam }) {
             <Clock size={16} />
             <span>{submitted ? t.exam.submitted : formatTime(timeLeft)}</span>
           </div>
-          <button type="button" className="exam-submit-inline" onClick={() => setShowSubmitModal(true)} disabled={submitted}>
+          {submitted?<Link className="exam-history-toplink" to="/exams#practice-history">Lịch sử lượt làm <ArrowLeft size={14}/></Link>:<button type="button" className="exam-submit-inline" onClick={() => setShowSubmitModal(true)}>
             <Send size={14} />
             <span>{t.exam.submit}</span>
-          </button>
+          </button>}
         </div>
       </header>
 
@@ -281,10 +339,17 @@ function ExamDetailContent({ exam }) {
                 {submitReason === 'time' ? <AlertTriangle size={32} /> : <ShieldCheck size={32} />}
               </div>
               <div className="result-copy">
+                <h1>{exam.title}</h1>
                 <span className="result-kicker">{submitReason === 'time' ? t.exam.timeUp : t.exam.completed}</span>
                 <h2>{result.score}/100 {t.exam.score}</h2>
                 <p>
                   {t.exam.correct} <strong>{result.correctCount}</strong>/{questions.length} · {t.exam.completed} <strong>{result.answeredCount}</strong>/{questions.length}
+                </p>
+                <p className={`exam-history-save${saveStatus==='error'?' is-error':''}`} role="status">
+                  {reviewAttempt?`Đã nộp ${new Date(reviewAttempt.submittedAt).toLocaleString('vi-VN')} · ${attemptTime(reviewAttempt.elapsedSeconds)}`:
+                    saveStatus==='synced'?'Đã lưu vào lịch sử tài khoản.':saveStatus==='local'?'Đã lưu trong trình duyệt này.':saveStatus==='session'?'Đang giữ trong phiên này. Bật lưu trên thiết bị để giữ sau khi đóng trang.':saveStatus==='pending'?'Đã lưu trên thiết bị · Chờ đồng bộ tài khoản.':saveStatus==='pending-session'?'Đang giữ trong phiên này · Chưa đồng bộ. Hãy thử lưu lại trước khi đóng trang.':saveStatus==='error'?'Chưa lưu được lịch sử. Hãy thử lại trước khi rời trang.':'Đang lưu kết quả…'}
+                  {['pending','pending-session','error'].includes(saveStatus)&&<button type="button" onClick={saveArchivedAttempt}>Thử lưu lại</button>}
+                  {saveStatus==='session'&&<button type="button" onClick={openCookieSettings}>Tùy chọn lưu trữ</button>}
                 </p>
               </div>
             </div>
@@ -348,6 +413,7 @@ function ExamDetailContent({ exam }) {
               <button
                 type="button"
                 className={`flag-question-btn ${isCurrentFlagged ? 'active' : ''}`}
+                aria-pressed={isCurrentFlagged}
                 onClick={() => toggleFlag(currentQuestion.id)}
                 disabled={submitted}
               >
@@ -482,15 +548,15 @@ function ExamDetailContent({ exam }) {
               </div>
 
               <div className="exam-mini-stats">
-                <div className="mini-stat-cell answered">
+                <div className={`mini-stat-cell ${submitted?'correct':'answered'}`}>
                   <span className="dot" />
-                  <span>{t.exam.answered}</span>
-                  <strong>{answeredCount}</strong>
+                  <span>{submitted?t.exam.correct:t.exam.answered}</span>
+                  <strong>{submitted?result.correctCount:answeredCount}</strong>
                 </div>
-                <div className="mini-stat-cell blank">
+                <div className={`mini-stat-cell ${submitted?'wrong':'blank'}`}>
                   <span className="dot" />
-                  <span>{t.exam.unanswered}</span>
-                  <strong>{unansweredCount}</strong>
+                  <span>{submitted?`${t.exam.wrong}/${t.exam.skipped}`:t.exam.unanswered}</span>
+                  <strong>{submitted?questions.length-result.correctCount:unansweredCount}</strong>
                 </div>
                 <div className="mini-stat-cell flagged">
                   <span className="dot" />
@@ -500,18 +566,20 @@ function ExamDetailContent({ exam }) {
               </div>
             </div>
 
-            <div className="exam-panel-card exam-rule-card glass-panel">
-              <div className="panel-heading">
+            {!submitted&&<details className="exam-panel-card exam-rule-card glass-panel">
+              <summary className="panel-heading">
                 <BookOpen size={16} />
                 <span>{t.exam.rulesTitle}</span>
-              </div>
+                <ChevronDown size={14}/>
+              </summary>
               <ul className="rule-list">
                 <li>{t.exam.rule1}</li>
                 <li>{t.exam.rule2}</li>
                 <li>{t.exam.rule3}</li>
                 <li>{t.exam.rule4}</li>
               </ul>
-            </div>
+            </details>}
+            <PracticeHistory examId={exam.id} compact />
           </aside>
         </div>
 
