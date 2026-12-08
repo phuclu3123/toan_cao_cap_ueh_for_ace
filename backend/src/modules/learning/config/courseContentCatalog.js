@@ -72,6 +72,10 @@ const courseContentCatalog = Object.freeze({
       'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
     )
   }),
+  'mo-hinh-solow': Object.freeze({
+    'solow-1': youtubeVideo('sbjrDPVCT1c'),
+    'solow-2': youtubeVideo('1waEXknH5EM')
+  }),
   'lop-tu-hoc-sql': Object.freeze({
     // The first SQL lesson remains a public sample. Activating the free course
     // creates Enrollment before the rest of the curriculum can be requested.
@@ -105,10 +109,16 @@ const courseContentCatalog = Object.freeze({
   })
 });
 
-// Only the published playlist supplies public counts. Legacy demo media is not curriculum.
-export const getPublishedCourseStats = courseId => courseId === 'tu-hoc-toan-cao-cap'
-  ? { lessonsCount: Object.keys(coursePlaylistContent).length, sectionsCount: 1 }
-  : { lessonsCount: null, sectionsCount: null };
+// Only published curricula supply public counts. Legacy demo media is not curriculum.
+export const getPublishedCourseStats = courseId => {
+  if (courseId === 'tu-hoc-toan-cao-cap') {
+    return { lessonsCount: Object.keys(coursePlaylistContent).length, sectionsCount: 1 };
+  }
+  if (courseId === 'mo-hinh-solow') {
+    return { lessonsCount: Object.keys(courseContentCatalog[courseId]).length, sectionsCount: 1 };
+  }
+  return { lessonsCount: null, sectionsCount: null };
+};
 
 export const findCourseLessonContent = (courseId, lessonId) => {
   if (

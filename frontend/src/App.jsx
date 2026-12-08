@@ -48,6 +48,7 @@ const NotificationAdmin = safeLazy(() => import('./pages/NotificationAdmin'));
 const ClassroomPage = safeLazy(() => import('./features/classroom/ClassroomPage'));
 const HelpCenter = safeLazy(() => import('./features/help/HelpCenter'));
 const FlashcardJoin = safeLazy(() => import('./pages/FlashcardJoin'));
+const CourseJoin = safeLazy(() => import('./pages/CourseJoin'));
 const StudyCheatsheet = safeLazy(() => import('./pages/StudyCheatsheet'));
 const PurchaseTerms = safeLazy(() => import('./pages/PurchaseTerms'));
 import { safeLocalStorage } from './utils/safeStorage';
@@ -296,6 +297,7 @@ const router = createBrowserRouter([
       {path:'classroom/*',element:<Suspense fallback={<BrandLoader label="Đang mở lớp học riêng…"/>}><ClassroomPage/></Suspense>},
       {path:'huong-dan/:slug?',element:<Suspense fallback={<BrandLoader label="Đang mở hướng dẫn sử dụng…"/>}><HelpCenter/></Suspense>},
       {path:'flashcards/join/:token',element:<Suspense fallback={<BrandLoader label="Đang mở lời mời ôn tập…"/>}><FlashcardJoin/></Suspense>},
+      {path:'course/:courseId/join/:token',element:<Suspense fallback={<BrandLoader label="Đang mở lời mời khóa học…"/>}><CourseJoin/></Suspense>},
       {path:'flashcards/cheatsheet',element:<Suspense fallback={<BrandLoader label="Đang mở sổ công thức…"/>}><StudyCheatsheet/></Suspense>},
       {
         path: 'purchase-terms',

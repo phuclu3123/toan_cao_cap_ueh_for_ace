@@ -1,0 +1,81 @@
+.course-pdf-preview {
+  --reader-ink: #242426;
+  --reader-muted: #56565b;
+  --reader-line: rgb(255 255 255 / 62%);
+  --reader-glass: rgb(255 255 255 / 68%);
+  position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; color: var(--reader-ink);
+  overflow: hidden; overscroll-behavior: contain; outline: none;
+}
+.course-pdf-preview[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.course-pdf-preview::backdrop { background: rgb(170 170 170 / 16%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.course-pdf-preview * { box-sizing: border-box; }
+.course-pdf-preview .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.course-pdf-preview :is(button,a,select,input) { font: inherit; }
+.course-pdf-preview :is(button,a) { -webkit-tap-highlight-color: transparent; }
+.course-pdf-preview button { cursor: pointer; }
+.course-pdf-preview button:disabled { cursor: default; opacity: .32; }
+.course-pdf-preview :is(button,a,select,input):focus-visible { outline: 2px solid var(--reader-ink); outline-offset: 4px; }
+.course-pdf-heading { display: flex; align-items: center; gap: 22px; min-height: 90px; padding: 20px 30px 12px; }
+.course-pdf-heading > div { flex: 1; min-width: 0; }
+.course-pdf-heading > div > span { display: block; color: var(--reader-muted); font-size: 11px; line-height: 1.7; }
+.course-pdf-heading h2 { margin: 3px 0 0; font-size: 15px; line-height: 1.55; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.course-pdf-glass { border: 1px solid var(--reader-line); background: var(--reader-glass); color: var(--reader-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), 0 6px 24px rgb(0 0 0 / 4%); backdrop-filter: blur(24px) saturate(1.3); -webkit-backdrop-filter: blur(24px) saturate(1.3); }
+.course-pdf-close { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; padding: 0; border-radius: 50%; }
+.course-pdf-file-picker select { width: min(310px, 24vw); min-height: 42px; padding: 8px 12px; border: 1px solid var(--reader-line); border-radius: 10px; background: var(--reader-glass); color: var(--reader-ink); font-size: 12px; }
+.course-pdf-file-picker option { background: var(--ui-paper); color: var(--ui-ink); }
+.course-pdf-document { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.course-pdf-stage { min-height: 0; padding: 16px 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; outline: none; }
+.course-pdf-spread { display: grid; align-items: start; margin: auto; }
+.course-pdf-preview .pdf-page-tile { margin: 0; }
+.course-pdf-preview .pdf-sheet { background: #fff; box-shadow: 0 18px 60px rgb(30 25 35 / 15%), 0 1px 4px rgb(0 0 0 / 5%); }
+.course-pdf-preview .pdf-page-caption { display: none; }
+.course-pdf-preview .pdf-page-loading, .course-pdf-preview .pdf-page-error { color: #333; background: #fff; }
+.course-pdf-side { position: absolute; top: calc(50% - 65px); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; }
+.course-pdf-side.is-prev { left: 30px; }
+.course-pdf-side.is-next { right: 30px; }
+.course-pdf-footer { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 20px max(16px, env(safe-area-inset-bottom)); }
+.course-pdf-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; padding: 4px 8px; border-radius: 18px; }
+.course-pdf-tools > div { display: flex; align-items: center; padding: 0 7px; }
+.course-pdf-tools > div + div { border-left: 1px solid rgb(120 120 130 / 20%); }
+.course-pdf-tools :is(button,a) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 42px; height: 42px; padding: 8px; border: 0; border-radius: 10px; background: transparent; color: inherit; text-decoration: none; font-size: 12px; }
+.course-pdf-tools form { display: flex; align-items: center; gap: 6px; color: var(--reader-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.course-pdf-tools input { width: 42px; height: 36px; padding: 5px; border: 1px solid transparent; border-radius: 6px; color: var(--reader-ink); background: transparent; text-align: center; font-size: 12px; appearance: textfield; -moz-appearance: textfield; }
+.course-pdf-tools input::-webkit-inner-spin-button, .course-pdf-tools input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.course-pdf-tools input:hover { border-color: rgb(120 120 130 / 20%); }
+.course-pdf-layout select { min-height: 40px; padding: 6px 18px 6px 8px; border: 0; border-radius: 8px; color: inherit; background: transparent; font-size: 12px; }
+.course-pdf-layout option { color: var(--ui-ink); background: var(--ui-paper); }
+.course-pdf-fit { min-width: 48px !important; font-variant-numeric: tabular-nums; }
+.course-pdf-footer > p { max-width: 100%; margin: 0; color: var(--reader-muted); font-size: 11px; line-height: 1.6; text-align: center; }
+.course-pdf-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 100%; min-height: 180px; padding: 24px; color: var(--reader-ink); text-align: center; }
+.course-pdf-state p { max-width: 480px; font-size: 14px; line-height: 1.7; margin: 0; }
+.course-pdf-state button { min-height: 44px; padding: 10px 22px; border-radius: 10px; }
+@media (hover: hover) {
+  .course-pdf-tools :is(button,a):hover:not(:disabled) { background: rgb(120 120 130 / 11%); }
+  .course-pdf-close:hover, .course-pdf-side:hover:not(:disabled) { background: rgb(255 255 255 / 90%); }
+}
+:root[data-theme='dark'] .course-pdf-preview { --reader-ink: #f5f5f5; --reader-muted: #d0d0d0; --reader-line: rgb(255 255 255 / 17%); --reader-glass: rgb(35 35 35 / 70%); color-scheme: dark; }
+:root[data-theme='dark'] .course-pdf-preview::backdrop { background: rgb(12 12 12 / 28%); }
+:root[data-theme='dark'] .course-pdf-glass { box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 6px 24px rgb(0 0 0 / 10%); }
+:root[data-theme='dark'] .course-pdf-close:hover, :root[data-theme='dark'] .course-pdf-side:hover:not(:disabled) { background: rgb(65 65 65 / 90%); }
+@media (max-width: 700px) {
+  .course-pdf-heading { gap: 12px; min-height: 100px; padding: 12px 14px 6px; flex-wrap: wrap; }
+  .course-pdf-heading > div { flex-basis: calc(100% - 60px); }
+  .course-pdf-heading h2 { font-size: 13px; }
+  .course-pdf-close { width: 42px; height: 42px; order: 1; }
+  .course-pdf-file-picker { width: 100%; order: 2; }
+  .course-pdf-file-picker select { width: 100%; min-height: 36px; padding-block: 6px; }
+  .course-pdf-side { display: none; }
+  .course-pdf-footer { padding: 8px 8px max(10px, env(safe-area-inset-bottom)); }
+  .course-pdf-tools { padding: 3px; border-radius: 14px; }
+  .course-pdf-tools > div { padding-inline: 2px; }
+  .course-pdf-tools :is(button,a) { min-width: 36px; height: 42px; padding: 6px; }
+  .course-pdf-fit { min-width: 38px !important; }
+  .course-pdf-layout { display: none !important; }
+  .course-pdf-actions a span { display: none; }
+  .course-pdf-tools input { width: 34px; }
+  .course-pdf-footer > p { font-size: 10px; }
+}
+@media (max-height: 500px) and (min-width: 701px) { .course-pdf-heading { min-height: 64px; padding-block: 8px; } .course-pdf-footer { padding-block: 5px; gap: 4px; } .course-pdf-footer > p { display: none; } }
+@supports not (backdrop-filter: blur(10px)) { .course-pdf-preview::backdrop { background: rgb(220 220 224 / 96%); } .course-pdf-glass { background: #f7f7f8; } :root[data-theme='dark'] .course-pdf-preview::backdrop { background: rgb(12 12 12 / 96%); } :root[data-theme='dark'] .course-pdf-glass { background: #242424; } }
+@media (prefers-reduced-transparency: reduce) { .course-pdf-preview::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: #dedee0; } .course-pdf-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: #f7f7f8; } :root[data-theme='dark'] .course-pdf-preview::backdrop { background: #101010; } :root[data-theme='dark'] .course-pdf-glass { background: #242424; } }

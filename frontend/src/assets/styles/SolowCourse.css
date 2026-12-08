@@ -1,0 +1,71 @@
+/* The Solow cover is one complete print, displayed square to the page. */
+:root .course-studio.course-artwork .cd-hero__copy { border-radius: 0; }
+
+/* Reading and the cover stay visible while scrolling through the short course. */
+:root.motion-enhanced .route-stage-content .course-studio.course-artwork .reveal-item {
+  opacity: 1;
+  translate: none;
+  transition: background-color .18s, color .18s;
+}
+
+:root .course-studio .cd-hero__art.cd-hero__art--original {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: var(--cd-paper-strong);
+  border: 1px solid var(--cd-line);
+}
+
+.cd-hero__art--original .cd-original-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.cd-original-cover-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 22px 24px;
+  color: var(--cd-ink);
+  background: var(--cd-paper-strong);
+  font-size: .8rem;
+}
+
+.cd-original-cover-caption > span:first-child { font-weight: 750; }
+.cd-original-cover-caption > span:last-child { color: var(--cd-muted); }
+
+.cd-course-resources { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--cd-line); color: var(--cd-ink); }
+.cd-course-resources > header { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.cd-course-resources h2 { margin: 6px 0 0; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.035em; }
+.cd-course-resources > header > span, .cd-resources-intro, .cd-resources-lock { color: var(--cd-muted); font-size: 13px; line-height: 1.7; }
+.cd-resources-intro { margin: 12px 0 22px; }
+.cd-resources-lock { display: flex; align-items: center; gap: 8px; }
+.cd-resource-list { border-top: 1px solid var(--cd-line); }
+.cd-resource-list > article { display: flex; align-items: start; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--cd-line); }
+.cd-resource-list > article > svg { flex-shrink: 0; margin-top: 2px; }
+.cd-resource-number { padding-top: 3px; color: var(--cd-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.cd-resource-copy { flex: 1; min-width: 0; }
+.cd-resource-copy h3 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 650; }
+.cd-resource-copy p { margin: 5px 0 8px; color: var(--cd-muted); font-size: 13px; line-height: 1.6; }
+.cd-resource-copy small { color: var(--cd-muted); font-size: 11px; }
+.cd-resource-actions { display: flex; flex-wrap: wrap; align-self: center; gap: 6px; }
+.cd-resource-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--cd-line); border-radius: 0; background: var(--cd-paper-strong); color: var(--cd-ink); font: inherit; font-size: 12px; cursor: pointer; }
+.cd-resource-actions button:hover:not(:disabled) { border-color: var(--cd-ink); }
+.cd-resource-actions button:focus-visible { outline: 2px solid var(--cd-ink); outline-offset: 3px; }
+.cd-resource-actions button:disabled { opacity: .55; cursor: wait; }
+
+@media (max-width: 600px) {
+  .cd-original-cover-caption { padding: 18px; gap: 8px; }
+  .cd-resource-list > article { flex-wrap: wrap; gap: 10px; }
+  .cd-resource-copy { flex-basis: calc(100% - 65px); }
+  .cd-resource-actions { width: 100%; padding-left: 62px; }
+}

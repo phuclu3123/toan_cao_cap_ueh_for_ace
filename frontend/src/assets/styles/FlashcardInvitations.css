@@ -1,4 +1,7 @@
 .fc-invitations {margin-top:34px}
+:root .fc-access:is(.course-invitation-page,.course-invitation-admin) { --fc-bg:var(--ui-canvas); --fc-paper:var(--ui-paper); --fc-ink:var(--ui-ink); --fc-muted:var(--ui-muted); --fc-accent:var(--ui-ink); --fc-soft:var(--ui-soft); --fc-border:var(--ui-line); --fc-danger:var(--ui-danger); }
+.course-invitation-admin .fc-invitations { margin-top: 0; }
+.course-invitation-admin :is(input,button,select), .course-invitation-page :is(button,a,.fc-alert) { border-radius: 0; }
 .fc-invite-create {display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;padding-bottom:36px;border-bottom:1px solid var(--fc-border)}
 .fc-invite-create h2 {margin-top:14px}.fc-invite-create p {font-size:14px;line-height:1.8;color:var(--fc-muted)}
 .fc-invite-create form {max-width:750px}.fc-invite-create .fc-form-pair {margin-top:20px}

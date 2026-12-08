@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertCircle, Check, ChevronDown, ExternalLink, ListVideo, Loader2, LockKeyhole, Maximize2, Minimize2, Monitor, Pause, Play, RotateCcw, RotateCw, Settings2, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
+import { AlertCircle, Captions, Check, ChevronDown, ExternalLink, ListVideo, Loader2, LockKeyhole, Maximize2, Minimize2, Monitor, Pause, Play, RotateCcw, RotateCw, Settings2, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { useGlobalPlayer } from '../../contexts/GlobalPlayerContext';
 import CourseUnlockModal from '../modals/CourseUnlockModal';
 import { getCourseById } from '../../data/coursesData';
 import { formatPlaybackTime as formatTime, getMediaKey, getPlaybackOwner, readPlaybackProgress, readPlayerPreferences, savePlaybackProgress, savePlayerPreferences } from '../../utils/coursePlaybackStorage';
 import { describeYouTubeError, loadYouTubePlayerAPI } from '../../utils/youtubePlayer';
+import { applyYouTubeCaptions, captionTrackLabel, readYouTubeCaptionTracks } from '../../utils/youtubeCaptions';
 import '../../assets/styles/LearningPlayer.css';
 import '../../assets/styles/PlayerFullscreen.css';
 
@@ -39,6 +40,8 @@ function LessonViewer({ state }) {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [captionTracks, setCaptionTracks] = useState([]);
+  const [captionControlAvailable, setCaptionControlAvailable] = useState(true);
   const [playlistOpen, setPlaylistOpen] = useState(() => window.innerWidth >= 1000);
   const [theater, setTheater] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -60,6 +63,7 @@ function LessonViewer({ state }) {
   const feedbackTimeoutRef = useRef(null);
   const youtube = lesson.media?.provider === 'youtube';
   const video = lesson.type === 'video';
+  const localInteractionGuard = import.meta.env.DEV && youtube;
   const activeIndex = allLessons.findIndex((item) => item.id === lesson.id);
   const nextLesson = allLessons[activeIndex + 1];
   const hasNext = Boolean(nextLesson);
@@ -103,6 +107,17 @@ function LessonViewer({ state }) {
 
   useEffect(() => { resumePendingRef.current = resumePending; }, [resumePending]);
 
+  const syncCaptions = useCallback((player = youtubeRef.current) => {
+    if (!player) return;
+    const tracks = readYouTubeCaptionTracks(player);
+    if (tracks.length) setCaptionTracks(current => JSON.stringify(current) === JSON.stringify(tracks) ? current : tracks);
+    setCaptionControlAvailable(applyYouTubeCaptions(player, prefsRef.current.captions, prefsRef.current.captionLanguage));
+  }, []);
+
+  useEffect(() => {
+    if (youtube && ready) syncCaptions();
+  }, [youtube, ready, preferences.captions, preferences.captionLanguage, syncCaptions]);
+
   // Tạo/dọn iframe theo bài học, có timeout và lỗi rõ ràng thay vì màn hình đen.
   useEffect(() => {
     if (!youtube || !mountRef.current) return;
@@ -122,7 +137,7 @@ function LessonViewer({ state }) {
       if (disposed || !target.isConnected) return;
       instance = new YT.Player(target, {
         width: '100%', height: '100%', videoId: lesson.media.videoId,
-        playerVars: { autoplay: resumePendingRef.current ? 0 : 1, controls: 0, playsinline: 1, rel: 0, fs: 0, iv_load_policy: 3, origin: window.location.origin, widget_referrer: window.location.href },
+        playerVars: { autoplay: resumePendingRef.current ? 0 : 1, controls: 0, playsinline: 1, rel: 0, fs: 0, iv_load_policy: 3, cc_load_policy: prefsRef.current.captions ? 1 : 0, ...(prefsRef.current.captionLanguage !== 'auto' ? { cc_lang_pref: prefsRef.current.captionLanguage } : {}), origin: window.location.origin, widget_referrer: window.location.href },
         events: {
           onReady: ({ target: player }) => {
             if (disposed) return;
@@ -131,10 +146,12 @@ function LessonViewer({ state }) {
             const frame = player.getIframe();
             frame.title = lesson.title;
             frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            if (import.meta.env.DEV) frame.tabIndex = -1;
             frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
             player.setVolume(prefsRef.current.volume * 100);
             if (prefsRef.current.volume === 0) player.mute();
             player.setPlaybackRate(prefsRef.current.speed);
+            syncCaptions(player);
             setDuration(player.getDuration() || 0);
             setReady(true);
             setError('');
@@ -151,6 +168,7 @@ function LessonViewer({ state }) {
               if (player.getPlayerState() === YT.PlayerState.PLAYING && Date.now() - lastSave > 5000) { persist(); lastSave = Date.now(); }
             }, 500);
           },
+          onApiChange: ({ target: player }) => { if (!disposed) syncCaptions(player); },
           onStateChange: ({ data }) => {
             if (disposed) return;
             setPlaying(data === YT.PlayerState.PLAYING);
@@ -166,7 +184,10 @@ function LessonViewer({ state }) {
       // Keep the instance immediately so closing before onReady also destroys it.
       youtubeRef.current = instance;
       const frame = instance.getIframe?.();
-      if (frame) frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      if (frame) {
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        if (import.meta.env.DEV) frame.tabIndex = -1;
+      }
     }).catch((reason) => { if (!disposed) { window.clearTimeout(timeout); setError(reason.message); } });
     return () => {
       persist();
@@ -176,7 +197,7 @@ function LessonViewer({ state }) {
       try { instance?.destroy(); } catch { /* Detached iframe. */ }
       youtubeRef.current = null;
     };
-  }, [youtube, lesson, attempt, persist]);
+  }, [youtube, lesson, attempt, persist, syncCaptions]);
 
   // Lưu khi đóng, đổi bài, chuyển tab hoặc rời web; không tự phát sau đăng nhập.
   useEffect(() => {
@@ -302,7 +323,7 @@ function LessonViewer({ state }) {
         return;
       }
       if (event.key === 'Tab' && !isMinimized) {
-        const elements = [...dialogRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href], iframe, [tabindex="0"]')].filter((node) => node.getClientRects().length);
+        const elements = [...dialogRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href], iframe, [tabindex="0"]')].filter((node) => node.getClientRects().length);
         const first = elements[0], last = elements.at(-1);
         if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last?.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -316,12 +337,13 @@ function LessonViewer({ state }) {
         case 'arrowleft': case 'j': event.preventDefault(); handleSeek(sampleRef.current.time - 10); break;
         case 'arrowright': case 'l': event.preventDefault(); handleSeek(sampleRef.current.time + 10); break;
         case 'm': handleMute(); break;
+        case 'c': if (youtube) { event.preventDefault(); setPreferences(value => ({ ...value, captions: !value.captions })); } break;
         case 'f': handleFullscreen(); break;
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [closePlayer, settingsOpen, playlistOpen, isMinimized, resumePending, handleTogglePlay, handleSeek, handleFullscreen, handleMute]);
+  }, [closePlayer, settingsOpen, playlistOpen, isMinimized, resumePending, handleTogglePlay, handleSeek, handleFullscreen, handleMute, youtube]);
 
   useEffect(() => {
     if (!settingsOpen) return;
@@ -389,7 +411,7 @@ function LessonViewer({ state }) {
       <div className={`learning-player__workspace ${playlistOpen && !isMinimized ? 'has-playlist' : ''}`}>
         <div className="learning-player__main">
           {video ? <>
-            <div className="learning-player__stage">
+            <div className={`learning-player__stage${localInteractionGuard ? ' is-local-interaction-guard' : ''}`}>
               {youtube ? <div className="learning-player__youtube" ref={mountRef} /> : <video ref={nativeRef} src={lesson.media?.url} playsInline preload="metadata"
                 onLoadedMetadata={handleNativeReady} onCanPlay={() => setBuffering(false)}
                 onTimeUpdate={(event) => { sampleRef.current = { time: event.currentTarget.currentTime, duration: event.currentTarget.duration }; setTime(event.currentTarget.currentTime); }}
@@ -422,9 +444,26 @@ function LessonViewer({ state }) {
                 </div>
                 <div className="learning-player__utility-controls">
                   <div className="learning-player__volume"><button type="button" className="learning-icon-button" aria-label={preferences.volume === 0 ? 'Bật âm thanh' : 'Tắt âm thanh'} title="Âm thanh · M" onClick={handleMute}>{preferences.volume === 0 ? <VolumeX size={19} /> : <Volume2 size={19} />}</button><input type="range" aria-label="Âm lượng" min={0} max={1} step={.05} value={preferences.volume} onChange={(event) => setPreferences((value) => ({ ...value, volume: Number(event.target.value) }))} /></div>
+                  {youtube && <button type="button" className="learning-icon-button learning-captions-button" disabled={controlsDisabled} aria-label={preferences.captions ? 'Tắt phụ đề' : 'Bật phụ đề'} aria-pressed={preferences.captions} title={`Phụ đề: ${preferences.captions ? 'Bật' : 'Tắt'} · C`} onClick={() => setPreferences(value => ({ ...value, captions: !value.captions }))}><Captions size={20}/></button>}
                   <div className="learning-player__settings-anchor" ref={settingsRef}>
                     <button type="button" className="learning-icon-button" aria-label="Cài đặt trình phát" title="Cài đặt" aria-expanded={settingsOpen} aria-controls="learning-player-settings" onClick={() => setSettingsOpen((value) => !value)}><Settings2 size={19} /></button>
-                    {settingsOpen && <div className="learning-player__settings" id="learning-player-settings"><div className="learning-player__settings-heading">Cài đặt phát <button type="button" className="learning-icon-button" aria-label="Đóng cài đặt" onClick={() => setSettingsOpen(false)}><X size={16} /></button></div><span>Tốc độ phát</span><div className="learning-player__speeds">{[.5, .75, 1, 1.25, 1.5, 2].map((speed) => <button type="button" key={speed} aria-pressed={preferences.speed === speed} onClick={() => setPreferences((value) => ({ ...value, speed }))}>{speed}×</button>)}</div><label><span>Tự chuyển bài tiếp</span><input type="checkbox" role="switch" checked={preferences.autoNext} onChange={(event) => setPreferences((value) => ({ ...value, autoNext: event.target.checked }))} /></label><label><span>Tạm dừng khi chuyển tab</span><input type="checkbox" role="switch" checked={preferences.pauseOnHidden} onChange={(event) => setPreferences((value) => ({ ...value, pauseOnHidden: event.target.checked }))} /></label><small>Space: phát/dừng · ← →: tua 10 giây · F: toàn màn hình</small></div>}
+                    {settingsOpen && <div className="learning-player__settings" id="learning-player-settings">
+                      <div className="learning-player__settings-heading">Cài đặt phát <button type="button" className="learning-icon-button" aria-label="Đóng cài đặt" onClick={() => setSettingsOpen(false)}><X size={16} /></button></div>
+                      {youtube && <section className="learning-player__caption-settings" aria-labelledby="player-captions-heading">
+                        <label><span id="player-captions-heading"><Captions size={18}/> Phụ đề <small>{preferences.captions ? 'Đang bật' : 'Đang tắt'}</small></span><input type="checkbox" role="switch" aria-label="Hiển thị phụ đề" checked={preferences.captions} onChange={event => setPreferences(value => ({ ...value, captions: event.target.checked }))}/></label>
+                        <label className="learning-player__caption-language"><span>Ngôn ngữ</span><select aria-label="Ngôn ngữ phụ đề" disabled={!preferences.captions} value={preferences.captionLanguage} onChange={event => setPreferences(value => ({ ...value, captionLanguage: event.target.value }))}>
+                          <option value="auto">Theo video</option>
+                          {(captionTracks.length ? [...new Map(captionTracks.map(track => [track.languageCode, track])).values()] : [{ languageCode:'vi', displayName:'Tiếng Việt' },{ languageCode:'en', displayName:'Tiếng Anh' }]).map(track => <option key={track.languageCode} value={track.languageCode}>{captionTrackLabel(track)}</option>)}
+                          {preferences.captionLanguage !== 'auto' && captionTracks.length > 0 && !captionTracks.some(track => track.languageCode === preferences.captionLanguage) && <option value={preferences.captionLanguage}>{captionTrackLabel({ languageCode: preferences.captionLanguage })}</option>}
+                        </select></label>
+                        <p role="status">{!captionControlAvailable ? 'YouTube chưa nhận được thay đổi phụ đề. Hãy thử tắt rồi bật lại.' : preferences.captions ? 'Hiển thị khi video có phụ đề phù hợp. Phụ đề tự động có thể có sai sót.' : 'Không tự bật khi mở bài. Lựa chọn được lưu trên trình duyệt này.'}</p>
+                      </section>}
+                      <span>Tốc độ phát</span>
+                      <div className="learning-player__speeds">{[.5, .75, 1, 1.25, 1.5, 2].map(speed => <button type="button" key={speed} aria-pressed={preferences.speed === speed} onClick={() => setPreferences(value => ({ ...value, speed }))}>{speed}×</button>)}</div>
+                      <label><span>Tự chuyển bài tiếp</span><input type="checkbox" role="switch" checked={preferences.autoNext} onChange={event => setPreferences(value => ({ ...value, autoNext: event.target.checked }))}/></label>
+                      <label><span>Tạm dừng khi chuyển tab</span><input type="checkbox" role="switch" checked={preferences.pauseOnHidden} onChange={event => setPreferences(value => ({ ...value, pauseOnHidden: event.target.checked }))}/></label>
+                      <small>Space: phát/dừng · ← →: tua 10 giây{youtube ? ' · C: phụ đề' : ''} · F: toàn màn hình</small>
+                    </div>}
                   </div>
                   <button type="button" className="learning-icon-button" aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'} title="Toàn màn hình · F" onClick={handleFullscreen}>{fullscreen ? <Minimize2 size={19} /> : <Maximize2 size={19} />}</button>
                 </div>

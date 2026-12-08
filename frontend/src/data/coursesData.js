@@ -1,4 +1,5 @@
 import { coursePreviewLessons } from './coursePreviewData.js';
+import { solowCourse } from './solowCourseData.js';
 
 // E-Learning Courses Data Structure for UEH TCC
 const catalogCourses = [
@@ -151,6 +152,7 @@ const catalogCourses = [
       }
     ]
   },
+  solowCourse,
   {
     id: 'lop-tu-hoc-sql',
     title: 'Tự học SQL',
@@ -319,7 +321,8 @@ const catalogCourses = [
 ];
 
 // The self-study course is free for the community. The live commerce catalog
-// remains authoritative; the other zero-priced draft offerings stay closed.
+// remains authoritative. Solow is published separately as a paid course;
+// the remaining zero-priced draft offerings stay closed.
 export const coursesData = catalogCourses.map((course, index) => index === 0 ? {
   ...course,
   studentsCount: null,
@@ -337,7 +340,7 @@ export const coursesData = catalogCourses.map((course, index) => index === 0 ? {
     title: 'Toán cao cấp · Toán ứng dụng UEH',
     lessons: coursePreviewLessons
   }]
-} : {
+} : course.id === solowCourse.id ? course : {
   ...course, isClosed: true, checkoutEnabled: false, isFree: false, lessonsCount: null, sectionsCount: null, studentsCount: null,
   originalPrice: '0đ', discountPrice: '0đ', priceNote: 'Tạm đóng', badge: 'TẠM ĐÓNG'
 });

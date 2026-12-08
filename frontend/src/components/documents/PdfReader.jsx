@@ -6,7 +6,7 @@ import 'pdfjs-dist/web/pdf_viewer.css';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
-function PdfSheet({ pdf, number, width, zoom, rotation, onReadPage, onNavigate }) {
+export function PdfSheet({ pdf, number, width, zoom, rotation, onReadPage, onNavigate }) {
   const canvasRef = useRef(null), textRef = useRef(null), hostRef = useRef(null);
   const [state, setState] = useState({ ready: false, error: '' });
   const [links, setLinks] = useState([]);

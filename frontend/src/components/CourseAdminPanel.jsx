@@ -5,7 +5,7 @@ import { createCourseKeys, disableCourseKey, grantCourseEmail, listCourseAdmin, 
 import '../assets/styles/FlashcardAccess.css';
 import '../assets/styles/CourseUnlock.css';
 
-const labels = { ACTIVE: 'Có quyền', REVOKED: 'Đã thu hồi', UNUSED: 'Chưa dùng', USED: 'Đã dùng', DISABLED: 'Vô hiệu hóa', PAYOS: 'Thanh toán PayOS', KEY: 'Mã kích hoạt', ADMIN: 'Admin cấp', FREE: 'Miễn phí', GRANT: 'Cấp quyền', RESTORE: 'Khôi phục', REVOKE: 'Thu hồi', REDEEM: 'Dùng key', ISSUE_KEYS: 'Tạo key', DISABLE_KEY: 'Vô hiệu hóa key' };
+const labels = { ACTIVE: 'Có quyền', REVOKED: 'Đã thu hồi', UNUSED: 'Chưa dùng', USED: 'Đã dùng', DISABLED: 'Vô hiệu hóa', PAYOS: 'Thanh toán PayOS', KEY: 'Mã kích hoạt', ADMIN: 'Admin cấp', FREE: 'Miễn phí', GRANT: 'Cấp quyền', RESTORE: 'Khôi phục', REVOKE: 'Thu hồi', REDEEM: 'Dùng key', ISSUE_KEYS: 'Tạo key', DISABLE_KEY: 'Vô hiệu hóa key', CREATE_INVITATION: 'Tạo link mời', DISABLE_INVITATION: 'Đóng link mời', APPROVE_REQUEST: 'Duyệt tham gia', REJECT_REQUEST: 'Từ chối tham gia' };
 const date = (value) => value ? new Date(value).toLocaleString('vi-VN') : 'Không giới hạn';
 
 export default function CourseAdminPanel({ course }) {

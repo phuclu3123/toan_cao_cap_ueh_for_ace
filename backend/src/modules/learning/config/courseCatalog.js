@@ -5,6 +5,13 @@ const courseCatalog = Object.freeze({
     amount: 349000,
     descriptionCode: 'TCC SELFSTUDY'
   }),
+  'mo-hinh-solow': Object.freeze({
+    id: 'mo-hinh-solow',
+    title: 'Mô Hình Solow',
+    amount: 19000,
+    compareAtAmount: 199000,
+    descriptionCode: 'M4A SOLOW'
+  }),
   'lop-tu-hoc-sql': Object.freeze({
     id: 'lop-tu-hoc-sql',
     title: 'Lớp tự học SQL',

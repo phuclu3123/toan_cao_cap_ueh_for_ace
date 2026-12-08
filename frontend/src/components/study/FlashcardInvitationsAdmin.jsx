@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Link2 } from 'lucide-react';
 import { createFlashcardInvitation, decideFlashcardRequests, disableFlashcardInvitation, listFlashcardInvitations, listFlashcardRequests } from '../../services/flashcardAccessService';
+import { courseInvitationClient } from '../../services/courseInvitationService';
 import '../../assets/styles/FlashcardInvitations.css';
 
 const date = value => new Date(value).toLocaleString('vi-VN');
 const labels = { ACTIVE: 'Đang nhận yêu cầu', DISABLED: 'Đã đóng', EXPIRED: 'Hết hạn', PENDING: 'Chờ duyệt', APPROVED: 'Đã duyệt', REJECTED: 'Đã từ chối' };
 
-export default function FlashcardInvitationsAdmin({ refreshToken }) {
+const flashcardApi = { list: listFlashcardInvitations, requests: listFlashcardRequests, create: createFlashcardInvitation, disable: disableFlashcardInvitation, decide: decideFlashcardRequests };
+
+export default function FlashcardInvitationsAdmin({ refreshToken, course }) {
+  const courseId = course?.id;
+  const api = useMemo(() => courseId ? courseInvitationClient(courseId) : flashcardApi, [courseId]);
   const [refresh, setRefresh] = useState(0);
   const [title, setTitle] = useState('');
   const [deadline, setDeadline] = useState('');
@@ -27,17 +32,17 @@ export default function FlashcardInvitationsAdmin({ refreshToken }) {
   if(previousRequestKey!==requestKey) {setPreviousRequestKey(requestKey);setLoading(true);setError('');setSelected([]);}
   useEffect(() => {
     const controller = new AbortController();
-    Promise.all([listFlashcardInvitations(invitePage, controller.signal), listFlashcardRequests(page, status, controller.signal)])
+    Promise.all([api.list(invitePage, controller.signal), api.requests(page, status, controller.signal)])
       .then(([links, pending]) => { if (!controller.signal.aborted) { setInvitations(links); setRequests(pending); } })
       .catch(failure => { if (!controller.signal.aborted) setError(failure.message); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [page, status, invitePage, refresh, refreshToken]);
+  }, [page, status, invitePage, refresh, refreshToken, api]);
   const reload = () => setRefresh(value => value + 1);
   const create = async event => {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
     try {
-      await createFlashcardInvitation({ title, expiresAt: deadline ? new Date(deadline).toISOString() : null, accessDays: accessDays ? Number(accessDays) : null });
+      await api.create({ title, expiresAt: deadline ? new Date(deadline).toISOString() : null, ...(!course ? { accessDays: accessDays ? Number(accessDays) : null } : {}) });
       setTitle(''); setInvitePage(1); reload(); setNotice('Đã tạo link mời. Sao chép link bên dưới để gửi cho học viên.');
     } catch (failure) { setError(failure.message); }
     finally { setBusy(false); }
@@ -48,14 +53,14 @@ export default function FlashcardInvitationsAdmin({ refreshToken }) {
   };
   const disable = async id => {
     setBusy(true); setError('');
-    try { await disableFlashcardInvitation(id); reload(); setNotice('Đã ngừng nhận yêu cầu qua link này. Yêu cầu đã gửi và quyền đã cấp vẫn được giữ.'); }
+    try { await api.disable(id); reload(); setNotice('Đã ngừng nhận yêu cầu qua link này. Yêu cầu đã gửi và quyền đã cấp vẫn được giữ.'); }
     catch (failure) { setError(failure.message); }
     finally { setBusy(false); }
   };
   const decide = async (ids, decision) => {
     setBusy(true); setError(''); setFailures([]); setNotice('');
     try {
-      const data = await decideFlashcardRequests({ ids, decision });
+      const data = await api.decide({ ids, decision });
       setFailures(data.results.filter(row => !row.success));
       setNotice(`${decision === 'APPROVED' ? 'Đã duyệt' : 'Đã từ chối'} ${data.results.filter(row => row.success).length}/${ids.length} yêu cầu.`);
       reload();
@@ -65,9 +70,9 @@ export default function FlashcardInvitationsAdmin({ refreshToken }) {
   const toggle = id => setSelected(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]);
   const unavailable = loading || busy || Boolean(error);
   return <div className="fc-invitations">
-    <section className="fc-invite-create"><div><Link2 size={24}/><h2>Một link cho cả nhóm</h2><p>Học viên mở link, đăng nhập và gửi yêu cầu. Bạn kiểm tra danh sách rồi duyệt một lần cho nhiều người.</p><p className="fc-help">Link chỉ tiếp nhận yêu cầu. Quyền ôn tập được mở sau khi bạn duyệt.</p></div>
+    <section className="fc-invite-create"><div><Link2 size={24}/><h2>Một link cho cả nhóm</h2>{course && <p><strong>{course.title}</strong></p>}<p>Học viên mở link, đăng nhập và gửi yêu cầu. Bạn kiểm tra danh sách rồi duyệt một lần cho nhiều người.</p><p className="fc-help">{course ? 'Duyệt để cấp quyền học miễn phí, gồm bài giảng và tài liệu. Không tạo đơn thanh toán và không cần nhập mã.' : 'Link chỉ tiếp nhận yêu cầu. Quyền ôn tập được mở sau khi bạn duyệt.'}</p></div>
       <form onSubmit={create}><label htmlFor="fc-invite-title">Tên nhóm / đợt mời</label><input id="fc-invite-title" value={title} onChange={event => setTitle(event.target.value)} maxLength={100} placeholder="Ví dụ: Ôn tập Toán cao cấp — K52" required disabled={busy}/>
-        <div className="fc-form-pair"><div><label htmlFor="fc-invite-deadline">Nhận yêu cầu đến</label><input id="fc-invite-deadline" type="datetime-local" value={deadline} onChange={event => setDeadline(event.target.value)} disabled={busy}/><p className="fc-help">Để trống: 7 ngày kể từ lúc tạo.</p></div><div><label htmlFor="fc-invite-days">Số ngày học sau khi duyệt</label><input id="fc-invite-days" type="number" min="1" max="3650" placeholder="Không giới hạn" value={accessDays} onChange={event => setAccessDays(event.target.value)} disabled={busy}/><p className="fc-help">Tính từ lúc duyệt từng học viên.</p></div></div>
+        <div className="fc-form-pair"><div><label htmlFor="fc-invite-deadline">Nhận yêu cầu đến</label><input id="fc-invite-deadline" type="datetime-local" value={deadline} onChange={event => setDeadline(event.target.value)} disabled={busy}/><p className="fc-help">Để trống: 7 ngày kể từ lúc tạo.</p></div>{!course && <div><label htmlFor="fc-invite-days">Số ngày học sau khi duyệt</label><input id="fc-invite-days" type="number" min="1" max="3650" placeholder="Không giới hạn" value={accessDays} onChange={event => setAccessDays(event.target.value)} disabled={busy}/><p className="fc-help">Tính từ lúc duyệt từng học viên.</p></div>}</div>
         <button className="fc-primary" disabled={busy || !title.trim()}><Link2 size={16}/>{busy ? 'Đang xử lý…' : 'Tạo link mời'}</button>
       </form>
     </section>

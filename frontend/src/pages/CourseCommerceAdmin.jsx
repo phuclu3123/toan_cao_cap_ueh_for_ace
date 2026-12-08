@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Check, Clock3, Download, LockKeyhole, RefreshCw, Server, ShieldCheck, Tag, Users, Wallet, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Clock3, Download, Link2, LockKeyhole, RefreshCw, Server, ShieldCheck, Tag, Users, Wallet, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { coursesData } from '../data/coursesData';
 import CourseAdminPanel from '../components/CourseAdminPanel';
+import FlashcardInvitationsAdmin from '../components/study/FlashcardInvitationsAdmin';
 import { commerceRequest, notifyCommerceChanged, downloadOrderReceipt, money, dateTime } from '../services/courseCommerceService';
 import { prepareOfferingUpdate, supportsFreeCourseOffering, verifyOfferingUpdate } from '../utils/backendCompatibility';
 import '../assets/styles/CourseCommerceAdmin.css';
 
 const statusLabel = { CREATING: 'Đang tạo', PENDING: 'Chờ thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã hủy', FAILED: 'Không thành công' };
-const tabs = [['price', 'Giá & mở bán', Wallet], ['promotions', 'Ưu đãi', Tag], ['orders', 'Đơn hàng', Clock3], ['access', 'Quyền học', Users], ['audit', 'Lịch sử', ShieldCheck], ['server', 'Máy chủ', Server]];
+const tabs = [['price', 'Giá & mở bán', Wallet], ['promotions', 'Ưu đãi', Tag], ['orders', 'Đơn hàng', Clock3], ['access', 'Quyền học', Users], ['invitations', 'Link mời & duyệt', Link2], ['audit', 'Lịch sử', ShieldCheck], ['server', 'Máy chủ', Server]];
 const actionLabel = { UPDATE_PRICE: 'Cập nhật học phí', CREATE_PROMOTION: 'Tạo ưu đãi', TOGGLE_PROMOTION: 'Bật / tắt ưu đãi', CANCEL_ORDER: 'Yêu cầu hủy đơn', RECONCILE_ORDER: 'Đối soát PayOS' };
 
 export default function CourseCommerceAdmin() {
@@ -66,6 +67,7 @@ function AdminWorkspace({ course, onCourseChange }) {
       </section>}
       {['orders', 'promotions', 'audit'].includes(tab) && <CommerceListing key={`${course.id}-${tab}`} course={course} kind={tab} refresh={refresh} busy={busy} onWork={handleWork} />}
       <section hidden={tab !== 'access'} id="admin-panel-access" role="tabpanel" aria-labelledby="admin-tab-access"><CourseAdminPanel course={course} /></section>
+      {tab === 'invitations' && <section className="admin-sheet fc-access course-invitation-admin" id="admin-panel-invitations" role="tabpanel" aria-labelledby="admin-tab-invitations"><FlashcardInvitationsAdmin key={course.id} course={course} refreshToken={refresh}/></section>}
       {tab === 'server' && <section className="admin-sheet" id="admin-panel-server" role="tabpanel" aria-labelledby="admin-tab-server"><div className="admin-section-heading"><div><p className="admin-eyebrow">TÌNH TRẠNG DỊCH VỤ</p><h2>Kết nối & đối soát</h2></div><span className="admin-status is-good">{overview.server.environment}</span></div><div className="admin-health"><div><span>MongoDB</span><strong>{overview.server.database === 'connected' ? 'Đã kết nối' : 'Gián đoạn'}</strong></div><div><span>Module thương mại</span><strong>{overview.server.commerceReady ? 'Sẵn sàng' : 'Chưa sẵn sàng'}</strong></div><div><span>Cấu hình PayOS</span><strong>{overview.server.payosConfigured ? 'Đủ biến cấu hình' : 'Thiếu cấu hình'}</strong></div><div><span>Máy chủ đã chạy</span><strong>{Math.floor(overview.server.uptimeSeconds / 60)} phút</strong></div></div><div className="admin-note"><Clock3 size={19} /><div><strong>Đối soát tự động mỗi phút</strong><p>Đơn chờ được kiểm tra với PayOS theo đợt. Đơn quá hạn chỉ giải phóng lượt ưu đãi sau khi nhà cung cấp xác nhận hủy. Có thể đối soát riêng tại mục Đơn hàng.</p></div></div><div className="admin-financial"><span>Tất cả khóa học · đơn đã thanh toán</span><strong>{money(paid?.amount)}</strong><small>{paid?.count || 0} đơn · tổng tiền ghi nhận, chưa trừ hoàn trả hoặc phí</small></div><p className="admin-muted">Trang này chỉ hiển thị tình trạng cấu hình và dữ liệu vận hành. Quản lý biến môi trường, log, khởi động lại và tài nguyên máy chủ thực hiện trên nền tảng hosting.</p></section>}
       <footer className="admin-footer">Lữ Võ Hoàng Phúc · Quản trị Toán Cao Cấp <a href="mailto:luphuc321@gmail.com">luphuc321@gmail.com</a></footer>
     </>}

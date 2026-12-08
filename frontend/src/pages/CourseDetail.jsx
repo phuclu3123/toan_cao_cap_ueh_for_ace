@@ -9,13 +9,16 @@ import { useAuth } from '../contexts/AuthContext';
 import { COURSE_ACCESS_EVENT } from '../services/courseAccessService';
 import CourseStudyDock from '../components/CourseStudyDock';
 import CourseContinueWatching from '../components/CourseContinueWatching';
+import CourseResources from '../components/learning/CourseResources';
 import { useGlobalPlayer } from '../contexts/GlobalPlayerContext';
 import { apiFetch, readApiJson } from '../utils/apiClient';
 import NotFoundPage from './NotFoundPage';
 import '../assets/styles/Courses.css';
+import '../assets/styles/SolowCourse.css';
 
 const COURSE_TONES = Object.freeze({
   'tu-hoc-toan-cao-cap': 'emerald',
+  'mo-hinh-solow': 'cobalt',
   'lop-tu-hoc-sql': 'cobalt',
   'thuc-chien-k46-k50': 'terracotta',
   'thuc-chien-k51': 'plum'
@@ -54,6 +57,7 @@ function CourseDetailContent({ course }) {
     [course.chapters]
   );
   const firstLesson = allLessons[0];
+  const hasPreviewLessons = allLessons.some(lesson => !lesson.isLocked);
   const hasCourseAccess = isAdmin || isEnrolled;
   const courseTone = COURSE_TONES[course.id] || 'emerald';
   const userId = currentUser?.id || '';
@@ -143,7 +147,7 @@ function CourseDetailContent({ course }) {
   };
 
   return (
-    <div className={`course-detail-page course-studio cd-tone-${courseTone}`}>
+    <div className={`course-detail-page course-studio cd-tone-${courseTone}${course.coverStyle === 'artwork' ? ' course-artwork' : ''}`}>
       <CourseStudyDock courseId={course.id} tone={courseTone} />
       <header className="cd-hero">
         <div className="container cd-hero__inner">
@@ -172,7 +176,7 @@ function CourseDetailContent({ course }) {
                     {loadingLessonId === firstLesson.id
                       ? <Loader2 size={18} className="spinner" />
                       : <Play size={18} fill="currentColor" />}
-                    {course.isClosed && !hasCourseAccess ? 'Khóa học tạm đóng' : 'Xem bài học đầu tiên'}
+                    {course.isClosed && !hasCourseAccess ? 'Khóa học tạm đóng' : firstLesson.isLocked ? 'Mở bài học đầu tiên' : 'Xem bài học đầu tiên'}
                   </button>
                 )}
                 <a href="#curriculum" className="cd-button cd-button--secondary">
@@ -182,7 +186,11 @@ function CourseDetailContent({ course }) {
               </div>
             </div>
 
-            <figure className="cd-hero__art paper-surface" data-paper="sky">
+            <figure className={`cd-hero__art ${course.coverStyle === 'artwork' ? 'cd-hero__art--original' : 'paper-surface'}`} data-paper={course.coverStyle === 'artwork' ? undefined : 'sky'}>
+              {course.coverStyle === 'artwork' ? <>
+                <img className="cd-original-cover" src={course.image} alt={course.imageAlt || `Ảnh bìa ${course.title}`} />
+                <figcaption className="cd-original-cover-caption"><span>{course.title}</span><span>{course.instructor} · {course.lessonsCount} buổi học</span></figcaption>
+              </> : <>
               <div className="cd-studio-art-label"><BookOpen size={17} /><span>{course.id === 'tu-hoc-toan-cao-cap' ? 'Học từ từng nét bút' : 'Một góc học mới'}</span></div>
               <div className={`cd-studio-sheets ${course.id === 'tu-hoc-toan-cao-cap' ? 'cd-notebook-fan' : ''}`}>
                 {course.id === 'tu-hoc-toan-cao-cap' ? [
@@ -194,6 +202,7 @@ function CourseDetailContent({ course }) {
                   : <img className="cd-studio-cover" src={course.image} alt={`Ảnh bìa ${course.title}`} />}
               </div>
               <figcaption className="cd-studio-art-caption"><span>{course.badge}</span><strong>{course.instructor}</strong></figcaption>
+              </>}
             </figure>
           </div>
           <div className="cd-meta-grid cd-studio-facts" aria-label="Thông tin khóa học">
@@ -213,7 +222,7 @@ function CourseDetailContent({ course }) {
                 <span className="cd-eyebrow">Lộ trình học</span>
                 <h2 id="curriculum-title">Nội dung khóa học</h2>
               </div>
-              <p>{course.isClosed && !hasCourseAccess ? 'Khóa học đang tạm đóng. Bạn có thể xem trước lộ trình bên dưới.' : course.previewMode ? 'Chọn bài giảng để bắt đầu. Bạn có thể quay lại và tiếp tục đúng đoạn đang xem.' : 'Chọn bài xem thử hoặc đăng nhập đúng tài khoản đã kích hoạt để mở nội dung có khóa.'}</p>
+              <p>{course.isClosed && !hasCourseAccess ? 'Khóa học đang tạm đóng. Bạn có thể xem trước lộ trình bên dưới.' : course.previewMode ? 'Chọn bài giảng để bắt đầu. Bạn có thể quay lại và tiếp tục đúng đoạn đang xem.' : hasPreviewLessons ? 'Chọn bài xem thử hoặc đăng nhập đúng tài khoản đã kích hoạt để mở nội dung có khóa.' : 'Học lần lượt theo lộ trình bên dưới. Đăng nhập tài khoản đã kích hoạt khóa học để mở bài giảng.'}</p>
             </div>
 
             {notice && (
@@ -301,6 +310,7 @@ function CourseDetailContent({ course }) {
                 );
               })}
             </div>
+            <CourseResources course={course} allowed={hasCourseAccess} onUnlock={() => { setUnlockMethod('key'); setShowEnrollment(true); }} />
           </section>
 
           <aside className="cd-enrollment" aria-label="Đăng ký khóa học">
@@ -308,7 +318,7 @@ function CourseDetailContent({ course }) {
               <BookOpen size={26} strokeWidth={1.5} />
               <span>{hasCourseAccess ? 'Góc học của bạn' : 'Bắt đầu cùng nhau'}</span>
               <h3>{hasCourseAccess ? 'Mở bài. Hiểu thêm.' : 'Một lộ trình, từng bước nhỏ.'}</h3>
-              <p>{hasCourseAccess ? 'Chọn bài trong lộ trình để bắt đầu hoặc tiếp tục buổi học.' : 'Xem thử bài giảng trước khi chọn khóa học phù hợp với bạn.'}</p>
+              <p>{hasCourseAccess ? 'Chọn bài trong lộ trình để bắt đầu hoặc tiếp tục buổi học.' : hasPreviewLessons ? 'Xem thử bài giảng trước khi chọn khóa học phù hợp với bạn.' : 'Xem nội dung lộ trình. Kích hoạt khóa học để bắt đầu các buổi học.'}</p>
             </div>
 
             <div className="cd-enrollment__body">

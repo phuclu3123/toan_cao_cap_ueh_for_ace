@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Prepare the lazy PDF reader before its first open in development.
+  optimizeDeps: { include: ['pdfjs-dist'] },
   plugins: [react(), {
     name: 'ueh-isolated-dev-cache',
     config(config, { command, isPreview }) {

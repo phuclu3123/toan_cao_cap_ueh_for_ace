@@ -26,7 +26,7 @@ export async function getSellableOffering(courseId, session = null) {
   const saved = await withSession(CourseOffer.findOne({ courseId }), session).lean();
   const accessMode = saved?.accessMode || 'PAID';
   const amount = saved?.amount ?? fallback.amount;
-  return { ...fallback, amount, accessMode, isFree: accessMode === 'FREE', compareAtAmount: saved?.compareAtAmount ?? (courseId === 'tu-hoc-toan-cao-cap' ? 799000 : 0), version: saved?.version || 0, status: saved?.status || (fallback.isClosed ? 'CLOSED' : 'OPEN'), isClosed: saved ? saved.status !== 'OPEN' || (accessMode !== 'FREE' && amount === 0) : Boolean(fallback.isClosed || amount === 0), updatedAt: saved?.updatedAt || null };
+  return { ...fallback, amount, accessMode, isFree: accessMode === 'FREE', compareAtAmount: saved?.compareAtAmount ?? fallback.compareAtAmount ?? (courseId === 'tu-hoc-toan-cao-cap' ? 799000 : 0), version: saved?.version || 0, status: saved?.status || (fallback.isClosed ? 'CLOSED' : 'OPEN'), isClosed: saved ? saved.status !== 'OPEN' || (accessMode !== 'FREE' && amount === 0) : Boolean(fallback.isClosed || amount === 0), updatedAt: saved?.updatedAt || null };
 }
 export function discountAmount(amount, rule) {
   const calculated = rule.type === 'PERCENT' ? Math.floor(amount * rule.value / 100) : rule.value;

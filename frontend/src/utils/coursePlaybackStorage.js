@@ -54,6 +54,8 @@ export function readPlayerPreferences() {
     volume: Number.isFinite(value.volume) ? Math.max(0, Math.min(1, value.volume)) : 1,
     speed: [.5, .75, 1, 1.25, 1.5, 1.75, 2].includes(value.speed) ? value.speed : 1,
     autoNext: value.autoNext === true,
+    captions: value.captions === true,
+    captionLanguage: typeof value.captionLanguage === 'string' && /^[a-zA-Z-]{2,20}$/.test(value.captionLanguage) ? value.captionLanguage : 'auto',
     pauseOnHidden: value.pauseOnHidden !== false
   };
 }

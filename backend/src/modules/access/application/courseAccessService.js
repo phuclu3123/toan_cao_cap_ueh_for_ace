@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 import CourseKey from '../persistence/CourseKey.js';
 import CourseAccessAudit from '../persistence/CourseAccessAudit.js';
 import Enrollment from '../persistence/Enrollment.js';
+import CourseInvitation from '../persistence/CourseInvitation.js';
+import CourseJoinRequest from '../persistence/CourseJoinRequest.js';
 import { findRegisteredAccountByEmail } from '../../identity/index.js';
 import { getCourseOffering } from '../../learning/index.js';
 import { getCourseAccess, grantEnrollment } from './enrollmentService.js';
@@ -33,11 +35,13 @@ async function transaction(work) {
 export async function initializeCourseAccess() {
   indexesReady = false;
   if (mongoose.connection.readyState !== 1) throw fail(503, 'COURSE_ACCESS_UNAVAILABLE', 'MongoDB chưa kết nối.');
-  for (const model of [CourseKey, CourseAccessAudit]) {
+  for (const model of [CourseKey, CourseAccessAudit, CourseInvitation, CourseJoinRequest]) {
     for (const [fields, options] of model.schema.indexes()) await model.collection.createIndex(fields, { ...options, maxTimeMS: 10000 });
   }
   indexesReady = true;
 }
+
+export { transaction as courseAccessTransaction, requireStore as requireCourseAccessStore };
 
 export async function issueCourseKeys(courseId, { count = 1, activateBefore = null }, actor) {
   await requireOffering(courseId);
