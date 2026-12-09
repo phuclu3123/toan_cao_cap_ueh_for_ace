@@ -312,7 +312,6 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
   return (
     <div className={`exam-practice-page exam-docs${theme === 'light' ? ' light-practice' : ''}`}>
       <header className="exam-practice-topbar glass-panel">
-        <StudySessionStatus/>
         <button type="button" className="exam-back-btn" onClick={handleExit}>
           <ArrowLeft size={16} />
           <span>{t.exam.exit}</span>
@@ -323,12 +322,13 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
           <span className="exam-header-title">{exam.title}</span>
         </div>
 
+        <StudySessionStatus/>
         <div className="exam-live-status">
           <div className={`exam-timer ${timeLeft < 600 && !submitted ? 'danger' : ''}`}>
             <Clock size={16} />
             <span>{submitted ? t.exam.submitted : formatTime(timeLeft)}</span>
           </div>
-          {submitted?<Link className="exam-history-toplink" to="/exams#practice-history">Lịch sử lượt làm <ArrowLeft size={14}/></Link>:<button type="button" className="exam-submit-inline" onClick={() => setShowSubmitModal(true)}>
+          {submitted?<Link className="exam-history-toplink" to="/exams#practice-history" aria-label="Lịch sử lượt làm"><span className="exam-history-label-full">Lịch sử lượt làm</span><span className="exam-history-label-short" aria-hidden="true">Lịch sử</span><ArrowLeft size={14}/></Link>:<button type="button" className="exam-submit-inline" onClick={() => setShowSubmitModal(true)}>
             <Send size={14} />
             <span>{t.exam.submit}</span>
           </button>}

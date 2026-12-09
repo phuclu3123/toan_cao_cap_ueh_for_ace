@@ -1,6 +1,9 @@
 ﻿/* UEH TCC reading desk: fluid multi-page canvas with one compact tool rail. */
 .document-workspace { width: calc(100% - 48px); margin: 0 auto; padding: 26px 0 52px; color: var(--text-primary); }
 .document-heading { padding: 0 4px; }
+/* The reading desk owns the viewport while scrolling through a publication. */
+:root .app-container.capsule-route.document-route .header-wrapper { position:relative;top:auto; }
+:root:has(.app-container.document-route) { scroll-padding-top:0; }
 .document-back { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: .8rem; margin-bottom: 18px; }
 .document-title-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .document-title-row > div { min-width: 0; }
@@ -10,20 +13,24 @@
 .document-meta span { display: inline-flex; align-items: center; gap: 7px; }
 .document-download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 7px; background: var(--accent-teal); color: var(--ui-on-accent); font-size: .8rem; font-weight: 650; white-space: nowrap; }
 .pdf-reader { --reader-paper: var(--ui-paper); --reader-ink: var(--ui-ink); --reader-muted: var(--ui-muted); --reader-line: var(--ui-line); background: var(--reader-paper); border: 1px solid var(--reader-line); border-radius: 8px; overflow: hidden; }
-.pdf-toolbar { display: flex; align-items: center; gap: 26px; padding: 10px 16px; border-bottom: 1px solid var(--reader-line); background: var(--reader-paper); color: var(--reader-ink); }
-.pdf-toolbar > div, .pdf-toolbar form { display: flex; align-items: center; gap: 5px; }
-.pdf-toolbar button, .pdf-toolbar a { display: inline-flex; align-items: center; justify-content: center; color: var(--reader-ink); width: 34px; height: 34px; flex-shrink: 0; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
-.pdf-toolbar button:hover, .pdf-toolbar a:hover { background: var(--ui-soft); }
-.pdf-toolbar button:disabled { opacity: .3; cursor: default; }
+.pdf-toolbar { display: flex; flex-wrap:wrap; align-items: center; gap:12px 20px; padding: 10px 16px; border-bottom: 1px solid var(--reader-line); background: var(--reader-paper); color: var(--reader-ink); }
+.pdf-toolbar > :is(.pdf-page-controls,.pdf-display-controls,.pdf-zoom-controls,.pdf-file-controls),.pdf-page-controls form { display: flex; flex-shrink:0; align-items: center; gap: 5px; }
+.pdf-toolbar :where(.pdf-page-controls,.pdf-zoom-controls,.pdf-file-controls) > :is(button,a) { display: inline-flex; align-items: center; justify-content: center; color: var(--reader-ink); width: 34px; height: 34px; flex-shrink: 0; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+.pdf-toolbar :where(.pdf-page-controls,.pdf-zoom-controls,.pdf-file-controls) > :is(button,a):hover { background: var(--ui-soft); }
+.pdf-toolbar :where(.pdf-page-controls,.pdf-zoom-controls,.pdf-file-controls) > button:disabled { opacity: .3; cursor: default; }
+.pdf-toolbar > .study-session-status { flex:none; }
+.pdf-toolbar > .study-session-status .study-session-status__trigger { min-height:34px;padding:6px 9px; }
+.pdf-toolbar > .study-session-status .study-session-status__panel { left:0;right:auto;width:min(340px,calc(100vw - 48px)); }
 .pdf-toolbar :is(button,a,input,select):focus-visible, .pdf-stage:focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
-.pdf-toolbar form { color: var(--reader-muted); font-size: .78rem; white-space: nowrap; }
+.pdf-page-controls form { color: var(--reader-muted); font-size: .78rem; white-space: nowrap; }
 .pdf-page-controls .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.pdf-toolbar input { width: 48px; padding: 6px 4px; border-radius: 5px; text-align: center; color: var(--reader-ink); background: var(--ui-soft); border: 1px solid var(--reader-line); font: inherit; appearance: textfield; }
-.pdf-toolbar input::-webkit-inner-spin-button { appearance: none; }
+.pdf-page-controls input { width: 48px; padding: 6px 4px; border-radius: 5px; text-align: center; color: var(--reader-ink); background: var(--ui-soft); border: 1px solid var(--reader-line); font: inherit; appearance: textfield; }
+.pdf-page-controls input::-webkit-inner-spin-button { appearance: none; }
 .pdf-display-controls { gap: 10px !important; margin-left: auto; }
 .pdf-display-controls label { font-size: .73rem; color: var(--reader-muted); }
 .pdf-display-controls select { font: inherit; font-size: .75rem; padding: 8px 10px; border: 1px solid var(--reader-line); border-radius: 6px; color: var(--reader-ink); background: var(--reader-paper); }
 .pdf-toolbar .pdf-zoom-reset { width: 48px; font-size: .74rem; font-variant-numeric: tabular-nums; }
+.pdf-zoom-controls > .pdf-fit-page { width:auto;gap:6px;padding-inline:8px;font-size:.73rem;white-space:nowrap; }
 .pdf-stage { position: relative; height: calc(100svh - 205px); min-height: 520px; overflow: auto; background: var(--ui-reader-ground); overscroll-behavior: contain; padding: 24px; scrollbar-gutter: stable; }
 .pdf-pages { display: grid; gap: 20px; align-items: start; margin: 0 auto; }
 .pdf-page-tile { min-width: 0; }
@@ -60,7 +67,7 @@
 :root[data-theme='dark'] .pdf-reader { --reader-paper: var(--ui-paper); --reader-ink: var(--ui-ink); --reader-muted: var(--ui-muted); --reader-line: var(--ui-line); }
 :root[data-theme='dark'] .pdf-stage { background: var(--ui-reader-ground); }
 :root[data-theme='dark'] .pdf-page-caption { color: var(--ui-muted); }
-:root[data-theme='dark'] .pdf-toolbar button:hover, :root[data-theme='dark'] .pdf-toolbar a:hover, :root[data-theme='dark'] .pdf-toolbar input { background: var(--ui-soft); }
+:root[data-theme='dark'] .pdf-toolbar :where(.pdf-page-controls,.pdf-zoom-controls,.pdf-file-controls) > :is(button,a):hover,:root[data-theme='dark'] .pdf-page-controls input { background: var(--ui-soft); }
 @media (min-width: 2200px) { .document-workspace { width: calc(100% - 72px); } .document-heading h1 { max-width: none; } }
 @media (max-width: 1050px) { .pdf-toolbar { gap: 12px; } .pdf-display-controls label { display: none; } .document-related > div { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 700px) {

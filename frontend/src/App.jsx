@@ -142,6 +142,7 @@ function Layout() {
   const isCheatsheetPage = location.pathname === '/flashcards/cheatsheet';
   const isGiftPage = location.pathname === '/20-10';
   const isExamPage = location.pathname.startsWith('/exam/');
+  const isDocumentPage = location.pathname.startsWith('/document/');
   const isClassroomPage = location.pathname === '/classroom' || location.pathname.startsWith('/classroom/');
   const isHelpPage = location.pathname === '/huong-dan' || location.pathname.startsWith('/huong-dan/');
 
@@ -157,7 +158,7 @@ function Layout() {
 
   return (
     <CommunityProvider>
-      <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isCheatsheetPage ? ' cheatsheet-route' : ''}`} data-space={routeVisualSpace(location.pathname)}>
+      <div className={`app-container${showHeaderFooter ? ' capsule-route' : ''}${isDocumentPage ? ' document-route' : ''}${isStudyPage ? ' study-route' : ''}${isCommunityPage ? ' community-route' : ''}${isCheatsheetPage ? ' cheatsheet-route' : ''}`} data-space={routeVisualSpace(location.pathname)}>
         {!isClassroomPage && !isHelpPage && !isCheatsheetPage && <div className="route-night-atmosphere" aria-hidden="true"/>}
         <ScrollManager />
         <MotionOrchestrator />
