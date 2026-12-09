@@ -14,6 +14,7 @@ const configuredOwnerEmail = () => normalizeIdentifier(
 // authorization helpers below resolve the environment dynamically so a late
 // dotenv load can never leave production using the development fallback.
 export const OWNER_EMAIL = configuredOwnerEmail();
+export const getOwnerIdentifier = () => configuredOwnerEmail();
 
 export const isOwnerIdentifier = (value) => {
   const ownerEmail = configuredOwnerEmail();

@@ -1,5 +1,10 @@
 import User from '../persistence/User.js';
-import { normalizeIdentifier } from '../domain/roles.js';
+import { normalizeIdentifier, getOwnerIdentifier } from '../domain/roles.js';
+
+export function findOwnerAccount(session = null) {
+  const username = getOwnerIdentifier();
+  return username ? User.findOne({ username }).session(session).lean() : Promise.resolve(null);
+}
 
 // Internal account directory. The identity module owns queries and projections.
 // The caller supplies its existing transaction so grants retain atomic behavior.

@@ -4,24 +4,29 @@ import { getDocument } from 'pdfjs-dist';
 import { ChevronLeft, ChevronRight, Download, Expand, Loader2, Maximize2, Minus, Plus, X } from 'lucide-react';
 import { PdfSheet } from '../documents/PdfReader';
 import { apiFetch, readApiJson } from '../../utils/apiClient';
+import { useStudyActivity } from '../../contexts/StudyActivityContext';
+import StudySessionStatus from './StudySessionStatus';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 import '../../assets/styles/Document.css';
 import '../../assets/styles/CoursePdfPreview.css';
 
 export default function CoursePdfPreview({ course, resource, onResourceChange, onClose }) {
+  useExclusiveOverlay(true,onClose,{kind:'modal'});
   const dialogRef = useRef(null);
   useEffect(() => {
     const dialog = dialogRef.current, trigger = document.activeElement;
-    const overflow = document.body.style.overflow;
-    dialog.showModal(); document.body.style.overflow = 'hidden';
+    const releaseScroll=lockOverlayScroll();
+    dialog.showModal();
     return () => {
-      dialog.close(); document.body.style.overflow = overflow;
+      dialog.close(); releaseScroll();
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
   }, []);
-  return createPortal(<dialog className="course-pdf-preview" ref={dialogRef} aria-labelledby="course-pdf-title" onCancel={event => { event.preventDefault(); onClose(); }}>
+  return createPortal(<dialog className="course-pdf-preview" data-overlay-scope="course-pdf" ref={dialogRef} aria-labelledby="course-pdf-title" onCancel={event => { event.preventDefault(); onClose(); }}>
     <header className="course-pdf-heading">
       <div><span>{course.title} · Tài liệu học tập</span><h2 id="course-pdf-title">{resource.title}</h2></div>
       <label className="course-pdf-file-picker"><span className="sr-only">Chọn tài liệu</span><select value={resource.id} onChange={event => onResourceChange(course.resources.find(item => item.id === event.target.value))}>{course.resources.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+      <StudySessionStatus/>
       <button type="button" className="course-pdf-glass course-pdf-close" aria-label="Đóng tài liệu" title="Đóng · Esc" onClick={onClose}><X size={22}/></button>
     </header>
     <PdfDocument key={resource.id} courseId={course.id} resource={resource} dialogRef={dialogRef}/>
@@ -36,6 +41,7 @@ function PdfDocument({ courseId, resource, dialogRef }) {
   const [size, setSize] = useState({ width: 800, height: 600 }), [aspect, setAspect] = useState(1.414);
   const [notice, setNotice] = useState('');
   const pdf = source?.pdf;
+  useStudyActivity({kind:'document',courseId,resourceId:resource.id,active:Boolean(pdf) && !error});
   const columns = Math.min(layout, Math.max(1, Math.floor((size.width - 40) / 300)));
   const gap = size.width < 700 ? 12 : 24;
   const baseWidth = Math.max(120, (size.width - (size.width > 700 ? 112 : 24) - gap * (columns - 1)) / columns);

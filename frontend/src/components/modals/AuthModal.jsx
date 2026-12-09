@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 import TurnstileWidget from '../TurnstileWidget';
 import OtpCodeInput from './OtpCodeInput';
 import {
@@ -91,6 +92,7 @@ export default function AuthModal({
   handleSendOtp: propHandleSendOtp,
   handleVerifyOtp: propHandleVerifyOtp
 }) {
+  useExclusiveOverlay(showLoginModal,()=>setShowLoginModal(false),{kind:'modal'});
   const panelRef = useRef(null);
   const turnstileRef = useRef(null);
   const protectedSubmitRef = useRef(false);
@@ -434,8 +436,7 @@ export default function AuthModal({
     if (!showLoginModal) return undefined;
 
     previouslyFocusedRef.current = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll=lockOverlayScroll();
 
     const focusInitialControl = () => {
       const panel = panelRef.current;
@@ -475,7 +476,7 @@ export default function AuthModal({
     return () => {
       window.cancelAnimationFrame(focusFrame);
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       const previousControl = previouslyFocusedRef.current;
       if (previousControl && document.contains(previousControl)) {
         window.requestAnimationFrame(() => previousControl.focus({ preventScroll: true }));

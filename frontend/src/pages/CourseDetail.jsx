@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, Clock3, Eye, FileText, FolderOpen, GraduationCap, Library, Loader2, LockKeyhole, Play, RefreshCw, ShieldCheck, Users, Video
 } from 'lucide-react';
@@ -34,6 +34,7 @@ export default function CourseDetail() {
 }
 
 function CourseDetailContent({ course }) {
+  const location = useLocation();
   const { playLesson } = useGlobalPlayer();
   const { currentUser, loading: authLoading, syncUserFromBackend } = useAuth();
   const [isAdmin, setIsAdmin] = useState(false);
@@ -51,6 +52,7 @@ function CourseDetailContent({ course }) {
   const accessRequestIdRef = useRef(0);
   const accessIdentityRef = useRef(null);
   const lessonRequestIdRef = useRef(0);
+  const notificationLessonRef = useRef(null);
 
   const allLessons = useMemo(
     () => course.chapters.flatMap((chapter) => chapter.lessons || []),
@@ -104,6 +106,17 @@ function CourseDetailContent({ course }) {
     const initialCheck = window.setTimeout(refreshCourseAccess, 0);
     return () => window.clearTimeout(initialCheck);
   }, [refreshCourseAccess]);
+
+  useEffect(() => {
+    if (authLoading || accessLoading) return;
+    const lessonId = new URLSearchParams(location.search).get('lesson');
+    const lesson = allLessons.find(item => item.id === lessonId);
+    if (!lesson) return;
+    const key = `${location.key}:${lessonId}:${userId}`;
+    if (notificationLessonRef.current === key) return;
+    notificationLessonRef.current = key;
+    playLesson(course,lesson,allLessons,courseTone,{accessAllowed:hasCourseAccess});
+  },[location.key,location.search,userId,authLoading,accessLoading,allLessons,course,courseTone,hasCourseAccess,playLesson]);
 
   useEffect(() => {
     const handleChanged = (event) => { if (!event.detail?.courseId || event.detail.courseId === course.id) refreshCourseAccess(); };

@@ -81,6 +81,10 @@ export function AuthProvider({ children }) {
   }, [commitUser]);
 
   const logout = useCallback(async () => {
+    const pending=[];
+    window.dispatchEvent(new CustomEvent('ueh-tcc-before-logout',{detail:{waitUntil:work=>{if(work)pending.push(Promise.resolve(work));}}}));
+    await Promise.allSettled(pending);
+    try {
     if (isFirebaseConfigured && auth) {
       await firebaseSignOut(auth);
     }
@@ -91,6 +95,10 @@ export function AuthProvider({ children }) {
     safeLocalStorage.removeItem('ueh_tcc_user');
     safeLocalStorage.removeItem('ueh_tcc_cached_user');
     window.dispatchEvent(new Event('ueh-tcc-session-changed'));
+    } catch(error) {
+      window.dispatchEvent(new Event('ueh-tcc-logout-failed'));
+      throw error;
+    }
   }, [setCurrentUser]);
 
   useEffect(() => {

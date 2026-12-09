@@ -5,6 +5,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { apiFetch, readApiJson } from '../../utils/apiClient';
 import { notifyCourseAccessChanged, redeemCourseKey } from '../../services/courseAccessService';
 import CourseEnrollmentModal from './CourseEnrollmentModal';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 import '../../assets/styles/CourseUnlock.css';
 
 export default function CourseUnlockModal({ isOpen, course, onClose, onUnlocked, lessonTitle, initialMethod = 'payment' }) {
@@ -25,6 +26,7 @@ function UnlockFlow({ course, onClose, onUnlocked, lessonTitle, initialMethod })
   return <UnlockChoices course={course} onClose={onClose} onUnlocked={handleSuccess} onPayment={() => setMode('payment')} lessonTitle={lessonTitle} initialMethod={initialMethod} />;
 }
 function UnlockChoices({ course, onClose, onUnlocked, onPayment, lessonTitle, initialMethod }) {
+  useExclusiveOverlay(true,onClose,{kind:'modal'});
   const { currentUser, loading, sessionError, syncUserFromBackend } = useAuth();
   const [method, setMethod] = useState(course.isClosed ? 'key' : initialMethod);
   const [key, setKey] = useState('');
@@ -43,8 +45,7 @@ function UnlockChoices({ course, onClose, onUnlocked, onPayment, lessonTitle, in
   useEffect(() => {
     liveRef.current = true;
     const previous = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll=lockOverlayScroll();
     dialogRef.current?.focus({ preventScroll: true });
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') { event.stopImmediatePropagation(); if (!busyRef.current) closeRef.current(); }
@@ -55,7 +56,7 @@ function UnlockChoices({ course, onClose, onUnlocked, onPayment, lessonTitle, in
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     };
     document.addEventListener('keydown', handleKeyDown, true);
-    return () => { liveRef.current = false; document.body.style.overflow = overflow; document.removeEventListener('keydown', handleKeyDown, true); if (previous?.isConnected) previous.focus?.({ preventScroll: true }); };
+    return () => { liveRef.current = false; releaseScroll(); document.removeEventListener('keydown', handleKeyDown, true); if (previous?.isConnected) previous.focus?.({ preventScroll: true }); };
   }, []);
   useEffect(() => {
     if (loading) return;

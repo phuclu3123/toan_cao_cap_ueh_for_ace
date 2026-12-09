@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertCircle, Captions, Check, ChevronDown, ExternalLink, ListVideo, Loader2, LockKeyhole, Maximize2, Minimize2, Monitor, Pause, Play, RotateCcw, RotateCw, Settings2, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
+import { AlertCircle, Captions, Check, ChevronDown, ExternalLink, Heart, ListVideo, Loader2, LockKeyhole, Maximize2, Minimize2, Monitor, Pause, Play, RotateCcw, RotateCw, Settings2, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { useGlobalPlayer } from '../../contexts/GlobalPlayerContext';
 import CourseUnlockModal from '../modals/CourseUnlockModal';
+import LessonDiscussion from './LessonDiscussion';
+import StudySessionStatus from './StudySessionStatus';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
+import { useStudyActivity } from '../../contexts/StudyActivityContext';
 import { getCourseById } from '../../data/coursesData';
 import { formatPlaybackTime as formatTime, getMediaKey, getPlaybackOwner, readPlaybackProgress, readPlayerPreferences, savePlaybackProgress, savePlayerPreferences } from '../../utils/coursePlaybackStorage';
 import { describeYouTubeError, loadYouTubePlayerAPI } from '../../utils/youtubePlayer';
@@ -27,6 +31,7 @@ export default function LearningPlayer() {
 
 function LessonViewer({ state }) {
   const { activeLesson: lesson, courseId, course, allLessons, isMinimized, customPos, closePlayer, toggleMinimize, setCustomPos, loadingNext, playerNotice, playNextLesson, playLesson } = state;
+  useExclusiveOverlay(!isMinimized,state.minimizePlayer,{kind:'modal'});
   const [owner] = useState(getPlaybackOwner);
   const [saved] = useState(() => readPlaybackProgress(owner, courseId, lesson));
   const [preferences, setPreferences] = useState(readPlayerPreferences);
@@ -39,6 +44,7 @@ function LessonViewer({ state }) {
   const [ended, setEnded] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [engagement, setEngagement] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [captionTracks, setCaptionTracks] = useState([]);
   const [captionControlAvailable, setCaptionControlAvailable] = useState(true);
@@ -54,6 +60,7 @@ function LessonViewer({ state }) {
   const youtubeRef = useRef(null);
   const settingsRef = useRef(null);
   const dragRef = useRef(null);
+  const backdropPressRef = useRef(null);
   const hasStartedRef = useRef(false);
   const nextBusyRef = useRef(false);
   const sampleRef = useRef({ time: 0, duration: 0 });
@@ -63,6 +70,7 @@ function LessonViewer({ state }) {
   const feedbackTimeoutRef = useRef(null);
   const youtube = lesson.media?.provider === 'youtube';
   const video = lesson.type === 'video';
+  useStudyActivity({kind:'video',courseId,resourceId:lesson.id,active:video && playing && !buffering && !resumePending && !error});
   const localInteractionGuard = import.meta.env.DEV && youtube;
   const activeIndex = allLessons.findIndex((item) => item.id === lesson.id);
   const nextLesson = allLessons[activeIndex + 1];
@@ -308,14 +316,14 @@ function LessonViewer({ state }) {
   useEffect(() => {
     if (isMinimized) return;
     const previous = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll=lockOverlayScroll();
     dialogRef.current?.focus({ preventScroll: true });
-    return () => { document.body.style.overflow = overflow; if (previous?.isConnected) previous.focus?.({ preventScroll: true }); };
+    return () => { releaseScroll(); if (previous?.isConnected) previous.focus?.({ preventScroll: true }); };
   }, [isMinimized]);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
+      if (event.defaultPrevented) return;
       if (event.key === 'Escape') {
         if (settingsOpen) setSettingsOpen(false);
         else if (playlistOpen) setPlaylistOpen(false);
@@ -323,7 +331,7 @@ function LessonViewer({ state }) {
         return;
       }
       if (event.key === 'Tab' && !isMinimized) {
-        const elements = [...dialogRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href], iframe, [tabindex="0"]')].filter((node) => node.getClientRects().length);
+        const elements = [...dialogRef.current.querySelectorAll('button:not(:disabled):not([tabindex="-1"]), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href], iframe, [tabindex="0"]')].filter((node) => node.getClientRects().length);
         const first = elements[0], last = elements.at(-1);
         if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last?.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -396,12 +404,27 @@ function LessonViewer({ state }) {
   const controlsDisabled = !ready || Boolean(error) || resumePending;
   const progress = duration > 0 ? Math.min(100, time / duration * 100) : 0;
 
-  return <div className={`learning-player-backdrop ${isMinimized ? 'is-mini' : ''} ${theater ? 'is-theater' : ''}`} onPointerDown={(event) => { if (event.target === event.currentTarget && !isMinimized) closePlayer(); }}>
-    <section className={`learning-player ${isMinimized ? 'is-mini' : ''}`} ref={dialogRef} role="dialog" aria-modal={!isMinimized} aria-labelledby="learning-player-title" tabIndex={-1}
+  return <div className={`learning-player-backdrop ${video ? 'has-discussion' : ''} ${isMinimized ? 'is-mini' : ''} ${theater ? 'is-theater' : ''}`}
+    onPointerDown={event => {
+      backdropPressRef.current = null;
+      if (event.target !== event.currentTarget || isMinimized || event.button !== 0) return;
+      const element = event.currentTarget, bounds = element.getBoundingClientRect();
+      // Native scrollbar presses also target the backdrop; they are never dismissals.
+      const scrollbarWidth = element.scrollHeight > element.clientHeight ? Math.max(16, element.offsetWidth - element.clientWidth) : 0;
+      if (event.clientX >= bounds.right - scrollbarWidth || event.clientY >= bounds.top + element.clientHeight) return;
+      backdropPressRef.current = { x:event.clientX, y:event.clientY, scrollTop:element.scrollTop };
+    }} onPointerUp={event => {
+      const press = backdropPressRef.current; backdropPressRef.current = null;
+      if (press && event.target === event.currentTarget && Math.abs(event.clientX - press.x) < 5 && Math.abs(event.clientY - press.y) < 5 && Math.abs(event.currentTarget.scrollTop - press.scrollTop) < 2) closePlayer();
+    }} onPointerCancel={() => { backdropPressRef.current = null; }}>
+    <section className={`learning-player ${video ? 'has-discussion' : ''} ${isMinimized ? 'is-mini' : ''}`} data-overlay-scope="lesson-player" ref={dialogRef} role="dialog" aria-modal={!isMinimized} aria-labelledby="learning-player-title" tabIndex={-1}
       style={isMinimized && customPos ? { left: customPos.x, top: customPos.y, right: 'auto', bottom: 'auto' } : undefined}>
+      <div className="learning-player__scroll">
+      <div className="learning-player__video-panel">
       <header className="learning-player__header" onPointerDown={handleDragStart} onPointerMove={handleDragMove} onPointerUp={() => { dragRef.current = null; }} onPointerCancel={() => { dragRef.current = null; }} onLostPointerCapture={() => { dragRef.current = null; }}>
-        <div className="learning-player__heading"><span>Bài {String(activeIndex + 1).padStart(2, '0')} / {allLessons.length}</span><h2 id="learning-player-title">{lesson.title}</h2></div>
+        <div className="learning-player__heading"><span>Bài {String(activeIndex + 1).padStart(2, '0')} / {allLessons.length}</span><div className="learning-player__title-line"><h2 id="learning-player-title">{lesson.title}</h2>{video && <span className="learning-player__title-hearts" aria-label={engagement ? `${engagement.heartCount.toLocaleString('vi-VN')} lượt tim` : 'Đang tải lượt tim'} title="Lượt tim trên M4A"><Heart size={14} fill={engagement?.liked ? 'currentColor' : 'none'}/>{engagement ? engagement.heartCount.toLocaleString('vi-VN') : '—'}</span>}</div></div>
         <div className="learning-player__header-actions">
+          {!isMinimized && <StudySessionStatus/>}
           {!isMinimized && video && <button type="button" className="learning-icon-button learning-theater-button" aria-label="Chế độ tập trung" aria-pressed={theater} title="Chế độ tập trung" onClick={() => setTheater((value) => !value)}><Monitor size={19} /></button>}
           {video && <button type="button" className="learning-icon-button" aria-label={isMinimized ? 'Mở rộng trình phát' : 'Thu nhỏ trình phát'} title={isMinimized ? 'Mở rộng' : 'Cửa sổ nhỏ'} onClick={toggleMinimize}>{isMinimized ? <Maximize2 size={18} /> : <Minimize2 size={18} />}</button>}
           <button type="button" className="learning-icon-button" aria-label="Đóng bài học" title="Đóng · Esc" onClick={closePlayer}><X size={20} /></button>
@@ -489,6 +512,13 @@ function LessonViewer({ state }) {
             {item.isLocked && !state.courseAccessAllowed ? <LockKeyhole size={16} aria-label="Bài học đã khóa" /> : item.id === lesson.id && <Check size={16} />}
           </button>)}</div>
         </aside>}
+      </div>
+      </div>
+      {video && <LessonDiscussion courseId={courseId} lessonId={lesson.id} onSummary={setEngagement} playing={playing && !buffering && !resumePending && !error} time={time} duration={duration} onSeek={seconds => {
+        handleSeek(seconds);
+        const scroller = dialogRef.current?.closest('.learning-player-backdrop');
+        scroller?.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }}/>}
       </div>
     </section>
   </div>;

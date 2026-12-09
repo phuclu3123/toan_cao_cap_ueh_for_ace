@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
+import useExclusiveOverlay from '../hooks/useExclusiveOverlay';
 import '../assets/styles/ThemeControl.css';
 
 const modes = [
@@ -18,6 +19,7 @@ export default function ThemeControl({ theme, preference, onChange, mobile = fal
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
   const menuId = useId();
+  useExclusiveOverlay(open,()=>setOpen(false),{hostRef:triggerRef});
   const Icon = preference === 'system' ? Monitor : theme === 'dark' ? Moon : Sun;
 
   useLayoutEffect(() => {
@@ -69,7 +71,7 @@ export default function ThemeControl({ theme, preference, onChange, mobile = fal
   };
 
   const menu = open && <div ref={menuRef} id={menuId} role="menu" aria-label={heading}
-    className={`theme-menu${mobile ? ' is-mobile' : ''}`} style={mobile ? undefined : position}
+    className={`theme-menu overlay-popover-active${mobile ? ' is-mobile' : ''}`} style={mobile ? undefined : position}
     onKeyDown={handleKeys}>
     <div className="theme-menu-heading">{heading}</div>
     {modes.map(({ value, Icon: ModeIcon }) => <button key={value} type="button" role="menuitemradio"

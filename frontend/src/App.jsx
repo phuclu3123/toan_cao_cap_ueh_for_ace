@@ -15,6 +15,8 @@ import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import SiteAnnouncement from './components/layout/SiteAnnouncement';
 import ContactLauncher from './components/layout/ContactLauncher';
+import StudySessionStatus from './components/learning/StudySessionStatus';
+import StudyExamDock from './components/learning/StudyExamDock';
 import GuideWelcome from './features/help/GuideWelcome';
 import ScrollManager from './components/layout/ScrollManager';
 import AppBootLifecycle from './components/layout/AppBootLifecycle';
@@ -24,6 +26,7 @@ import BrandLoader from './components/ui/BrandLoader';
 import { GlobalPlayerProvider } from './contexts/GlobalPlayerContext';
 import GlobalPlayer from './components/GlobalPlayer';
 import { AuthProvider } from './contexts/AuthContext';
+import { StudyActivityProvider } from './contexts/StudyActivityContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import { CheckoutSessionProvider } from './contexts/CheckoutSessionContext';
 import CheckoutSessionDock from './components/CheckoutSessionDock';
@@ -167,6 +170,8 @@ function Layout() {
         {!isCheatsheetPage && <GlobalPlayer />}
         {!isCheatsheetPage && <CheckoutSessionDock />}
         {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <ContactLauncher />}
+        {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <StudySessionStatus compact floating/>}
+        {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <StudyExamDock/>}
         {showHeaderFooter && !isClassroomPage && !isHelpPage && !isStudyPage && <Footer />}
         {(showHeaderFooter || isExamPage) && <CookieConsent settingsOnly={isExamPage} />}
         {showHeaderFooter && <GuideWelcome />}
@@ -412,6 +417,7 @@ export default function App() {
       <AppBootLifecycle />
       <ThemeContext.Provider value={themeSettings}>
         <AuthProvider>
+          <StudyActivityProvider>
           <NotificationProvider>
             <CheckoutSessionProvider>
             <GoogleIdentityBoundary>
@@ -421,6 +427,7 @@ export default function App() {
             </GoogleIdentityBoundary>
             </CheckoutSessionProvider>
           </NotificationProvider>
+          </StudyActivityProvider>
         </AuthProvider>
       </ThemeContext.Provider>
     </LanguageContext.Provider>

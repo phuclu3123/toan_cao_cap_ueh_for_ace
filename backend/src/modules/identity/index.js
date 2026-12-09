@@ -5,3 +5,4 @@ export { hasOwnerRole, isOwnerIdentifier, normalizeIdentifier } from './domain/r
 export { optionalAuth, requireAuth } from './http/requireAuth.js';
 export { resolveSessionUser } from './application/sessionService.js';
 export { findRegisteredAccountByEmail, findPublicAccountsByAliases, findPublicAccountByAliases } from './application/accountDirectory.js';
+export { findOwnerAccount } from './application/accountDirectory.js';

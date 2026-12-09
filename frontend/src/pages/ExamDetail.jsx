@@ -26,6 +26,8 @@ import MathRenderer from '../components/MathRenderer';
 import NotFoundPage from './NotFoundPage';
 import { useAuth } from '../contexts/AuthContext';
 import PracticeHistory from '../features/exam-history/PracticeHistory';
+import { useStudyActivity } from '../contexts/StudyActivityContext';
+import StudySessionStatus from '../components/learning/StudySessionStatus';
 import { attemptTime, historyOwner, loadPracticeAttempt, localPracticeHistory, persistPracticeAttempt, watchPracticeHistory } from '../features/exam-history/history';
 import { openCookieSettings } from '../utils/cookieConsent';
 import { practiceExamRevision } from '../../../shared/practiceExamRevision.mjs';
@@ -128,6 +130,7 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
   const [flaggedQuestions, setFlaggedQuestions] = useState(reviewAttempt?.flaggedQuestions||[]);
   const [timeLeft, setTimeLeft] = useState(Math.max(0,durationSeconds-(reviewAttempt?.elapsedSeconds||0)));
   const [submitted, setSubmitted] = useState(Boolean(reviewAttempt));
+  useStudyActivity({kind:'practice',resourceId:exam.id,active:!submitted});
   const [submitReason, setSubmitReason] = useState(reviewAttempt?.reason||'');
   const [saveStatus,setSaveStatus]=useState('');
   const [archive] = useState(()=>({id:crypto.randomUUID(),startedAt:new Date().toISOString(),saved:Boolean(reviewAttempt)}));
@@ -220,7 +223,7 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
       flaggedQuestions:[...flaggedQuestions],score:result.score,correctCount:result.correctCount,
       answeredCount:result.answeredCount,total:questions.length,snapshot:exam,revision:practiceExamRevision(exam)};
     saveArchivedAttempt();
-  },[answers,currentUser,durationSeconds,exam,flaggedQuestions,questions.length,result,saveArchivedAttempt]);
+  },[answers,durationSeconds,exam,flaggedQuestions,questions.length,result,saveArchivedAttempt]);
 
   useEffect(() => {
     if (submitted) return undefined;
@@ -309,6 +312,7 @@ function ExamDetailContent({ exam, reviewAttempt=null }) {
   return (
     <div className={`exam-practice-page exam-docs${theme === 'light' ? ' light-practice' : ''}`}>
       <header className="exam-practice-topbar glass-panel">
+        <StudySessionStatus/>
         <button type="button" className="exam-back-btn" onClick={handleExit}>
           <ArrowLeft size={16} />
           <span>{t.exam.exit}</span>

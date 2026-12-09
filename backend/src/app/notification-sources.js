@@ -79,9 +79,17 @@ export const notificationSources=[
       {...toEvent(`payment:${payment.orderCode}:admin-alert`,'payment_access_alert',admin,{...payload,link:'/notifications/admin'}),email:adminEmail(),web:Boolean(admin)}];
   },{field:'verifiedPaidAt',delay:120000,select:'orderCode userId courseId verifiedPaidAmount verifiedPaidAt'}),
   source('access',CourseAccessAudit,async audit=>{
-    const kind={REDEEM:'enrollment_granted',GRANT:'enrollment_granted',RESTORE:'enrollment_restored',REVOKE:'enrollment_revoked'}[audit.action];if(!kind) return [];
+    const kind={REDEEM:'enrollment_granted',GRANT:'enrollment_granted',APPROVE_REQUEST:'enrollment_granted',RESTORE:'enrollment_restored',REVOKE:'enrollment_revoked'}[audit.action];if(!kind) return [];
     const user=await account(audit.userId);if(!user) return [];
     return [toEvent(`access:${audit._id}`,kind,user,{...coursePayload(audit.courseId),source:audit.action==='REDEEM'?'KEY':'ADMIN',reason:audit.reason,occurredAt:audit.createdAt})];
+  },{field:'createdAt'}),
+  // Separate cursor recovers approvals skipped by the older access projector.
+  // The same event key keeps this idempotent with the regular access source.
+  source('approvedCourseAccess',CourseAccessAudit,async audit=>{
+    if(audit.action!=='APPROVE_REQUEST') return [];
+    if(!await Enrollment.exists({userId:audit.userId,courseId:audit.courseId,status:'ACTIVE'})) return [];
+    const user=await account(audit.userId);if(!user) return [];
+    return [toEvent(`access:${audit._id}`,'enrollment_granted',user,{...coursePayload(audit.courseId),source:'ADMIN',occurredAt:audit.createdAt})];
   },{field:'createdAt'}),
   source('support',SupportPayment,async payment=>{
     if(payment.status!=='PAID' || (!payment.userId && !payment.receiptEmail)) return [];
@@ -117,6 +125,10 @@ export const notificationSources=[
 ];
 
 export async function validateNotificationDelivery(job) {
+  if(['enrollment_granted','enrollment_restored','enrollment_revoked'].includes(job.kind)) {
+    const access=await Enrollment.findOne({userId:job.recipientId,courseId:job.payload.courseId}).select('status').lean();
+    return access?.status===(job.kind==='enrollment_revoked'?'REVOKED':'ACTIVE');
+  }
   if(!['payment_pending_access','payment_access_alert','payment_closed'].includes(job.kind)) return true;
   const payment=await Payment.findOne({orderCode:job.payload.orderCode}).select('status verifiedPaidAt userId courseId').lean();
   if(!payment) return false;

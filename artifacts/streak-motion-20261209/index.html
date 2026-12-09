@@ -1,0 +1,249 @@
+<!doctype html><html lang="vi" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M4A · Hai mẫu dập lửa streak</title><style>
+:root{--ui-paper:#fffdf9;--ui-ink:#262621;--ui-muted:#74746b;--ui-line:#e5e2d9;--font-body:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--ui-paper);color:var(--ui-ink);font-family:system-ui,sans-serif}main{max-width:1080px;margin:56px auto;padding:0 28px}header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.035em;line-height:1.3;margin:12px 0 16px}p{line-height:1.7;color:var(--ui-muted)}header>div>span{font-size:11px;letter-spacing:.13em;color:#a05b39}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.samples{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.sample{padding:28px;border:1px solid var(--ui-line);border-radius:20px;background:#fffefa}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 8px}.sample p{font-size:13px;margin:0}.stage{height:320px;padding-top:24px;display:grid;place-items:center}.stage>.study-session-status{transform:scale(2.4)}body.is-actual .stage>.study-session-status{transform:scale(1)}button{min-height:44px;padding:10px 16px;border:1px solid var(--ui-line);border-radius:10px;background:transparent;color:var(--ui-ink);cursor:pointer;font:inherit;font-size:13px}.replay{width:100%;background:#f4eee5;border-color:transparent;color:#74452d}button:hover{background:#eee5d8}button:focus-visible{outline:2px solid #b96032;outline-offset:3px}button[aria-pressed=true]{border-color:#b96032;color:#a05b39}footer{margin-top:24px;color:var(--ui-muted);font-size:12px;line-height:1.8}:root[data-theme=dark]{--ui-paper:#181a18;--ui-ink:#eeeae0;--ui-muted:#a8ada3;--ui-line:#353b34}:root[data-theme=dark] .sample{background:#1e231e}:root[data-theme=dark] .replay{background:#333128;color:#e9ba8f}:root[data-theme=dark] button:hover{background:#3c3c31}@media(max-width:650px){main{margin-top:30px;padding:0 18px}header{gap:8px}header>button{white-space:nowrap}.samples{grid-template-columns:1fr}.sample{padding:22px}.stage{height:300px}}
+.study-session-status { --study-red:#bf302d;--study-pale:#fff1ef; position:relative; color:var(--ui-ink,#191918); font-size:12px; }
+:root[data-theme='dark'] .study-session-status { --study-red:#ff8d84;--study-pale:#2c1918; }
+.study-session-status__trigger { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 10px; border:1px solid var(--ui-line,#ddd); border-radius:0; color:inherit; background:var(--ui-paper,#fff); font:inherit; cursor:pointer; white-space:nowrap; }
+.study-session-status__trigger strong { font-weight:600; font-variant-numeric:tabular-nums; }
+.study-session-status__label { color:var(--ui-muted,#666); font-size:11px; }
+.study-session-status__divider { height:15px; width:1px; background:var(--ui-line,#ddd); margin-inline:3px; }
+.study-session-status__panel { position:absolute; top:calc(100% + 10px); right:0; z-index:12; width:min(340px,calc(100vw - 32px)); max-height:calc(100dvh - 140px); overflow-y:auto; overscroll-behavior:contain; padding:24px; border:1px solid var(--ui-line,#ddd); border-top:3px solid var(--study-red); background:var(--ui-paper,#fff); box-shadow:0 14px 40px #0002; color:var(--ui-ink,#191918); text-align:left; font:400 13px/1.7 var(--font-body,inherit); }
+.study-session-status__panel header { display:block; margin-bottom:22px; }
+.study-session-status__panel header > span { display:block; color:var(--ui-muted,#666); font-size:11px; letter-spacing:.08em; }
+.study-session-status__panel header > strong { display:block; margin-top:6px; font-size:36px; line-height:1.4; font-weight:600; color:var(--study-red); }
+.study-session-status__panel header small { font-size:13px; font-weight:400; color:var(--ui-muted,#666); }
+.study-session-status__today { display:flex; justify-content:space-between; gap:12px; font-size:12px; }
+.study-session-status__today strong { white-space:nowrap; font-size:11px; font-variant-numeric:tabular-nums; }
+.study-session-status__panel progress { display:block; width:100%; height:4px; margin:10px 0 18px; border:0; accent-color:var(--ui-ink,#191918); background:var(--ui-soft,#eee); }
+.study-session-status__panel progress::-webkit-progress-bar { background:var(--ui-soft,#eee); }
+.study-session-status__panel progress::-webkit-progress-value { background:var(--study-red); }
+.study-session-status__panel progress::-moz-progress-bar { background:var(--study-red); }
+.study-session-status__panel p { margin:0 0 18px; color:var(--ui-muted,#666); font-size:12px; line-height:1.8; }
+.study-session-status__milestones { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+.study-session-status__milestones span { display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:30px; min-width:40px; padding:4px 7px; font-size:11px; color:var(--ui-muted,#666); border:1px solid var(--ui-line,#ddd); }
+.study-session-status__milestones span.is-earned { background:var(--study-red); color:var(--ui-paper,#fff); border-color:var(--study-red); }
+.study-week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:20px 0 24px; }
+.study-week > div { text-align:center; }
+.study-week > div > span:first-child { display:block; margin-bottom:6px; font-size:10px; color:var(--ui-muted); }
+.study-week > div > span:last-child { display:grid; place-items:center; height:32px; background:var(--ui-soft); font-size:11px; border:1px solid transparent; }
+.study-week .is-today > span:last-child { border-color:var(--study-red); color:var(--study-red); background:var(--study-pale); }
+.study-week .is-complete > span:last-child { color:var(--ui-paper); background:var(--study-red); }
+:root[data-theme] .study-session-status.is-floating { position:fixed; right:24px; bottom:96px; z-index:100050; }
+:root[data-theme] .study-session-status.is-floating .study-session-status__trigger { position:relative;isolation:isolate;display:flex; flex-direction:column; gap:0; width:54px; height:62px; padding:7px; border-radius:28px; background:#f3e9de; color:#815237; border:1px solid #d8bfa7; box-shadow:0 6px 20px #81523718; font-size:11px; }
+.study-session-status.is-floating .study-session-status__panel { box-sizing:border-box; top:auto; bottom:calc(100% + 12px); max-height:calc(100dvh - 196px); }
+.study-session-status.is-floating .study-session-status__trigger::before { content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:#bf302d;opacity:0;pointer-events:none; }
+:root[data-theme] .study-session-status.is-floating.is-lit .study-session-status__trigger { color:#fff;border-color:#bf302d; }
+.study-session-status.is-floating.is-lit .study-session-status__trigger::before { opacity:1; }
+:root[data-theme='dark'] .study-session-status.is-floating:not(.is-lit) .study-session-status__trigger { background:#33271f;color:#e9ba8f;border-color:#6a4b34; }
+.study-streak-flame { position:relative;display:inline-block;flex:none;width:var(--flame-size,18px);height:var(--flame-size,18px);transform-origin:50% 85%; }
+.study-streak-flame > svg { position:absolute;inset:0;width:100%;height:100%; }
+.study-streak-flame__outline { transform:translateY(2px);transform-origin:50% 90%; }
+.study-streak-flame__sleep-body { fill:#efa45a;stroke:#c66c2d;stroke-width:1.15; }
+.study-streak-flame__sleep-face { stroke:#733b1c; }
+:root[data-theme='dark'] .study-streak-flame__sleep-body { fill:#e39b50;stroke:#ffc47d; }
+:root[data-theme='dark'] .study-streak-flame__sleep-face { stroke:#613316; }
+.study-streak-flame__filled { opacity:0; }
+.study-streak-flame__ember { opacity:0;color:#bf302d;transform-origin:50% 90%; }
+.study-streak-flame > .study-streak-loss { inset:auto;width:calc(var(--flame-size)*3.333);height:calc(var(--flame-size)*3.333);left:calc(var(--flame-size)*-1.333);top:calc(var(--flame-size)*-1.75);opacity:0;pointer-events:none;overflow:visible; }
+.study-streak-loss__can { transform-origin:22px 24px; }
+.study-streak-loss__person { transform-origin:12px 62px; }
+.study-streak-loss__cheek { transform-box:fill-box;transform-origin:center; }
+.study-streak-flame__live-body,.study-streak-flame__core { transform-origin:13px 27px; }
+.study-streak-loss__ripple { opacity:0;transform-origin:44px 60px; }
+.study-streak-loss [data-streak-splash] { opacity:0; }
+.study-streak-loss [data-streak-wind] { transform-origin:28px 46px; }
+.study-streak-loss [data-streak-drop],.study-streak-loss [data-streak-wind] { opacity:0; }
+.study-streak-flame > .study-streak-loss__steam { opacity:0;color:var(--ui-muted,#888); }
+.is-lit > .study-session-status__trigger .study-streak-flame__filled { opacity:1; }
+.is-lit > .study-session-status__trigger .study-streak-flame__outline { opacity:0; }
+.study-session-status:not(.is-floating).is-lit > .study-session-status__trigger .study-streak-flame { color:var(--study-red); }
+.study-session-status__panel .study-session-status__restart { margin:14px 0 0; }
+.study-exam { margin-top:24px; padding-top:22px; border-top:1px solid var(--ui-line); }
+.study-exam__heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.study-exam__heading h4 { display:flex; align-items:center; gap:8px; margin:0; font-size:14px; font-weight:600; color:inherit; }
+.study-exam button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:32px; min-width:30px; padding:5px 7px; border:1px solid var(--ui-line); border-radius:0; color:inherit; background:var(--ui-paper); font:inherit; font-size:11px; cursor:pointer; }
+.study-exam button:disabled { cursor:not-allowed; opacity:.6; }
+.study-exam h5 { margin:0 0 14px; color:var(--study-red); font-size:14px; font-weight:500; overflow-wrap:anywhere; }
+.study-exam__countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-bottom:12px; }
+.study-exam__countdown > div { padding:12px 3px 9px; background:var(--study-pale); text-align:center; }
+.study-exam__countdown strong { display:block; font-size:23px; line-height:1.3; font-weight:500; color:var(--study-red); font-variant-numeric:tabular-nums; }
+.study-exam__countdown span { font-size:9px; letter-spacing:.06em; color:var(--ui-muted); }
+.study-exam .study-exam__date { margin:0 0 14px; font-size:10px; }
+.study-exam__list > div { display:flex; align-items:center; gap:6px; padding:10px 0; border-top:1px solid var(--ui-line); }
+.study-exam__list > div > span { flex:1; min-width:0; }
+.study-exam__list strong { display:block; font-size:12px; font-weight:500; overflow-wrap:anywhere; }
+.study-exam__list small { display:block; font-size:10px; color:var(--ui-muted); }
+.study-exam__form { margin-top:14px; padding:14px; background:var(--ui-soft); }
+.study-exam__form label { display:block; margin-bottom:12px; font-size:11px; }
+.study-exam__form input { display:block; width:100%; min-width:0; margin-top:5px; padding:9px; border:1px solid var(--ui-line); border-radius:0; background:var(--ui-paper); color:inherit; font:inherit; font-size:12px; box-sizing:border-box; }
+.study-exam__form > div { display:flex; justify-content:flex-end; gap:8px; }
+.study-exam__form button[type='submit'] { background:var(--study-red); color:var(--ui-paper); border-color:var(--study-red); }
+.study-exam__confirm { display:flex; align-items:center; gap:8px; padding:10px 0; font-size:11px; }
+.study-exam-dock { position:fixed; right:90px; bottom:104px; z-index:100050; }
+:root[data-theme] .study-exam-dock__trigger { display:flex; align-items:center; gap:10px; min-height:48px; max-width:220px; padding:8px 14px; border:1px solid var(--ui-line); border-radius:0; background:var(--ui-paper); color:var(--ui-ink); box-shadow:0 5px 18px var(--ui-shadow); cursor:pointer; font:inherit; text-align:left; }
+.study-exam-dock__trigger > svg { color:var(--study-red); flex:none; }
+.study-exam-dock__trigger > span { min-width:0; }
+.study-exam-dock__trigger > span > span { display:block; font-size:10px; color:var(--ui-muted); max-width:150px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.study-exam-dock__trigger strong { display:block; font-size:12px; line-height:1.6; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.study-exam-dock__panel { position:absolute; right:-66px; bottom:calc(100% + 24px); box-sizing:border-box; width:min(340px,calc(100vw - 32px)); max-height:calc(100dvh - 196px); padding:24px; overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--ui-line); border-top:3px solid var(--study-red); background:var(--ui-paper); box-shadow:0 14px 40px #0002; color:var(--ui-ink); font-size:13px; line-height:1.8; }
+.study-exam-dock__panel > .study-exam { margin-top:0; padding-top:0; border-top:0; }
+.study-exam-dock__panel h4 { margin:0 0 12px; color:inherit; font-size:16px; }
+.study-exam-dock__panel p { font-size:12px; color:var(--ui-muted); }
+.study-exam-dock__close { position:absolute; right:8px; top:8px; display:grid; place-items:center; width:30px; height:30px; border:0; background:transparent; color:inherit; cursor:pointer; }
+.study-exam-dock__panel .study-exam__heading { padding-right:22px; }
+.study-exam-dock button:focus-visible { outline:2px solid var(--study-red); outline-offset:3px; }
+.study-session-status__panel footer { font-size:11px; color:var(--ui-muted,#666); }
+.study-session-status__error { margin-top:12px; font-size:11px; }
+.study-session-status__error button,.study-session-status__login { min-height:36px; padding:6px 10px; border:1px solid var(--ui-line,#ddd); background:var(--ui-soft,#eee); color:inherit; font:inherit; cursor:pointer; }
+.study-session-status__trigger:focus-visible,.study-session-status__panel button:focus-visible { outline:2px solid var(--ui-ink,#191918); outline-offset:3px; }
+.study-session-status.is-compact .study-session-status__trigger { min-width:42px; min-height:42px; padding:8px; border:0; background:transparent; }
+.learning-player__header-actions > .study-session-status { align-self:center; margin-right:8px; }
+.course-pdf-heading > .study-session-status { flex:none; }
+@media(max-width:700px) {
+  .study-exam-dock { right:76px; bottom:max(88px,calc(env(safe-area-inset-bottom) + 84px)); }
+  :root[data-theme] .study-exam-dock__trigger { padding:7px 10px; gap:7px; min-height:42px; max-width:190px; }
+  .study-exam-dock__trigger strong { font-size:11px; }
+  .study-exam-dock__panel { right:-60px; }
+  :root[data-theme] .study-session-status.is-floating { right:16px; bottom:max(80px,calc(env(safe-area-inset-bottom) + 76px)); }
+  :root[data-theme] .study-session-status.is-floating .study-session-status__trigger { width:48px; height:56px; }
+  .study-session-status__label { display:none; }
+  .learning-player__header-actions > .study-session-status :is(.study-session-status__divider,.study-streak-flame,.study-session-status__count) { display:none; }
+  .learning-player__header-actions > .study-session-status { margin-right:0; }
+  .learning-player__header-actions > .study-session-status .study-session-status__trigger { gap:4px; padding:6px; min-height:36px; font-size:11px; }
+  .course-pdf-heading > .study-session-status :is(.study-session-status__divider,.study-streak-flame,.study-session-status__count) { display:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .study-session-status__trigger,.study-exam-dock__trigger,.study-exam button { transition:transform 180ms cubic-bezier(.22,1,.36,1); }
+  .study-streak-flame { transition:transform 220ms cubic-bezier(.22,1,.36,1); }
+  .study-streak-flame__filled,.study-session-status__trigger::before { transition:opacity 240ms cubic-bezier(.22,1,.36,1); }
+  .study-session-status__trigger:active,.study-exam-dock__trigger:active,.study-exam button:active { transform:scale(.96); }
+  .study-session-status__panel,.study-exam-dock__panel { transform-origin:bottom right;animation:study-panel-enter 220ms cubic-bezier(.22,1,.36,1) both; }
+  .study-session-status:not(.is-floating) .study-session-status__panel { transform-origin:top right; }
+  .study-session-status:has(> .study-session-status__trigger:focus-visible) > .study-session-status__panel { animation:none; }
+  @media(hover:hover) {
+    .study-session-status__trigger:hover,.study-exam-dock__trigger:hover { transform:translateY(-2px); }
+    .study-session-status__trigger:hover .study-streak-flame { transform:rotate(-8deg) scale(1.12); }
+    .study-session-status.is-lit .study-session-status__trigger:hover .study-streak-flame { transform:translateY(-2px) rotate(5deg) scale(1.16); }
+    .study-session-status__trigger:hover:active,.study-exam-dock__trigger:hover:active { transform:scale(.96); }
+  }
+  .study-session-status__trigger:focus-visible,.study-exam-dock__trigger:focus-visible,.study-exam button:focus-visible { transform:none; }
+  @keyframes study-panel-enter { from { opacity:0;transform:translateY(6px) scale(.98); } to { opacity:1;transform:translateY(0) scale(1); } }
+}
+
+</style><main><header><div><span>M4A / NGỌN LỬA HỌC TẬP</span><h1>Một nhịp nghỉ. Rồi bắt đầu lại.</h1><p>Bình tưới nghiêng, giọt nước rơi. Một hơi thổi, lửa khẽ ngả.<br>Cả hai đều kết thúc bằng ngọn lửa cam đang ngủ.</p></div><button id="theme" type="button">Sáng / tối</button></header><div class="toolbar"><button id="play-all" type="button">▶ Phát cả hai</button><button id="speed" type="button" aria-pressed="false">Chậm 0,5×</button><button id="scale" type="button" aria-pressed="false">Xem cỡ thật</button></div><div class="samples"><section class="sample"><h2>01 · Bình tưới nước</h2><p>Nước rơi xuống, ngọn lửa tắt dần rồi xìu xuống.</p><div class="stage"><div class="study-session-status is-unlit is-floating" style="position:relative;inset:auto;z-index:auto"><button type="button" class="study-session-status__trigger" aria-label="Phát lại mẫu water"><span class="study-streak-flame" aria-hidden="true" style="--flame-size: 28px;"><svg class="study-streak-flame__outline" viewBox="0 0 26 30" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 1) rotate(12 12 20)"><path class="study-streak-flame__sleep-body" d="M12.5 26C6.2 26 2.8 22.4 3.1 17.8c.1-3.4 2.2-6.2 5-8.4-.5 3.2.7 5 2.3 5.4C8.8 8.8 11.1 4.4 16 2.4c-2.6 4 1.8 5.8 3.8 8.7 2.7 4.3 1.8 10.5-1.9 13.3-1.6 1.2-3.4 1.6-5.4 1.6Z"></path><g class="study-streak-flame__sleep-face" stroke-width="1.35"><path d="M6.6 18.2q1.5 1.7 3 0M13.8 18.2q1.5 1.7 3 0M10.4 22q1.4.8 2.8 0"></path></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame study-streak-flame__filled" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg><svg class="study-streak-flame__ember" viewBox="0 0 26 30" fill="none"><g class="study-streak-flame__live-body"><path d="M13 28C6.2 28 2.6 24.1 3 18.7c.3-3.8 3-6.9 5.5-9-.6 3.6.7 5.4 2.3 6.1C8.6 8.5 12.8 3.4 16.8 1.5c-1.6 5.9 3.5 7.7 5.1 12.8C24.3 21.3 20.2 28 13 28Z" fill="#ed7135"></path><path d="M13 28c-4.7 0-7.4-2.8-6.7-6.9.5-3.2 3.7-5 4.1-8.5 1.7 1.8 2.6 3.4 2.1 6.4 2.1-1.4 3.5-3.6 3.7-6.2 6.7 6.7 4.3 15.2-3.2 15.2Z" fill="#ffb44f"></path><path class="study-streak-flame__core" d="M13 27c-2.9 0-4.6-2.2-3.6-4.9.6-1.7 2.6-3.2 3-5.2.9 2.5 4.2 4.2 4 6.5-.2 2.2-1.4 3.6-3.4 3.6Z" fill="#ffe6a2"></path></g></svg><svg class="study-streak-loss study-streak-loss--water" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="study-streak-loss__can" stroke="#356d79" stroke-width="1.15"><path d="M9 15C-3 10-4 29 8 28" stroke-width="3.6"></path><path d="M9 15C-3 10-4 29 8 28" stroke="#a8d4d7" stroke-width="1.3"></path><path d="m23 20 8 1.5 7 9-3 2-8-6-5-.5Z" fill="#8ac1c7"></path><path d="M7 14q8-3 18 0l-.8 16q-8 4-16 0Z" fill="#69a6b1"></path><path d="m20 14 5 .2-.8 15.8q-2 1-4 1.2Z" fill="#4d8c99" stroke="none"></path><ellipse cx="16" cy="14" rx="9" ry="2.7" fill="#b2dadc"></ellipse><ellipse cx="16" cy="14" rx="5.2" ry="1.1" fill="#3f7a87" stroke="none"></ellipse><path d="m11 19-.1 7" stroke="#bee3e3" stroke-width="2"></path><path d="m34.2 29.6 4.5-3 3.1 4.8-4.5 3Z" fill="#c4e3df"></path><path d="m37.8 29.5 1.1 1.7m-3-.5 1.1 1.7" stroke="#538b94" stroke-width=".8"></path></g><path data-streak-drop="0" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="1" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="2" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="3" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="4" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="5" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="6" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="7" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="8" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><ellipse class="study-streak-loss__ripple" cx="44" cy="60" rx="8" ry="1.5" stroke="#80bbc8" stroke-width=".8"></ellipse><path data-streak-splash="0" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="1" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="2" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="3" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="4" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path></svg><svg class="study-streak-loss study-streak-loss--blow" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="study-streak-loss__person" stroke="#775249" stroke-width=".95"><path d="M0 64v-6c0-5 4-9 9-9h6c5 0 10 4 10 9v6" fill="#7c9e85" stroke="#4b705d"></path><path d="m6 50 6 8 7-8" fill="#b6c9ad" stroke="#4b705d"></path><path d="M8 42v8q4 4 8 0v-6" fill="#e7ad88"></path><path d="M4 31c0-7 5-10 11-9 7 1 9 6 8 12l3 5q1 2-2 2l-.3 3q3 2-.7 3c-1.5 4-7.5 5-12 1-4-3-7-10-7-17Z" fill="#f4c4a1"></path><path d="M4 38C-1 34-1 26 3 23c0-4 6-6 9-4 5-2 12 1 13 6 1 4-3 6-7 5l-3-3q-1 6-6 8v5Z" fill="#514541" stroke="#514541"></path><path d="M5 24q4-4 8-2m2 1q4-1 6 2" stroke="#7e6860" stroke-width="1.1"></path><path d="M9 37c-3-3-5 1-2 4l2 1" fill="#efb894"></path><path d="m18 35 3 1m-3 1q1.4 1.5 2.8 0" stroke-width="1.1"></path><ellipse class="study-streak-loss__cheek" cx="18" cy="42" rx="3.2" ry="2.6" fill="#eaa487" stroke="none"></ellipse><path d="m23.6 43 1.8.3m-2 1.5 1.8-.3" stroke="#ac6b58"></path><path d="M5 57v6m14-6v6" stroke="#4b705d"></path></g><g stroke="#86afbb" stroke-width="1.1"><path data-streak-wind="0" d="M29 42c5-1 9-1 11-4s-1-5-3-3c-1 1-.2 2 1 2"></path><path data-streak-wind="1" d="M29 46c8 0 9 4 17 4"></path><path data-streak-wind="2" d="M30 50c4 1 6 6 10 6 3 0 4-3 2-4"></path></g></svg><svg class="study-streak-loss__steam" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path data-streak-steam="0" d="M9 21c-5-4 4-6 0-11"></path><path data-streak-steam="1" d="M15 22c-4-4 4-6 1-10"></path></svg></span><span>0</span></button></div></div><button class="replay" type="button" data-variant="water">Phát lại hiệu ứng</button></section><section class="sample"><h2>02 · Người thổi tắt</h2><p>Một người ghé vào thổi, lửa nghiêng rồi tắt.</p><div class="stage"><div class="study-session-status is-unlit is-floating" style="position:relative;inset:auto;z-index:auto"><button type="button" class="study-session-status__trigger" aria-label="Phát lại mẫu blow"><span class="study-streak-flame" aria-hidden="true" style="--flame-size: 28px;"><svg class="study-streak-flame__outline" viewBox="0 0 26 30" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 1) rotate(12 12 20)"><path class="study-streak-flame__sleep-body" d="M12.5 26C6.2 26 2.8 22.4 3.1 17.8c.1-3.4 2.2-6.2 5-8.4-.5 3.2.7 5 2.3 5.4C8.8 8.8 11.1 4.4 16 2.4c-2.6 4 1.8 5.8 3.8 8.7 2.7 4.3 1.8 10.5-1.9 13.3-1.6 1.2-3.4 1.6-5.4 1.6Z"></path><g class="study-streak-flame__sleep-face" stroke-width="1.35"><path d="M6.6 18.2q1.5 1.7 3 0M13.8 18.2q1.5 1.7 3 0M10.4 22q1.4.8 2.8 0"></path></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame study-streak-flame__filled" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg><svg class="study-streak-flame__ember" viewBox="0 0 26 30" fill="none"><g class="study-streak-flame__live-body"><path d="M13 28C6.2 28 2.6 24.1 3 18.7c.3-3.8 3-6.9 5.5-9-.6 3.6.7 5.4 2.3 6.1C8.6 8.5 12.8 3.4 16.8 1.5c-1.6 5.9 3.5 7.7 5.1 12.8C24.3 21.3 20.2 28 13 28Z" fill="#ed7135"></path><path d="M13 28c-4.7 0-7.4-2.8-6.7-6.9.5-3.2 3.7-5 4.1-8.5 1.7 1.8 2.6 3.4 2.1 6.4 2.1-1.4 3.5-3.6 3.7-6.2 6.7 6.7 4.3 15.2-3.2 15.2Z" fill="#ffb44f"></path><path class="study-streak-flame__core" d="M13 27c-2.9 0-4.6-2.2-3.6-4.9.6-1.7 2.6-3.2 3-5.2.9 2.5 4.2 4.2 4 6.5-.2 2.2-1.4 3.6-3.4 3.6Z" fill="#ffe6a2"></path></g></svg><svg class="study-streak-loss study-streak-loss--water" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="study-streak-loss__can" stroke="#356d79" stroke-width="1.15"><path d="M9 15C-3 10-4 29 8 28" stroke-width="3.6"></path><path d="M9 15C-3 10-4 29 8 28" stroke="#a8d4d7" stroke-width="1.3"></path><path d="m23 20 8 1.5 7 9-3 2-8-6-5-.5Z" fill="#8ac1c7"></path><path d="M7 14q8-3 18 0l-.8 16q-8 4-16 0Z" fill="#69a6b1"></path><path d="m20 14 5 .2-.8 15.8q-2 1-4 1.2Z" fill="#4d8c99" stroke="none"></path><ellipse cx="16" cy="14" rx="9" ry="2.7" fill="#b2dadc"></ellipse><ellipse cx="16" cy="14" rx="5.2" ry="1.1" fill="#3f7a87" stroke="none"></ellipse><path d="m11 19-.1 7" stroke="#bee3e3" stroke-width="2"></path><path d="m34.2 29.6 4.5-3 3.1 4.8-4.5 3Z" fill="#c4e3df"></path><path d="m37.8 29.5 1.1 1.7m-3-.5 1.1 1.7" stroke="#538b94" stroke-width=".8"></path></g><path data-streak-drop="0" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="1" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="2" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="3" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="4" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="5" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="6" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><path data-streak-drop="7" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#89c9db"></path><path data-streak-drop="8" d="M0-1.8C-.2-.8-1.1.1-1.1 1a1.1 1.1 0 0 0 2.2 0C1.1.1.2-.8 0-1.8Z" fill="#5ba6c1"></path><ellipse class="study-streak-loss__ripple" cx="44" cy="60" rx="8" ry="1.5" stroke="#80bbc8" stroke-width=".8"></ellipse><path data-streak-splash="0" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="1" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="2" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="3" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path><path data-streak-splash="4" d="M0-1.4Q-1.7.8 0 1.5 1.7.8 0-1.4Z" fill="#72b8ce"></path></svg><svg class="study-streak-loss study-streak-loss--blow" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="study-streak-loss__person" stroke="#775249" stroke-width=".95"><path d="M0 64v-6c0-5 4-9 9-9h6c5 0 10 4 10 9v6" fill="#7c9e85" stroke="#4b705d"></path><path d="m6 50 6 8 7-8" fill="#b6c9ad" stroke="#4b705d"></path><path d="M8 42v8q4 4 8 0v-6" fill="#e7ad88"></path><path d="M4 31c0-7 5-10 11-9 7 1 9 6 8 12l3 5q1 2-2 2l-.3 3q3 2-.7 3c-1.5 4-7.5 5-12 1-4-3-7-10-7-17Z" fill="#f4c4a1"></path><path d="M4 38C-1 34-1 26 3 23c0-4 6-6 9-4 5-2 12 1 13 6 1 4-3 6-7 5l-3-3q-1 6-6 8v5Z" fill="#514541" stroke="#514541"></path><path d="M5 24q4-4 8-2m2 1q4-1 6 2" stroke="#7e6860" stroke-width="1.1"></path><path d="M9 37c-3-3-5 1-2 4l2 1" fill="#efb894"></path><path d="m18 35 3 1m-3 1q1.4 1.5 2.8 0" stroke-width="1.1"></path><ellipse class="study-streak-loss__cheek" cx="18" cy="42" rx="3.2" ry="2.6" fill="#eaa487" stroke="none"></ellipse><path d="m23.6 43 1.8.3m-2 1.5 1.8-.3" stroke="#ac6b58"></path><path d="M5 57v6m14-6v6" stroke="#4b705d"></path></g><g stroke="#86afbb" stroke-width="1.1"><path data-streak-wind="0" d="M29 42c5-1 9-1 11-4s-1-5-3-3c-1 1-.2 2 1 2"></path><path data-streak-wind="1" d="M29 46c8 0 9 4 17 4"></path><path data-streak-wind="2" d="M30 50c4 1 6 6 10 6 3 0 4-3 2-4"></path></g></svg><svg class="study-streak-loss__steam" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path data-streak-steam="0" d="M9 21c-5-4 4-6 0-11"></path><path data-streak-steam="1" d="M15 22c-4-4 4-6 1-10"></path></svg></span><span>0</span></button></div></div><button class="replay" type="button" data-variant="blow">Phát lại hiệu ứng</button></section></div><footer>Mẫu đang phóng to 2,4× để xem nét vẽ. Có thể đổi sang cỡ thật và phát chậm để so sánh.<br>Không thay đổi dữ liệu tài khoản. Tôn trọng cài đặt giảm chuyển động của thiết bị.</footer></main><script>
+function playStreakExtinguish(root,variant='water') {
+  if(!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return [];
+  const animations=[];
+  const animate=(selector,frames,options)=>{
+    const node=root.querySelector(selector);
+    if(node)animations.push(node.animate(frames,{fill:'none',...options}));
+  };
+  const duration=2800,settle='cubic-bezier(.22,1,.36,1)';
+  // Absolute beats keep the impact, flame reaction and smoke in sync. Easing
+  // belongs to each movement, not to the entire multi-stage sequence.
+  const timeline=(selector,frames)=>animate(selector,frames.map(({at,...frame})=>({
+    ...frame,offset:at/duration
+  })),{duration,easing:'linear'});
+  timeline('.study-streak-flame__outline',[
+    {at:0,opacity:0,transform:'translateY(4px) scale(.85,.7)'},
+    {at:1750,opacity:0,transform:'translateY(4px) scale(.85,.7)',easing:settle},
+    {at:2180,opacity:1,transform:'translateY(1px) scale(1.04,1.02)',easing:settle},
+    {at:2450,opacity:1,transform:'translateY(2px) scale(1)'},
+    {at:2800,opacity:1,transform:'translateY(2px) scale(1)'}
+  ]);
+  const blowing=variant==='blow';
+  timeline('.study-streak-flame__ember',[
+    {at:0,opacity:1,transform:'scale(1)'},
+    {at:800,opacity:1,transform:'scale(1)'},
+    {at:1050,opacity:1,transform:blowing?'skewX(-18deg) rotate(12deg) scale(1.1,.85)':'rotate(-6deg) scale(1.05,.88)'},
+    {at:1250,opacity:1,transform:blowing?'skewX(-28deg) rotate(22deg) scale(1.16,.65)':'rotate(4deg) scale(.9,.7)'},
+    {at:1480,opacity:.9,transform:blowing?'translateX(3px) skewX(-35deg) rotate(30deg) scale(.85,.42)':'translateY(2px) rotate(-7deg) scale(.75,.48)'},
+    {at:1710,opacity:.3,transform:blowing?'translateX(5px) rotate(38deg) scale(.5,.18)':'translateY(4px) scale(.5,.18)'},
+    {at:1840,opacity:0,transform:'translateY(5px) scale(.2,.06)'},
+    {at:2800,opacity:0,transform:'translateY(5px) scale(.2,.06)'}
+  ]);
+  animate('.study-streak-flame__live-body',[
+    {transform:'scale(.96,1.02) rotate(-2deg)'},
+    {transform:'scale(1.03,.97) rotate(2deg)'},
+    {transform:'scale(.98,1.03) rotate(-1deg)'}
+  ],{duration:260,iterations:6,direction:'alternate',easing:'ease-in-out'});
+  animate('.study-streak-flame__core',[
+    {transform:'scale(.86,1)'},{transform:'scale(1.08,.86)'},{transform:'scale(.94,1.05)'}
+  ],{duration:340,iterations:5,direction:'alternate',easing:'ease-in-out'});
+  timeline(`.study-streak-loss--${variant}`,[
+    {at:0,opacity:0},{at:260,opacity:1},{at:2180,opacity:1},{at:2660,opacity:0},{at:2800,opacity:0}
+  ]);
+  if(variant==='water') {
+    timeline('.study-streak-loss__can',[
+      {at:0,transform:'translate(-10px,-4px) rotate(-12deg)',easing:settle},
+      {at:500,transform:'translate(0,0) rotate(-4deg)',easing:'ease-in-out'},
+      {at:900,transform:'translate(0,0) rotate(14deg)'},
+      {at:1580,transform:'translate(0,0) rotate(17deg)',easing:'ease-in-out'},
+      {at:2020,transform:'translate(0,-1px) rotate(-5deg)',easing:settle},
+      {at:2800,transform:'translate(-10px,-4px) rotate(-12deg)'}
+    ]);
+    // Staggered droplets follow the tilted shower head. Acceleration and
+    // stretching make the fall read as water rather than a dotted wipe.
+    for(let i=0;i<9;i++) {
+      const x=36+(i%3)*1.2,endX=42+(i%3)*2;
+      animate(`[data-streak-drop="${i}"]`,[
+        {opacity:0,transform:`translate(${x}px,35px) scale(.65,.7)`},
+        {opacity:.95,transform:`translate(${x+1}px,38px) scale(.7,1)`,offset:.25},
+        {opacity:.85,transform:`translate(${endX}px,54px) scale(.55,1.4)`,offset:.9},
+        {opacity:0,transform:`translate(${endX}px,57px) scale(.4,.5)`}
+      ],{duration:420,delay:740+i*86,easing:'cubic-bezier(.42,0,.85,.62)'});
+    }
+    for(let i=0;i<5;i++) {
+      const side=i%2?-1:1,x=side*(5+i*1.3);
+      animate(`[data-streak-splash="${i}"]`,[
+        {opacity:0,transform:'translate(44px,55px) scale(.3)'},
+        {opacity:.9,transform:`translate(${44+x*.5}px,${49-i%2*2}px) scale(.75)`,offset:.45},
+        {opacity:0,transform:`translate(${44+x}px,59px) scale(.35)`}
+      ],{duration:470,delay:1100+i*105,easing:'linear'});
+    }
+    animate('.study-streak-loss__ripple',[
+      {opacity:0,transform:'scale(.2,1)'},{opacity:.6,offset:.22},
+      {opacity:0,transform:'scale(1.2,1)'}
+    ],{duration:800,delay:1190,easing:settle});
+  } else {
+    timeline('.study-streak-loss__person',[
+      {at:0,transform:'translate(-10px,3px) rotate(-9deg)',easing:settle},
+      {at:450,transform:'translate(0,0) rotate(0deg)',easing:'ease-in-out'},
+      {at:820,transform:'translate(-1.5px,0) rotate(-5deg)',easing:settle},
+      {at:1100,transform:'translate(1.5px,0) rotate(4deg)'},
+      {at:1650,transform:'translate(1.5px,0) rotate(4deg)',easing:'ease-in-out'},
+      {at:2140,transform:'translate(0,0) rotate(0deg)',easing:settle},
+      {at:2800,transform:'translate(-10px,3px) rotate(-7deg)'}
+    ]);
+    animate('.study-streak-loss__cheek',[
+      {transform:'scale(.8)',opacity:.5},{transform:'scale(1.25)',opacity:.9,offset:.4},
+      {transform:'scale(.9)',opacity:.65}
+    ],{duration:1200,delay:450,easing:'ease-in-out'});
+    for(let i=0;i<3;i++)animate(`[data-streak-wind="${i}"]`,[
+      {opacity:0,transform:'translate(-2px,0) scale(.65,.8)'},
+      {opacity:.85,transform:'translate(1px,0) scale(.9,1)',offset:.3},
+      {opacity:.65,transform:'translate(6px,1px) scale(1.05,1)',offset:.7},
+      {opacity:0,transform:'translate(11px,2px) scale(1.15,.8)'}
+    ],{duration:570,delay:850+i*120,iterations:2,easing:'cubic-bezier(.2,.6,.4,1)'});
+  }
+  animate('.study-streak-loss__steam',[
+    {opacity:0,transform:'translateY(-1px) scale(.7)'},
+    {opacity:.65,transform:'translateY(-4px) scale(.9)',offset:.28},
+    {opacity:0,transform:'translateY(-13px) scale(1.15)'}
+  ],{duration:850,delay:1600,easing:'ease-out'});
+  for(let i=0;i<2;i++)animate(`[data-streak-steam="${i}"]`,[
+    {transform:'translateX(0)'},{transform:`translateX(${i?2:-2}px)`,offset:.5},{transform:'translateX(0)'}
+  ],{duration:850,delay:1600,easing:'ease-in-out'});
+  return animations;
+}
+let slow=false;
+const players=[];
+for(const sample of document.querySelectorAll('.sample')){
+ const replay=()=>{const root=sample.querySelector('.study-streak-flame');for(const animation of root.getAnimations({subtree:true}))animation.cancel();for(const animation of playStreakExtinguish(root,sample.querySelector('[data-variant]').dataset.variant))animation.playbackRate=slow?.5:1;};
+ players.push(replay);
+ sample.querySelector('.replay').onclick=replay;sample.querySelector('.study-session-status__trigger').onclick=replay;
+}
+document.querySelector('#theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';
+document.querySelector('#play-all').onclick=()=>players.forEach(play=>play());
+document.querySelector('#speed').onclick=event=>{slow=!slow;event.currentTarget.setAttribute('aria-pressed',String(slow));document.getAnimations().forEach(animation=>animation.updatePlaybackRate(slow?.5:1));};
+document.querySelector('#scale').onclick=event=>{const actual=document.body.classList.toggle('is-actual');event.currentTarget.setAttribute('aria-pressed',String(actual));event.currentTarget.textContent=actual?'Phóng to 2,4×':'Xem cỡ thật';};
+</script></html>

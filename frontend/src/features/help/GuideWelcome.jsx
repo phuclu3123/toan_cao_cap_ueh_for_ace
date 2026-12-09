@@ -4,14 +4,19 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, BookOpen, CircleHelp, FileCheck2, GraduationCap, MessageSquareText, Users, X } from 'lucide-react';
 import { LanguageContext } from '../../App';
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { useAuth } from '../../contexts/AuthContext';
+import { useStudyProgress } from '../../contexts/StudyActivityContext';
+import { examReminderKey,examReminderMilestone,pendingExamReminders } from '../../utils/examReminders';
 import useCourseCatalog from '../../hooks/useCourseCatalog';
 import GuideWelcomeArtwork from './GuideWelcomeArtwork';
+import ExamReminderDialog from './ExamReminderDialog';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 import { GUIDE_WELCOME_OPEN_EVENT } from './welcomeEvents';
 import './guide-welcome.css';
 
 const SEEN_KEY = 'm4a:guide-welcome:2026-12-v1';
 const entryPages = new Set(['/', '/courses', '/resources', '/blog', '/community', '/about']);
-const competingOverlay = '#app-boot, .cookie-banner, dialog[open], .auth-modal-overlay, .search-overlay, .mobile-drawer.open, .brand-loader, .modal-overlay';
+const competingOverlay = '#app-boot, .cookie-banner, dialog[open], .auth-modal-overlay, .search-overlay, .mobile-drawer.open, .brand-loader, .modal-overlay, .learning-player-backdrop, .course-pdf-backdrop, .study-session-status__panel, .study-exam-dock__panel';
 const shortcuts = [
   { slug: 'tham-gia-lop', icon: Users, title: 'Vào lớp học riêng', en: 'Join your class' },
   { slug: 'nop-bai-viet-tay', icon: FileCheck2, title: 'Làm bài & nộp tự luận', en: 'Take an exam and upload work' },
@@ -19,18 +24,19 @@ const shortcuts = [
 ];
 
 function WelcomeDialog({ onClose }) {
+  useExclusiveOverlay(true,onClose,{kind:'modal'});
   const ref = useRef(null), previousFocus = useRef(null);
   const { language } = useContext(LanguageContext), en = language === 'en';
   const { courses } = useCourseCatalog();
   const course = courses.find(item => item.id === 'tu-hoc-toan-cao-cap');
   const isFree = course?.isFree && !course.isClosed;
   useEffect(() => {
-    const dialog = ref.current, overflow = document.body.style.overflow;
+    const dialog = ref.current, releaseScroll=lockOverlayScroll();
     previousFocus.current = document.activeElement;
-    dialog.showModal(); document.body.style.overflow = 'hidden';
+    dialog.showModal();
     dialog.querySelector('h2')?.focus({ preventScroll: true });
     return () => {
-      dialog.close(); document.body.style.overflow = overflow;
+      dialog.close(); releaseScroll();
       if (previousFocus.current?.isConnected) previousFocus.current.focus({ preventScroll: true });
     };
   }, []);
@@ -59,35 +65,72 @@ function WelcomeDialog({ onClose }) {
 
 export default function GuideWelcome() {
   const location = useLocation();
+  const {currentUser,loading:authLoading}=useAuth();
+  const study=useStudyProgress();
+  const {language}=useContext(LanguageContext);
+  const owner=currentUser?.id || null;
   const [dismissed, setDismissed] = useState(() => safeLocalStorage.getItem(SEEN_KEY) === '1');
-  const [openPage, setOpenPage] = useState(null);
-  const open = openPage === location.pathname;
-  const setOpen = useCallback(value => setOpenPage(value ? location.pathname : null), [location.pathname]);
+  const [popup,setPopup]=useState(null);
+  const [now,setNow]=useState(Date.now);
+  const autoShown=useRef(new Set());
+  const open=popup?.page===location.pathname && (popup.kind==='guide' || popup.owner===owner);
+  const setOpen = useCallback(value => setPopup(value?{kind:'guide',page:location.pathname}:null), [location.pathname]);
   const eligible = entryPages.has(location.pathname);
+  const reminderEligible=eligible || /^\/course\/[^/]+\/?$/.test(location.pathname);
+  useEffect(()=>{
+    const offset=study.progress?.serverTime?Date.parse(study.progress.serverTime)-Date.now():0;
+    const tick=()=>setNow(Date.now()+offset);
+    tick();const timer=setInterval(tick,30000);
+    window.addEventListener('focus',tick);
+    return()=>{clearInterval(timer);window.removeEventListener('focus',tick);};
+  },[study.progress?.serverTime]);
   useEffect(() => {
     const show = () => setOpen(true);
     window.addEventListener(GUIDE_WELCOME_OPEN_EVENT, show);
     return () => window.removeEventListener(GUIDE_WELCOME_OPEN_EVENT, show);
   }, [setOpen]);
   useEffect(() => {
-    if (dismissed || open || !eligible) return;
+    const visitor=owner || 'guest';
+    if (open || authLoading || autoShown.current.has(visitor) || (!eligible && !reminderEligible)) return;
+    // Wait for the account calendar before selecting the introductory popup.
+    // A critical exam day takes its place, including for returning visitors.
+    if(owner && !study.progress) return;
+    const reminders=reminderEligible?pendingExamReminders(owner,study.progress?.exams,now):[];
+    const criticalDay=owner && study.progress?.exams?.some(exam=>examReminderMilestone(exam,now)!==null);
+    if(!reminders.length && criticalDay)return;
+    if(!reminders.length && (dismissed || !eligible)) return;
     let timer;
     const blocked = () => document.visibilityState !== 'visible' || Boolean(document.querySelector(competingOverlay));
     const schedule = () => {
       if (blocked()) { clearTimeout(timer); timer = undefined; return; }
       if (timer) return;
-      timer = setTimeout(() => { timer = undefined; if (!blocked()) setOpen(true); }, 1800);
+      timer = setTimeout(() => {
+        timer = undefined;
+        if (blocked()) return;
+        autoShown.current.add(visitor);
+        setPopup(reminders.length?{kind:'exam',page:location.pathname,owner,exams:reminders}:{kind:'guide',page:location.pathname});
+      }, 1800);
     };
     const observer = new MutationObserver(schedule);
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open'] });
     document.addEventListener('visibilitychange', schedule); schedule();
     return () => { clearTimeout(timer); observer.disconnect(); document.removeEventListener('visibilitychange', schedule); };
-  }, [dismissed, open, eligible, location.pathname, setOpen]);
+  }, [dismissed,open,eligible,reminderEligible,location.pathname,authLoading,owner,study.progress,now]);
   useEffect(() => {
     const sync = event => { if (event.key === SEEN_KEY && event.newValue === '1') { setDismissed(true); setOpen(false); } };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
   }, [setOpen]);
-  const close = () => { safeLocalStorage.setItem(SEEN_KEY, '1'); setDismissed(true); setOpen(false); };
-  return open ? <WelcomeDialog onClose={close}/> : null;
+  const close = () => {
+    if(popup?.kind==='exam') {
+      for(const exam of popup.exams) {
+        safeLocalStorage.setItem(examReminderKey(owner,exam,exam.days),'1');
+        // Closing remains immediate if the network drops. The local account-
+        // scoped receipt avoids repeats if the server receipt cannot be saved.
+        void study.dismissExamReminder(exam,exam.days).catch(()=>{});
+      }
+    } else {safeLocalStorage.setItem(SEEN_KEY,'1');setDismissed(true);}
+    setPopup(null);
+  };
+  return !open?null:popup.kind==='exam'?<ExamReminderDialog exams={popup.exams} onClose={close} en={language==='en'}/>:<WelcomeDialog onClose={close}/>;
 }

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import UserNotification from '../persistence/UserNotification.js';
+import { NotificationPreference } from '../persistence/Delivery.js';
 
 const preparations = new WeakMap();
 
@@ -52,4 +53,23 @@ export async function recordClassroomNotification({ kind, eventKey, recipientId,
     link, targetId: attemptId, actor,
     isRead: false, dismissedAt: null, createdAt: new Date(), updatedAt: new Date()
   } }, { upsert: true, session, timestamps: false });
+}
+
+/** Web inbox only. The notification and lesson write commit together; no email job is created. */
+export async function recordLessonNotification({ kind, eventKey, recipientId, actor, courseId, lessonId, commentId, rootId, courseTitle, excerpt }, session) {
+  if (!recipientId || recipientId === actor.id) return;
+  const titles = { lesson_comment_heart:'Bình luận của bạn được thả tim', lesson_reply:'Có người trả lời bình luận của bạn', lesson_video_heart:'Bài giảng của bạn được thả tim', lesson_comment:'Có bình luận mới trong bài giảng' };
+  if (!titles[kind]) throw new Error('Unsupported lesson notification');
+  const preferences = await NotificationPreference.findOne({ userId:recipientId }).session(session).select('community').lean();
+  if (preferences?.community === false) return;
+  const id = createHash('sha256').update(`${kind}:${eventKey}:${recipientId}`).digest('hex');
+  const action = kind==='lesson_reply'?'đã trả lời bình luận của bạn':kind==='lesson_comment_heart'?'đã thả tim bình luận của bạn':kind==='lesson_video_heart'?'đã thả tim bài giảng của bạn':'đã bình luận về bài giảng';
+  const params = new URLSearchParams({ lesson:lessonId, ...(commentId?{comment:commentId}:{}), ...(rootId?{thread:rootId}:{}) });
+  await UserNotification.updateOne({ id }, { $setOnInsert: {
+    id,recipientId,type:kind,title:titles[kind],
+    message:`${actor.name} ${action} trong “${courseTitle}”${excerpt ? `: ${excerpt.slice(0,140)}` : '.'}`,
+    link:`/course/${encodeURIComponent(courseId)}?${params}`,targetId:commentId || lessonId,
+    actor:{id:actor.id,name:actor.name,avatar:actor.avatar || ''},isRead:false,dismissedAt:null,
+    createdAt:new Date(),updatedAt:new Date()
+  } }, { upsert:true,session,timestamps:false });
 }

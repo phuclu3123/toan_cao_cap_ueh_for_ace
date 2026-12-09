@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MessageSquare, X, ArrowUpRight, PhoneCall, FileText, ArrowUp } from 'lucide-react';
 import { LanguageContext } from '../../App';
 import ConsultationForm from '../ConsultationForm';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 import './ContactLauncher.css';
 
 export default function ContactLauncher() {
@@ -12,14 +13,15 @@ export default function ContactLauncher() {
   const { language } = useContext(LanguageContext);
   const menuRef = useRef(null);
   const consultationRef = useRef(null);
+  useExclusiveOverlay(isOpen,()=>setIsOpen(false));
+  useExclusiveOverlay(showConsultationModal,()=>setShowConsultationModal(false),{kind:'modal'});
 
   useEffect(() => {
     if (!showConsultationModal) return undefined;
     const dialog = consultationRef.current;
-    const previousOverflow = document.body.style.overflow;
+    const releaseScroll=lockOverlayScroll();
     dialog?.showModal();
-    document.body.style.overflow = 'hidden';
-    return () => { dialog?.close(); document.body.style.overflow = previousOverflow; };
+    return () => { dialog?.close(); releaseScroll(); };
   }, [showConsultationModal]);
 
   // Observe one stable marker instead of updating React on every scroll frame.
@@ -75,7 +77,7 @@ export default function ContactLauncher() {
 
   return (
     <>
-      <div ref={menuRef} className={`contact-launcher-container${showBackToTop ? ' has-back-to-top' : ''}`}>
+      <div ref={menuRef} className={`contact-launcher-container${showBackToTop ? ' has-back-to-top' : ''}${isOpen?' overlay-popover-active':''}`}>
         <div className="contact-launcher-chat">
         {isOpen && (
           <div className="contact-launcher-menu" id="contact-launcher-menu">

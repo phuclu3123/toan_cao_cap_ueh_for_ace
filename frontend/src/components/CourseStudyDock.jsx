@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Clock3, GripVertical, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 import { useGlobalPlayer } from '../contexts/GlobalPlayerContext';
+import { useStudyProgress } from '../contexts/StudyActivityContext';
 import '../assets/styles/CourseStudyDock.css';
 
 const formatTime = (seconds) => {
@@ -9,31 +10,15 @@ const formatTime = (seconds) => {
   return `${Math.floor(value / 60).toString().padStart(2, '0')}:${(value % 60).toString().padStart(2, '0')}`;
 };
 
-export default function CourseStudyDock({ courseId, tone }) {
+export default function CourseStudyDock({ tone }) {
   const { isOpen, isMinimized } = useGlobalPlayer();
   const [collapsed, setCollapsed] = useState(true);
   const [position, setPosition] = useState(null);
   const [dragging, setDragging] = useState(false);
-  const [seconds, setSeconds] = useState(0);
+  const {sessionSeconds:seconds}=useStudyProgress();
   const dockRef = useRef(null);
   const dragRef = useRef(null);
 
-  // Tính giờ ngay khi mở trang; dừng khi tab ẩn hoặc rời trang khóa học.
-  useEffect(() => {
-    let previous = performance.now();
-    const timer = window.setInterval(() => {
-      const now = performance.now();
-      if (!document.hidden) setSeconds((value) => value + Math.min((now - previous) / 1000, 1));
-      previous = now;
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [courseId]);
-
-  useEffect(() => {
-    const handleSessionChanged = () => setSeconds(0);
-    window.addEventListener('ueh-tcc-session-changed', handleSessionChanged);
-    return () => window.removeEventListener('ueh-tcc-session-changed', handleSessionChanged);
-  }, []);
 
   // Giữ cả thanh trong màn hình khi thu/mở, xoay điện thoại hoặc đổi kích thước.
   useLayoutEffect(() => {
@@ -122,7 +107,7 @@ export default function CourseStudyDock({ courseId, tone }) {
         </div>
       </div>
       {!collapsed && <div className="course-study-dock__details" id="course-study-dock-details">
-        <span>Thời gian bạn học trên trang này.</span>
+        <span>Thời gian học hôm nay, được lưu theo tài khoản và tiếp tục khi đăng nhập lại.</span>
       </div>}
     </aside>, document.body
   );

@@ -1,4 +1,5 @@
 import { X, Shield, Upload, CheckCircle, AlertCircle } from 'lucide-react';
+import useExclusiveOverlay from '../../hooks/useExclusiveOverlay';
 
 export default function UploadModal({
   showUploadModal,
@@ -23,6 +24,7 @@ export default function UploadModal({
   uploadMsg,
   handleUploadSubmit
 }) {
+  useExclusiveOverlay(showUploadModal,()=>setShowUploadModal(false),{kind:'modal'});
   if (!showUploadModal || loggedInUser?.role !== 'Admin') return null;
 
   return (

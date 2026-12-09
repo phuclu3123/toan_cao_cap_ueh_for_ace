@@ -1,0 +1,6 @@
+/* Inactive launchers sit below the one active popover. Full dialogs sit above
+   both; native dialogs additionally use the browser's top layer. */
+:root[data-theme] .overlay-popover-active { z-index:100080; }
+:root[data-theme] :is(.study-session-status.is-floating,.study-exam-dock,.contact-launcher-container,.header-wrapper,.theme-menu,.notif-dropdown-popover).overlay-popover-active { z-index:100080; }
+:root[data-theme] :is(.auth-modal-overlay,.search-overlay,.course-unlock-backdrop,.modal-overlay,.enrollment-modal-overlay) { z-index:100100; }
+:root[data-theme] .learning-player-backdrop.is-mini { z-index:100060; }

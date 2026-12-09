@@ -2,15 +2,15 @@ import { useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, X } from 'lucide-react';
 import useModalFocus from '../../hooks/useModalFocus';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 
 export default function SearchModal({ showSearch, setShowSearch, searchQuery, setSearchQuery, handleGlobalSearch }) {
+  useExclusiveOverlay(showSearch,()=>setShowSearch(false),{kind:'modal'});
   const titleId = useId();
   const panelRef = useModalFocus(showSearch, () => setShowSearch(false));
   useEffect(() => {
     if (!showSearch) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previousOverflow; };
+    return lockOverlayScroll();
   }, [showSearch]);
   if (!showSearch) return null;
 

@@ -8,6 +8,7 @@ import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 import { useGoogleOneTapLogin } from '@react-oauth/google';
 import NotificationDropdown from './community/NotificationDropdown';
 import ThemeControl from './ThemeControl';
+import useExclusiveOverlay from '../hooks/useExclusiveOverlay';
 import { apiFetch, readApiJson, toClientUser } from '../utils/apiClient';
 import { syncFirebaseUserWithBackend } from '../services/authService';
 import { beginGoogleTabSignIn } from '../services/googleTabService';
@@ -113,6 +114,9 @@ export default function Navbar({ authenticationOnly = false }) {
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+  useExclusiveOverlay(isOpen,()=>setIsOpen(false));
+  useExclusiveOverlay(showLangMenu,()=>setShowLangMenu(false));
+  useExclusiveOverlay(showUserDropdown,()=>setShowUserDropdown(false));
 
   const { language, setLanguage: changeLanguage } = useContext(LanguageContext);
   const { theme, themePreference, setThemePreference } = useContext(ThemeContext);
@@ -1239,7 +1243,7 @@ export default function Navbar({ authenticationOnly = false }) {
         </div>
       )}
 
-      {!authenticationOnly && <><header className={`header-wrapper ${isScrolled ? 'scrolled' : ''}`}>
+      {!authenticationOnly && <><header className={`header-wrapper ${isScrolled ? 'scrolled' : ''} ${isOpen||showLangMenu||showUserDropdown?'overlay-popover-active':''}`}>
         <nav className="navbar" aria-label="Điều hướng chính">
           {/* Reading Progress Bar attached to Navbar Header (Blog Detail Page Only) */}
           {isBlogDetailPage && (
@@ -1496,7 +1500,7 @@ export default function Navbar({ authenticationOnly = false }) {
         {/* A viewport drawer must stay outside the glass header's transform. */}
         <div className={`mobile-drawer ${isOpen ? 'open' : ''}`} aria-hidden={!isOpen}>
           <div className="mobile-drawer-overlay" onClick={() => setIsOpen(false)} />
-          <div ref={mobileDrawerRef} id="mobile-navigation" className="mobile-drawer-content" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+          <div ref={mobileDrawerRef} id="mobile-navigation" data-overlay-scope="mobile-navigation" className="mobile-drawer-content" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
             <div className="drawer-header">
               <span className="logo-main">Menu α∫M4A</span>
               <button type="button" className="close-btn" onClick={() => setIsOpen(false)} aria-label="Đóng menu" data-mobile-menu-close>

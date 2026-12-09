@@ -20,6 +20,7 @@ import { apiFetch, readApiJson } from '../../utils/apiClient';
 import { commerceRequest, checkoutQuote, stampPayment, paymentSecondsLeft, paymentClock } from '../../services/courseCommerceService';
 import { useCheckoutSessions } from '../../contexts/CheckoutSessionContext';
 import { useAuth } from '../../contexts/AuthContext';
+import useExclusiveOverlay,{lockOverlayScroll} from '../../hooks/useExclusiveOverlay';
 import '../../assets/styles/CourseCheckout.css';
 
 const focusableSelector = [
@@ -85,6 +86,7 @@ export default function CourseEnrollmentModal({
 }
 
 function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
+  useExclusiveOverlay(true,onClose,{kind:'modal'});
   const { currentUser, syncUserFromBackend } = useAuth();
   const { now, trackOrder, clearOrder, setCheckoutVisible } = useCheckoutSessions();
   const dialogToken = useId();
@@ -213,9 +215,8 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
 
   useEffect(() => {
     const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
+    const releaseScroll=lockOverlayScroll();
     const hadEnrollmentModalClass = document.body.classList.contains('enrollment-modal-open');
-    document.body.style.overflow = 'hidden';
     document.body.classList.add('enrollment-modal-open');
 
     const focusFrame = window.requestAnimationFrame(() => {
@@ -252,7 +253,7 @@ function CourseEnrollmentModalContent({ onClose, course, onEnrollSuccess }) {
     return () => {
       window.cancelAnimationFrame(focusFrame);
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      releaseScroll();
       if (!hadEnrollmentModalClass) {
         document.body.classList.remove('enrollment-modal-open');
       }

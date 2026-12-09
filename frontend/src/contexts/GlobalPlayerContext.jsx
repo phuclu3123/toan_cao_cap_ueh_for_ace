@@ -109,6 +109,9 @@ export function GlobalPlayerProvider({ children }) {
       isMinimized: !prev.isMinimized
     }));
   }, []);
+  const minimizePlayer=useCallback(()=>{
+    setPlayerState(current=>current.isMinimized?current:{...current,isMinimized:true});
+  },[]);
 
   const setCustomPos = useCallback((pos) => {
     setPlayerState(prev => ({ ...prev, customPos: pos }));
@@ -136,10 +139,11 @@ export function GlobalPlayerProvider({ children }) {
     playLesson,
     closePlayer,
     toggleMinimize,
+    minimizePlayer,
     playNextLesson,
     setCustomPos,
     setAccessDeniedStatus
-  }), [playerState, loadingNext, playbackStatus, reportPlaybackStatus, playerNotice, accessDeniedStatus, playLesson, closePlayer, toggleMinimize, playNextLesson, setCustomPos]);
+  }), [playerState, loadingNext, playbackStatus, reportPlaybackStatus, playerNotice, accessDeniedStatus, playLesson, closePlayer, toggleMinimize, minimizePlayer, playNextLesson, setCustomPos]);
 
   return (
     <GlobalPlayerContext.Provider value={value}>

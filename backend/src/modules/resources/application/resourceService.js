@@ -39,6 +39,16 @@ const bundledById = new Map(
   ))
 );
 
+export async function isPublishedDocumentLocation(location) {
+  if(typeof location!=='string' || location.length>1000) return false;
+  let file;
+  try { file=decodeURI(location.replace(/^\/docs\//,'')); } catch { return false; }
+  if(!/\.pdf$/i.test(file) || file.includes('..') || /[\u0000-\u001f]/.test(file)) return false;
+  const hasFile=item=>[item,...(item.attachments || [])].some(row=>row.pdf===file || row.externalUrl===location);
+  if([...bundledById.values()].some(hasFile)) return true;
+  return mongoose.connection.readyState===1 && Boolean(await Resource.exists({pdf:file}));
+}
+
 const toPublicResource = (resource) => {
   const source = resource?.toObject ? resource.toObject() : resource;
   if (!source) return source;

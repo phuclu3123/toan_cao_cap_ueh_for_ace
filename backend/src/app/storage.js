@@ -4,7 +4,7 @@ import { reportPasswordResetReadiness } from '../modules/identity/index.js';
 import { runAutoMigration } from '../modules/community/index.js';
 import { initializeFlashcardAccess, initializeCourseAccess } from '../modules/access/index.js';
 import { initializeCourseCommerce, initializeSupportPayments, startCommerceMaintenance, commerceReady } from '../modules/commerce/index.js';
-import { seedStudyContent } from '../modules/learning/index.js';
+import { seedStudyContent, initializeLessonInteraction,initializeStudyProgress } from '../modules/learning/index.js';
 import { initializeNotificationDelivery, startNotificationDelivery } from '../modules/notifications/index.js';
 import { notificationSources, expandNotificationCampaigns, generateStudyReminders, initializeNotificationSources, validateNotificationDelivery } from './notification-sources.js';
 import { createStorageLifecycle } from './storageLifecycle.js';
@@ -26,6 +26,8 @@ const storage = createStorageLifecycle({
     ['flashcard access', initializeFlashcardAccess],
     ['study content', seedStudyContent],
     ['course access', initializeCourseAccess],
+    ['lesson interactions', initializeLessonInteraction],
+    ['study progress', initializeStudyProgress],
     ['course commerce', initializeCourseCommerce]
   ],
   onReady() {

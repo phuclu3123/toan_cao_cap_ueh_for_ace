@@ -5,6 +5,7 @@ import { Bell, BellOff, CheckCheck, Trash2, MessageSquare, Heart, CheckCircle2, 
 import { useNotifications } from '../../contexts/NotificationContext';
 import { useAuth } from '../../contexts/AuthContext';
 import CommunityAvatar from './CommunityAvatar';
+import useExclusiveOverlay from '../../hooks/useExclusiveOverlay';
 import '../../assets/styles/community.css';
 import '../../assets/styles/NotificationInbox.css';
 
@@ -38,6 +39,7 @@ export default function NotificationDropdown() {
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
   const panelId = useId();
+  useExclusiveOverlay(isOpen,()=>setIsOpen(false),{hostRef:dropdownRef});
   const [position, setPosition] = useState({});
   const navigate = useNavigate();
 
@@ -135,6 +137,8 @@ export default function NotificationDropdown() {
         return <CheckCircle2 size={16} className="notif-type-icon icon-accepted" />;
       case 'upvote':
       case 'comment_reaction':
+      case 'lesson_comment_heart':
+      case 'lesson_video_heart':
         return <Heart size={16} className="notif-type-icon icon-heart" />;
       case 'answer':
       case 'comment':
@@ -164,7 +168,7 @@ export default function NotificationDropdown() {
       </button>
 
       {isOpen && createPortal(
-        <div className="notification-inbox notif-dropdown-popover" ref={panelRef} id={panelId} style={position} role="dialog" aria-label="Trung tâm thông báo">
+        <div className="notification-inbox notif-dropdown-popover overlay-popover-active" ref={panelRef} id={panelId} style={position} role="dialog" aria-label="Trung tâm thông báo">
           <div className="notif-popover-header">
             <div className="notif-title-row">
               <h3>Thông báo</h3>

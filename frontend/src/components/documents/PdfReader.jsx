@@ -3,6 +3,8 @@ import { getDocument, GlobalWorkerOptions, TextLayer } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { ArrowDownToLine, ArrowUpRight, ChevronLeft, ChevronRight, Expand, Maximize, Minimize, Minus, Plus, RotateCw } from 'lucide-react';
 import 'pdfjs-dist/web/pdf_viewer.css';
+import { useStudyActivity } from '../../contexts/StudyActivityContext';
+import StudySessionStatus from '../learning/StudySessionStatus';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -66,6 +68,7 @@ export default function PdfReader({ url, title, initialPage = 1, initialLayout =
   const firstPage = Math.max(1, Math.floor(Number(initialPage)) || 1);
   const hostRef = useRef(null), stageRef = useRef(null);
   const [pdf, setPdf] = useState(null), [error, setError] = useState(''), [retry, setRetry] = useState(0);
+  useStudyActivity({kind:'document',resourceId:url,active:Boolean(pdf) && !error});
   const [width, setWidth] = useState(0), [page, setPage] = useState(firstPage), [pageInput, setPageInput] = useState(String(firstPage));
   const [layout, setLayout] = useState(initialLayout), [zoom, setZoom] = useState(1), [rotation, setRotation] = useState(0), [fullscreen, setFullscreen] = useState(false);
   const [notice, setNotice] = useState('');
@@ -141,6 +144,7 @@ export default function PdfReader({ url, title, initialPage = 1, initialLayout =
   };
   return <section className="pdf-reader" ref={hostRef} aria-label={`Đọc ${title}`}>
     <div className="pdf-toolbar">
+      <StudySessionStatus/>
       <div className="pdf-page-controls">
         <button type="button" title="Nhóm trang trước" aria-label="Nhóm trang trước" disabled={!pdf || page <= 1} onClick={() => handlePage(page-columns)}><ChevronLeft size={18} /></button>
         <form onSubmit={event => { event.preventDefault(); handlePage(pageInput); }}><label className="sr-only" htmlFor="pdf-page-number">Đến trang</label><input id="pdf-page-number" type="number" min="1" max={pdf?.numPages || 1} value={pageInput} onChange={event => setPageInput(event.target.value)} onBlur={() => handlePage(pageInput)} disabled={!pdf} /><span>{end > page ? `– ${end}` : ''} / {pdf?.numPages || '—'}</span></form>
