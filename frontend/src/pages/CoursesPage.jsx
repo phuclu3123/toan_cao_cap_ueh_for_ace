@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle,
+  Eye,
   FileText,
   Mail,
   Phone,
@@ -116,6 +117,7 @@ export default function CoursesPage() {
                       {Number.isInteger(course.studentsCount) && <span className="elearning-meta-item">
                         <Users size={15} /> {course.studentsCount} học viên
                       </span>}
+                      <span className="elearning-meta-item"><Eye size={15} /> {Number.isSafeInteger(course.clickCount) ? course.clickCount.toLocaleString('vi-VN') : '—'} lượt mở</span>
                     </div>
                   </div>
 

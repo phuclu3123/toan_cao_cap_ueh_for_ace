@@ -12,6 +12,7 @@ import CourseContinueWatching from '../components/CourseContinueWatching';
 import CourseResources from '../components/learning/CourseResources';
 import { useGlobalPlayer } from '../contexts/GlobalPlayerContext';
 import { apiFetch, readApiJson } from '../utils/apiClient';
+import { recordCourseClick } from '../services/courseClickService';
 import NotFoundPage from './NotFoundPage';
 import '../assets/styles/Courses.css';
 import '../assets/styles/SolowCourse.css';
@@ -35,6 +36,12 @@ export default function CourseDetail() {
 
 function CourseDetailContent({ course }) {
   const location = useLocation();
+  useEffect(() => {
+    // Deferring until after mount avoids React StrictMode's disposable setup
+    // sending a second click. Every real route entry, including revisits, counts.
+    const timer = window.setTimeout(() => { void recordCourseClick(course.id).catch(() => {}); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [course.id, location.key]);
   const { playLesson } = useGlobalPlayer();
   const { currentUser, loading: authLoading, syncUserFromBackend } = useAuth();
   const [isAdmin, setIsAdmin] = useState(false);
@@ -223,6 +230,7 @@ function CourseDetailContent({ course }) {
             <span><FolderOpen size={18} /> {Number.isInteger(course.sectionsCount) ? course.sectionsCount : course.chapters.length} phần</span>
             <span><Clock3 size={18} /> {course.duration}</span>
             {Number.isInteger(course.studentsCount) && <span><Users size={18} /> {course.studentsCount} học viên</span>}
+            <span><Eye size={18} /> {Number.isSafeInteger(course.clickCount) ? course.clickCount.toLocaleString('vi-VN') : '—'} lượt mở</span>
           </div>
         </div>
       </header>
